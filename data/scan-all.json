@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-11-28T14:39:49.319Z",
+  "generatedAt": "2026-11-28T15:37:22.920Z",
   "scope": "all",
   "entries": [
     {
@@ -46648,6 +46648,28 @@
       "error": null
     },
     {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3384,
+        "prevClose": null,
+        "changePct": 0.21,
+        "time": "2026-11-27T00:00:00.000Z",
+        "asOf": "2026-11-27T00:00:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
       "symbol": "BTC-USD",
       "category": "crypto",
       "region": "Global",
@@ -46681,6 +46703,17 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -46701,39 +46734,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3384,
-        "prevClose": null,
-        "changePct": 0.21,
-        "time": "2026-11-27T00:00:00.000Z",
-        "asOf": "2026-11-27T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
