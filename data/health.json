@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T19:45:22.120Z",
+  "generatedAt": "2026-11-29T20:40:48.563Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -12,8 +12,7 @@
   },
   "quotesBySource": {
     "cnbc": 43,
-    "coingecko": 2,
-    "error": 4
+    "error": 6
   },
   "errors": [
     {
@@ -49,24 +48,24 @@
       "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
     },
     {
-      "symbol": "BTC-USD",
-      "error": "history unavailable for BTC-USD (HTTP 403)"
+      "symbol": "ADYEY",
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
+      "symbol": "BTC-USD",
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "error": "history unavailable for XRP-USD (HTTP 403)"
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
-      "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "symbol": "XRP-USD",
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
