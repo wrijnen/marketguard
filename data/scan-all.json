@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-11-29T02:02:16.906Z",
+  "generatedAt": "2026-11-29T03:19:11.660Z",
   "scope": "all",
   "entries": [
     {
@@ -46566,28 +46566,6 @@
       "error": null
     },
     {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for BTC-USD (HTTP 403)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
       "symbol": "7203.T",
       "category": "stock",
       "region": "Asia",
@@ -46608,6 +46586,39 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ETH-USD (HTTP 403)"
+    },
+    {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 59354,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-11-29T03:19:14.000Z",
+        "asOf": "2026-11-29T03:19:14.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
