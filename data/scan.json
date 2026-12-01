@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-01T06:01:33.155Z",
+  "generatedAt": "2026-12-01T08:59:22.991Z",
   "scope": "tracked",
   "rows": [
     {
@@ -13583,9 +13583,9 @@
       "note": null,
       "quote": {
         "symbol": "KO",
-        "price": 95.94,
+        "price": 95.41,
         "prevClose": null,
-        "changePct": -1.5,
+        "changePct": -2.04,
         "time": "2026-11-30T00:00:00.000Z",
         "asOf": "2026-11-30T00:00:00.000Z",
         "currency": "USD",
