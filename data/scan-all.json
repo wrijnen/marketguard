@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-11-30T23:51:30.617Z",
+  "generatedAt": "2026-12-01T01:12:27.507Z",
   "scope": "all",
   "entries": [
     {
@@ -45353,87 +45353,6 @@
       "error": null
     },
     {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 59582.80859375,
-        "prevClose": 59959.484375,
-        "changePct": -0.628217178944011,
-        "time": "2026-11-30T00:00:00.000Z",
-        "asOf": "2026-11-30T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Bitcoin USD",
-        "source": "yahoo-close",
-        "realTime": false
-      },
-      "quoteError": null,
-      "snapshot": {
-        "symbol": "BTC-USD",
-        "asOf": 1795996800000,
-        "splitsAdjusted": 0,
-        "stopPctUsed": 15,
-        "close": 59582.80859375,
-        "prevClose": 59959.484375,
-        "changePct": -0.628217178944011,
-        "ma50": null,
-        "ma200": 59844.959375,
-        "ma50series": [
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        "ma200series": [
-          null,
-          null,
-          null,
-          null,
-          59844.959375
-        ],
-        "high": 60494.7109375,
-        "low": 57814.59375,
-        "stop": 51420.504296875,
-        "stopAtr": null,
-        "dist": 13.699092891923852,
-        "distAtr": null,
-        "pctFromHigh": -1.5074083826801532,
-        "trend3m": -1.5074083826801532,
-        "volPct": null,
-        "atr14": null,
-        "atrPct": null,
-        "status": "safe",
-        "threshold": 5,
-        "badges": [
-          "nearTop",
-          "safeBuffer"
-        ],
-        "meta": {
-          "name": "Bitcoin USD",
-          "currency": "USD",
-          "exchange": "CCC",
-          "source": "yahoo"
-        },
-        "spark": [
-          60494.7109375,
-          59866.37109375,
-          59321.421875,
-          59959.484375,
-          59582.80859375
-        ]
-      },
-      "meta": {
-        "name": "Bitcoin USD",
-        "currency": "USD",
-        "exchange": "CCC",
-        "source": "yahoo"
-      },
-      "error": null
-    },
-    {
       "symbol": "AAPL",
       "category": "stock",
       "region": "US",
@@ -46587,6 +46506,28 @@
       "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3370,
+        "prevClose": null,
+        "changePct": -1.14,
+        "time": "2026-12-01T00:58:17.000Z",
+        "asOf": "2026-12-01T00:58:17.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
       "symbol": "SOL-USD",
       "category": "crypto",
       "region": "Global",
@@ -46609,37 +46550,15 @@
       "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3409,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-11-30T00:00:00.000Z",
-        "asOf": "2026-11-30T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
-      "symbol": "ADA-USD",
+      "symbol": "BTC-USD",
       "category": "crypto",
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADA-USD (HTTP 403)"
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
@@ -46651,6 +46570,17 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ADA-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
