@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T11:18:05.683Z",
+  "generatedAt": "2026-12-01T13:30:13.855Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -12,7 +12,8 @@
   },
   "quotesBySource": {
     "cnbc": 43,
-    "error": 6
+    "coingecko": 1,
+    "error": 5
   },
   "errors": [
     {
@@ -40,16 +41,12 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "ADA-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
       "symbol": "XRP-USD",
       "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
     },
     {
-      "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "symbol": "ADA-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
@@ -68,12 +65,16 @@
       "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
-      "symbol": "ADA-USD",
-      "error": "history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
       "symbol": "7203.T",
       "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
+      "symbol": "ADYEY",
+      "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "ADA-USD",
+      "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
