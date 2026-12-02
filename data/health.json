@@ -1,19 +1,20 @@
 {
-  "generatedAt": "2026-12-02T01:38:12.367Z",
+  "generatedAt": "2026-12-02T04:07:47.168Z",
   "demo": false,
   "totalSymbols": 49,
-  "okSymbols": 41,
+  "okSymbols": 42,
   "status": "degraded",
   "historyBySource": {
-    "nasdaq": 36,
-    "yahoo": 1,
+    "nasdaq": 37,
     "error": 5,
-    "yahoo(cached)": 3,
+    "yahoo": 1,
+    "yahoo(cached)": 2,
     "nasdaq-proxy": 4
   },
   "quotesBySource": {
     "cnbc": 43,
-    "error": 6
+    "yahoo-close": 1,
+    "error": 5
   },
   "errors": [
     {
@@ -23,10 +24,6 @@
     {
       "symbol": "7203.T",
       "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
-      "symbol": "RELIANCE.NS",
-      "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
@@ -49,10 +46,6 @@
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
     },
     {
-      "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (HTTP 403)"
-    },
-    {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
@@ -65,20 +58,20 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "error": "history unavailable for XRP-USD (HTTP 403)"
+      "symbol": "ADYEY",
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
-      "symbol": "ADA-USD",
-      "error": "history unavailable for ADA-USD (HTTP 403)"
+      "symbol": "XRP-USD",
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "7203.T",
       "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
-      "symbol": "RELIANCE.NS",
-      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
+      "symbol": "ADA-USD",
+      "error": "history unavailable for ADA-USD (HTTP 403)"
     }
   ]
 }
