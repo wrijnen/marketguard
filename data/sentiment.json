@@ -295,12 +295,12 @@
       },
       {
         "t": 1796169600000,
-        "score": 32.4285714285714,
+        "score": 36.6,
         "rating": "fear"
       },
       {
         "t": 1796256000000,
-        "score": 32.4285714285714,
+        "score": 36.6,
         "rating": "fear"
       },
       {
@@ -314,7 +314,7 @@
     "symbol": "^VIX",
     "price": 18.38,
     "prevClose": null,
-    "changePct": -4.57,
+    "changePct": null,
     "time": "2026-12-02T00:00:00.000Z",
     "asOf": "2026-12-02T00:00:00.000Z",
     "currency": "USD",
