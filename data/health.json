@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T08:13:56.698Z",
+  "generatedAt": "2026-12-05T09:22:20.935Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -52,10 +52,6 @@
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
       "symbol": "ETH-USD",
       "error": "history unavailable for ETH-USD (HTTP 403)"
     },
@@ -66,6 +62,10 @@
     {
       "symbol": "XRP-USD",
       "error": "history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
