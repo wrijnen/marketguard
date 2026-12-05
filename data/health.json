@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:41:31.080Z",
+  "generatedAt": "2026-12-05T19:47:40.273Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -56,12 +56,12 @@
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
       "symbol": "ETH-USD",
       "error": "history unavailable for ETH-USD (HTTP 403)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
