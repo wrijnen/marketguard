@@ -1,12 +1,11 @@
 {
-  "generatedAt": "2026-12-05T23:36:03.461Z",
+  "generatedAt": "2026-12-06T00:46:31.704Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "yahoo": 2,
-    "nasdaq": 35,
+    "nasdaq": 37,
     "error": 5,
     "yahoo(cached)": 3,
     "nasdaq-proxy": 4
@@ -57,6 +56,10 @@
       "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
+      "symbol": "RELIANCE.NS",
+      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
+    },
+    {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
@@ -65,20 +68,16 @@
       "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "error": "history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
       "symbol": "SOL-USD",
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "ADA-USD",
-      "error": "history unavailable for ADA-USD (HTTP 403)"
+      "symbol": "XRP-USD",
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
-      "symbol": "RELIANCE.NS",
-      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
+      "symbol": "ADA-USD",
+      "error": "history unavailable for ADA-USD (HTTP 403)"
     }
   ]
 }
