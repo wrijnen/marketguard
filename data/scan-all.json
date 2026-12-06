@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-06T18:37:31.998Z",
+  "generatedAt": "2026-12-06T19:44:47.559Z",
   "scope": "all",
   "entries": [
     {
@@ -19507,84 +19507,6 @@
         "exchange": "Nasdaq",
         "nasdaqSymbol": "ARKK",
         "source": "nasdaq"
-      },
-      "error": null
-    },
-    {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 46075.5390625,
-        "prevClose": 43018.3359375,
-        "changePct": 7.106744271655964,
-        "time": "2026-12-06T00:00:00.000Z",
-        "asOf": "2026-12-06T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Bitcoin USD",
-        "source": "yahoo-close",
-        "realTime": false
-      },
-      "quoteError": null,
-      "snapshot": {
-        "symbol": "BTC-USD",
-        "asOf": 1796515200000,
-        "splitsAdjusted": 0,
-        "stopPctUsed": 15,
-        "close": 46075.5390625,
-        "prevClose": 43018.3359375,
-        "changePct": 7.106744271655964,
-        "ma50": null,
-        "ma200": 49216.209375,
-        "ma50series": [
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        "ma200series": [
-          null,
-          null,
-          null,
-          null,
-          49216.209375
-        ],
-        "high": 58867.9921875,
-        "low": 40863.9296875,
-        "stop": 50037.793359375,
-        "stopAtr": null,
-        "dist": -8.599474639895861,
-        "distAtr": null,
-        "pctFromHigh": -21.730744755579323,
-        "trend3m": -21.730744755579323,
-        "volPct": null,
-        "atr14": null,
-        "atrPct": null,
-        "status": "breached",
-        "threshold": 5,
-        "badges": [],
-        "meta": {
-          "name": "Bitcoin USD",
-          "currency": "USD",
-          "exchange": "CCC",
-          "source": "yahoo"
-        },
-        "spark": [
-          58867.9921875,
-          52760.890625,
-          45358.2890625,
-          43018.3359375,
-          46075.5390625
-        ]
-      },
-      "meta": {
-        "name": "Bitcoin USD",
-        "currency": "USD",
-        "exchange": "CCC",
-        "source": "yahoo"
       },
       "error": null
     },
@@ -46805,37 +46727,26 @@
       "error": null
     },
     {
-      "symbol": "7203.T",
+      "symbol": "ADYEY",
       "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "region": "EU",
+      "note": "US ADR (Adyen), USD",
       "quote": {
-        "symbol": "7203.T",
-        "price": 3474,
+        "symbol": "ADYEY",
+        "price": 9.05,
         "prevClose": null,
-        "changePct": 0.78,
+        "changePct": -0.11,
         "time": "2026-12-04T00:00:00.000Z",
         "asOf": "2026-12-04T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
+        "currency": "USD",
+        "name": "Adyen N.V.",
         "realTime": false,
         "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
-      "symbol": "SOL-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for SOL-USD (HTTP 403)"
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
@@ -46847,6 +46758,28 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ETH-USD (HTTP 403)"
+    },
+    {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for BTC-USD (HTTP 403)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
@@ -46871,26 +46804,26 @@
       "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
-      "symbol": "ADYEY",
+      "symbol": "7203.T",
       "category": "stock",
-      "region": "EU",
-      "note": "US ADR (Adyen), USD",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
-        "symbol": "ADYEY",
-        "price": 9.05,
+        "symbol": "7203.T",
+        "price": 3474,
         "prevClose": null,
-        "changePct": -0.11,
+        "changePct": 0.78,
         "time": "2026-12-04T00:00:00.000Z",
         "asOf": "2026-12-04T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Adyen N.V.",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
         "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
