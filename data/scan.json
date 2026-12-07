@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-07T05:07:24.079Z",
+  "generatedAt": "2026-12-07T06:46:40.710Z",
   "scope": "tracked",
   "rows": [
     {
@@ -4543,11 +4543,11 @@
       "note": null,
       "quote": {
         "symbol": "GOOGL",
-        "price": 285.39,
+        "price": 285.17,
         "prevClose": null,
-        "changePct": 0.71,
-        "time": "2026-12-04T05:00:00.000Z",
-        "asOf": "2026-12-04T05:00:00.000Z",
+        "changePct": -2.24,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
         "name": "Alphabet Class A",
         "realTime": true,

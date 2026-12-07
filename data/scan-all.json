@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-07T05:07:24.079Z",
+  "generatedAt": "2026-12-07T06:46:40.710Z",
   "scope": "all",
   "entries": [
     {
@@ -14969,11 +14969,11 @@
       "note": null,
       "quote": {
         "symbol": "GOOGL",
-        "price": 285.39,
+        "price": 285.17,
         "prevClose": null,
-        "changePct": 0.71,
-        "time": "2026-12-04T05:00:00.000Z",
-        "asOf": "2026-12-04T05:00:00.000Z",
+        "changePct": -2.24,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
         "name": "Alphabet Class A",
         "realTime": true,
@@ -36449,7 +36449,7 @@
         "symbol": "SPY",
         "price": 728.08,
         "prevClose": null,
-        "changePct": null,
+        "changePct": -1.5,
         "time": "2026-12-04T00:00:00.000Z",
         "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
@@ -46649,19 +46649,8 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 47441,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-07T05:06:43.000Z",
-        "asOf": "2026-12-07T05:06:43.000Z",
-        "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for BTC-USD (HTTP 403)"
@@ -46689,26 +46678,26 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "ADYEY",
+      "symbol": "7203.T",
       "category": "stock",
-      "region": "EU",
-      "note": "US ADR (Adyen), USD",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
-        "symbol": "ADYEY",
-        "price": 9.05,
+        "symbol": "7203.T",
+        "price": 3484,
         "prevClose": null,
-        "changePct": -0.11,
-        "time": "2026-12-04T00:00:00.000Z",
-        "asOf": "2026-12-04T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Adyen N.V.",
+        "changePct": 0.29,
+        "time": "2026-12-07T06:30:00.000Z",
+        "asOf": "2026-12-07T06:30:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
         "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
@@ -46733,26 +46722,26 @@
       "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
+      "symbol": "ADYEY",
       "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "region": "EU",
+      "note": "US ADR (Adyen), USD",
       "quote": {
-        "symbol": "7203.T",
-        "price": 3507,
+        "symbol": "ADYEY",
+        "price": 9.05,
         "prevClose": null,
-        "changePct": 0.95,
-        "time": "2026-12-07T04:53:06.000Z",
-        "asOf": "2026-12-07T04:53:06.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
+        "changePct": -0.11,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Adyen N.V.",
         "realTime": false,
         "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
