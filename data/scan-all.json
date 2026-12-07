@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-07T23:38:48.310Z",
+  "generatedAt": "2026-12-07T23:49:22.177Z",
   "scope": "all",
   "entries": [
     {
@@ -33045,6 +33045,87 @@
       "error": null
     },
     {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": {
+        "symbol": "ETH-USD",
+        "price": 1449.6400146484375,
+        "prevClose": 1431.2723388671875,
+        "changePct": 1.2833110291076755,
+        "time": "2026-12-07T00:00:00.000Z",
+        "asOf": "2026-12-07T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Ethereum USD",
+        "source": "yahoo-close",
+        "realTime": false
+      },
+      "quoteError": null,
+      "snapshot": {
+        "symbol": "ETH-USD",
+        "asOf": 1796601600000,
+        "splitsAdjusted": 0,
+        "stopPctUsed": 15,
+        "close": 1449.6400146484375,
+        "prevClose": 1431.2723388671875,
+        "changePct": 1.2833110291076755,
+        "ma50": null,
+        "ma200": 1446.420703125,
+        "ma50series": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ma200series": [
+          null,
+          null,
+          null,
+          null,
+          1446.420703125
+        ],
+        "high": 1610.9549560546875,
+        "low": 1245.5218505859375,
+        "stop": 1369.3117126464842,
+        "stopAtr": null,
+        "dist": 5.5412586014628085,
+        "distAtr": null,
+        "pctFromHigh": -10.013622094147113,
+        "trend3m": -10.013622094147113,
+        "volPct": null,
+        "atr14": null,
+        "atrPct": null,
+        "status": "watch",
+        "threshold": 5,
+        "badges": [
+          "aboveMA200",
+          "recovered"
+        ],
+        "meta": {
+          "name": "Ethereum USD",
+          "currency": "USD",
+          "exchange": "CCC",
+          "source": "yahoo"
+        },
+        "spark": [
+          1610.9549560546875,
+          1412.350341796875,
+          1327.8858642578125,
+          1431.2723388671875,
+          1449.6400146484375
+        ]
+      },
+      "meta": {
+        "name": "Ethereum USD",
+        "currency": "USD",
+        "exchange": "CCC",
+        "source": "yahoo"
+      },
+      "error": null
+    },
+    {
       "symbol": "SHEL",
       "category": "stock",
       "region": "EU",
@@ -46645,6 +46726,28 @@
       "error": null
     },
     {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 47633,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-07T23:49:32.000Z",
+        "asOf": "2026-12-07T23:49:32.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for BTC-USD (HTTP 403)"
+    },
+    {
       "symbol": "7203.T",
       "category": "stock",
       "region": "Asia",
@@ -46667,26 +46770,37 @@
       "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
-      "symbol": "BTC-USD",
+      "symbol": "SOL-USD",
       "category": "crypto",
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
+      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for BTC-USD (HTTP 403)"
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
+      "symbol": "ADA-USD",
       "category": "crypto",
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
+      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ETH-USD (HTTP 403)"
+      "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
@@ -46709,39 +46823,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (HTTP 403)"
-    },
-    {
-      "symbol": "SOL-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
-      "symbol": "ADA-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
