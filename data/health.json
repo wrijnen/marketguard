@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-07T21:49:35.135Z",
+  "generatedAt": "2026-12-07T22:37:43.936Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "yahoo": 1,
-    "nasdaq": 36,
+    "nasdaq": 37,
     "error": 5,
     "yahoo(cached)": 3,
-    "nasdaq-proxy": 4
+    "yahoo": 1,
+    "nasdaq-proxy": 3
   },
   "quotesBySource": {
     "cnbc": 43,
@@ -41,20 +41,20 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
       "symbol": "ADA-USD",
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
     },
     {
-      "symbol": "BTC-USD",
-      "error": "history unavailable for BTC-USD (HTTP 403)"
+      "symbol": "XRP-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
       "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "BTC-USD",
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
