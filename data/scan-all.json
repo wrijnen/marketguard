@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-07T02:12:39.374Z",
+  "generatedAt": "2026-12-07T03:30:48.899Z",
   "scope": "all",
   "entries": [
     {
@@ -14971,9 +14971,9 @@
         "symbol": "GOOGL",
         "price": 285.39,
         "prevClose": null,
-        "changePct": -2.17,
-        "time": "2026-12-04T00:00:00.000Z",
-        "asOf": "2026-12-04T00:00:00.000Z",
+        "changePct": 0.71,
+        "time": "2026-12-04T05:00:00.000Z",
+        "asOf": "2026-12-04T05:00:00.000Z",
         "currency": "USD",
         "name": "Alphabet Class A",
         "realTime": true,
@@ -34184,14 +34184,14 @@
       "quote": {
         "symbol": "IWM",
         "price": 275.8,
-        "prevClose": 276.71,
-        "changePct": -0.32886415380722356,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "iShares Russell 2000 Index Fund",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "IWM",
+        "realTime": false,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -36448,14 +36448,14 @@
       "quote": {
         "symbol": "SPY",
         "price": 728.08,
-        "prevClose": 739.18,
-        "changePct": -1.501664006060758,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "State Street SPDR S&P 500 ETF Trust",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "SPDR S&P 500 ETF Trust",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -46651,11 +46651,11 @@
       "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
         "symbol": "7203.T",
-        "price": 3497,
+        "price": 3501,
         "prevClose": null,
-        "changePct": 0.66,
-        "time": "2026-12-07T01:58:28.000Z",
-        "asOf": "2026-12-07T01:58:28.000Z",
+        "changePct": 0.78,
+        "time": "2026-12-07T02:30:00.000Z",
+        "asOf": "2026-12-07T02:30:00.000Z",
         "currency": "JPY",
         "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
@@ -46689,26 +46689,15 @@
       "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
-      "symbol": "RELIANCE.NS",
-      "category": "stock",
-      "region": "India",
-      "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
-      "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (This operation was aborted)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for RELIANCE.NS (fetch failed)"
-    },
-    {
       "symbol": "BTC-USD",
       "category": "crypto",
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for BTC-USD (fetch failed)",
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for BTC-USD (fetch failed)"
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
@@ -46716,10 +46705,10 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ETH-USD (fetch failed)",
+      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ETH-USD (fetch failed)"
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
@@ -46727,10 +46716,10 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for SOL-USD (fetch failed)"
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
@@ -46738,10 +46727,10 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for XRP-USD (fetch failed)"
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
@@ -46749,10 +46738,21 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADA-USD (fetch failed)"
+      "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "category": "stock",
+      "region": "India",
+      "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
+      "quote": null,
+      "quoteError": "history unavailable for RELIANCE.NS (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
     }
   ]
 }
