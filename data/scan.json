@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-07T03:30:48.899Z",
+  "generatedAt": "2026-12-07T05:07:24.079Z",
   "scope": "tracked",
   "rows": [
     {
@@ -33,14 +33,14 @@
       "quote": {
         "symbol": "NFLX",
         "price": 57.98,
-        "prevClose": 59.78,
-        "changePct": -3.0110404817664844,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -3.01,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Netflix, Inc. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Netflix, Inc.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -1160,14 +1160,14 @@
       "quote": {
         "symbol": "NVDA",
         "price": 138.81,
-        "prevClose": 150.57,
-        "changePct": -7.810320781032072,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -7.81,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "NVIDIA Corporation Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "NVIDIA Corporation",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -2287,14 +2287,14 @@
       "quote": {
         "symbol": "ASML",
         "price": 1323.35,
-        "prevClose": 1368.22,
-        "changePct": -3.279443364371235,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -3.28,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "ASML Holding N.V. New York Registry Shares",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "ASML Holding N.V.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -3414,14 +3414,14 @@
       "quote": {
         "symbol": "AMD",
         "price": 451.14,
-        "prevClose": 490.43,
-        "changePct": -8.011336989988381,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -8.01,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Advanced Micro Devices, Inc. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Advanced Micro Devices, Inc.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -5671,14 +5671,14 @@
       "quote": {
         "symbol": "ING",
         "price": 29.74,
-        "prevClose": 30.14,
-        "changePct": -1.327140013271407,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -1.33,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "ING Group, N.V. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "ING Groep N.V.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -6800,14 +6800,14 @@
       "quote": {
         "symbol": "META",
         "price": 625.7,
-        "prevClose": 627.51,
-        "changePct": -0.2884416184602549,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -0.29,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Meta Platforms, Inc. Class A Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Meta Platforms, Inc.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -7929,14 +7929,14 @@
       "quote": {
         "symbol": "MSFT",
         "price": 450,
-        "prevClose": 467.11,
-        "changePct": -3.662948770096982,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -3.66,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Microsoft Corporation Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Microsoft Corporation",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -9059,14 +9059,14 @@
       "quote": {
         "symbol": "TSLA",
         "price": 410.65,
-        "prevClose": 424.76,
-        "changePct": -3.321875882851496,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -3.32,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Tesla, Inc. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Tesla Inc",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -10191,14 +10191,14 @@
       "quote": {
         "symbol": "JPM",
         "price": 317.85,
-        "prevClose": 320.91,
-        "changePct": -0.9535383752453965,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -0.95,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "JP Morgan Chase & Co. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "JPMorgan Chase & Co",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -11321,14 +11321,14 @@
       "quote": {
         "symbol": "AMZN",
         "price": 254.52,
-        "prevClose": 258.78,
-        "changePct": -1.6461859494551214,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -1.65,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Amazon.com, Inc. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Amazon.com Inc",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -12451,14 +12451,14 @@
       "quote": {
         "symbol": "SHEL",
         "price": 97.87,
-        "prevClose": 97.73,
-        "changePct": 0.1432518162283849,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": 0.14,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Shell PLC American Depositary Shares (each representing two (2) Ordinary Shares) ",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Shell plc",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -13583,14 +13583,14 @@
       "quote": {
         "symbol": "KO",
         "price": 95.72,
-        "prevClose": 94.85,
-        "changePct": 0.9172377438060143,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": 0.92,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Coca-Cola Company (The) Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Coca-Cola Co",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -14717,14 +14717,14 @@
       "quote": {
         "symbol": "AAPL",
         "price": 345.87,
-        "prevClose": 346.85,
-        "changePct": -0.2825428859737691,
-        "time": "2026-12-04T16:00:00.000Z",
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -0.28,
+        "time": "2026-12-04T00:00:00.000Z",
+        "asOf": "2026-12-04T00:00:00.000Z",
         "currency": "USD",
-        "name": "Apple Inc. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Apple Inc.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
