@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:37:43.936Z",
+  "generatedAt": "2026-12-07T22:52:48.119Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -8,8 +8,7 @@
     "nasdaq": 37,
     "error": 5,
     "yahoo(cached)": 3,
-    "yahoo": 1,
-    "nasdaq-proxy": 3
+    "nasdaq-proxy": 4
   },
   "quotesBySource": {
     "cnbc": 43,
@@ -41,12 +40,12 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "ADA-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
       "symbol": "XRP-USD",
       "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ADA-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
@@ -57,8 +56,8 @@
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
@@ -69,12 +68,12 @@
       "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
-      "symbol": "ADA-USD",
-      "error": "history unavailable for ADA-USD (HTTP 403)"
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (HTTP 403)"
+      "symbol": "ADA-USD",
+      "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
