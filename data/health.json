@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-08T00:53:38.579Z",
+  "generatedAt": "2026-12-08T02:18:01.850Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "nasdaq": 37,
+    "nasdaq": 36,
+    "yahoo": 1,
     "error": 5,
     "yahoo(cached)": 3,
     "nasdaq-proxy": 4
@@ -20,24 +21,24 @@
       "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
       "symbol": "RELIANCE.NS",
       "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
       "symbol": "SOL-USD",
       "error": "history unavailable for SOL-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
