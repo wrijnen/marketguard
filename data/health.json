@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T17:54:47.569Z",
+  "generatedAt": "2026-12-08T18:36:21.343Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -12,8 +12,7 @@
   },
   "quotesBySource": {
     "cnbc": 43,
-    "coingecko": 2,
-    "error": 4
+    "error": 6
   },
   "errors": [
     {
@@ -29,12 +28,12 @@
       "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (fetch failed)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (fetch failed)"
-    },
-    {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (fetch failed)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (fetch failed)"
     },
     {
       "symbol": "SOL-USD",
@@ -49,10 +48,6 @@
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (fetch failed)"
     },
     {
-      "symbol": "BTC-USD",
-      "error": "history unavailable for BTC-USD (fetch failed)"
-    },
-    {
       "symbol": "ADYEY",
       "error": "history unavailable for ADYEY (fetch failed)"
     },
@@ -61,12 +56,16 @@
       "error": "history unavailable for 7203.T (fetch failed)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (fetch failed)"
+      "symbol": "BTC-USD",
+      "error": "history unavailable for BTC-USD (fetch failed)"
     },
     {
       "symbol": "RELIANCE.NS",
       "error": "history unavailable for RELIANCE.NS (fetch failed)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (fetch failed)"
     },
     {
       "symbol": "SOL-USD",
