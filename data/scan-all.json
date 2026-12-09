@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-09T22:59:18.019Z",
+  "generatedAt": "2026-12-09T23:53:51.497Z",
   "scope": "all",
   "entries": [
     {
@@ -2558,14 +2558,14 @@
       "note": null,
       "quote": {
         "symbol": "ORCL",
-        "price": 99.35,
+        "price": 99.36,
         "prevClose": null,
-        "changePct": 2.23,
-        "time": "2026-12-09T21:10:00.000Z",
-        "asOf": "2026-12-09T21:10:00.000Z",
+        "changePct": null,
+        "time": "2026-12-09T21:00:01.002Z",
+        "asOf": "2026-12-09T21:00:01.002Z",
         "currency": "USD",
-        "name": "Oracle Corporation",
-        "realTime": true,
+        "name": "ORCL",
+        "realTime": false,
         "source": "cnbc"
       },
       "quoteError": null,
@@ -46654,22 +46654,22 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 50392,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-09T22:59:07.000Z",
-        "asOf": "2026-12-09T22:59:07.000Z",
-        "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for BTC-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
@@ -46692,17 +46692,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (HTTP 403)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
