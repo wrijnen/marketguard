@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T19:08:45.253Z",
+  "generatedAt": "2026-12-09T20:06:42.716Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -11,7 +11,8 @@
     "nasdaq-proxy": 4
   },
   "quotesBySource": {
-    "cnbc": 43,
+    "cnbc": 42,
+    "nasdaq-close": 1,
     "error": 6
   },
   "errors": [
@@ -32,12 +33,12 @@
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
       "symbol": "SOL-USD",
       "error": "history unavailable for SOL-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
@@ -52,14 +53,6 @@
       "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
-      "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
@@ -68,8 +61,16 @@
       "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
+      "symbol": "SOL-USD",
+      "error": "history unavailable for SOL-USD (HTTP 403)"
+    },
+    {
       "symbol": "XRP-USD",
       "error": "history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
