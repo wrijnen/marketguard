@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-09T21:34:50.322Z",
+  "generatedAt": "2026-12-09T21:45:09.713Z",
   "scope": "all",
   "entries": [
     {
@@ -9327,15 +9327,15 @@
       "note": "US ADR listing, USD",
       "quote": {
         "symbol": "NVO",
-        "price": 40.74,
-        "prevClose": 40.91,
-        "changePct": -0.4155463211928492,
-        "time": "2026-12-08T16:00:00.000Z",
-        "asOf": "2026-12-08T16:00:00.000Z",
+        "price": 41.51,
+        "prevClose": null,
+        "changePct": 1.89,
+        "time": "2026-12-09T21:10:00.000Z",
+        "asOf": "2026-12-09T21:10:00.000Z",
         "currency": "USD",
-        "name": "Novo Nordisk A/S Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Novo Nordisk A/S",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -27398,8 +27398,8 @@
         "price": 24063.382,
         "prevClose": null,
         "changePct": 0.16,
-        "time": "2026-12-09T21:35:43.000Z",
-        "asOf": "2026-12-09T21:35:43.000Z",
+        "time": "2026-12-09T21:47:13.000Z",
+        "asOf": "2026-12-09T21:47:13.000Z",
         "currency": "USD",
         "name": "NASDAQ Composite",
         "realTime": true,
@@ -40982,15 +40982,15 @@
       "note": "Financials ETF",
       "quote": {
         "symbol": "XLF",
-        "price": 56.37,
-        "prevClose": 56.25,
-        "changePct": 0.2133333333333288,
-        "time": "2026-12-08T16:00:00.000Z",
-        "asOf": "2026-12-08T16:00:00.000Z",
+        "price": 56.2,
+        "prevClose": null,
+        "changePct": -0.3,
+        "time": "2026-12-09T21:10:00.000Z",
+        "asOf": "2026-12-09T21:10:00.000Z",
         "currency": "USD",
-        "name": "State Street Financial Select Sector SPDR ETF",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Select Sector SPDR Trust - Financial Select Sector SPDR Fund",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -46669,40 +46669,29 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "error": "history unavailable for ADYEY (fetch failed)"
     },
     {
       "symbol": "BTC-USD",
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 50072,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-09T21:45:57.000Z",
+        "asOf": "2026-12-09T21:45:57.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for BTC-USD (HTTP 403)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
-      "symbol": "SOL-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for SOL-USD (HTTP 403)"
+      "error": "history unavailable for BTC-USD (fetch failed)"
     },
     {
       "symbol": "7203.T",
@@ -46724,29 +46713,18 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
+      "error": "history unavailable for 7203.T (fetch failed)"
     },
     {
-      "symbol": "ADA-USD",
+      "symbol": "ETH-USD",
       "category": "crypto",
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
+      "quoteError": "history unavailable for ETH-USD (fetch failed)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for XRP-USD (HTTP 403)"
+      "error": "history unavailable for ETH-USD (fetch failed)"
     },
     {
       "symbol": "RELIANCE.NS",
@@ -46754,10 +46732,43 @@
       "region": "India",
       "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
       "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (HTTP 403)",
+      "quoteError": "history unavailable for RELIANCE.NS (fetch failed)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
+      "error": "history unavailable for RELIANCE.NS (fetch failed)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for SOL-USD (fetch failed)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for SOL-USD (fetch failed)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for XRP-USD (fetch failed)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for XRP-USD (fetch failed)"
+    },
+    {
+      "symbol": "ADA-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ADA-USD (fetch failed)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADA-USD (fetch failed)"
     }
   ]
 }
