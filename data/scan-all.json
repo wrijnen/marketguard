@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-10T22:08:13.776Z",
+  "generatedAt": "2026-12-10T22:19:24.050Z",
   "scope": "all",
   "entries": [
     {
@@ -29707,8 +29707,8 @@
         "price": 23334.339,
         "prevClose": null,
         "changePct": -3.03,
-        "time": "2026-12-10T22:09:07.000Z",
-        "asOf": "2026-12-10T22:09:07.000Z",
+        "time": "2026-12-10T22:15:59.000Z",
+        "asOf": "2026-12-10T22:15:59.000Z",
         "currency": "USD",
         "name": "NASDAQ Composite",
         "realTime": true,
@@ -46732,19 +46732,8 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 47397,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-10T22:08:21.000Z",
-        "asOf": "2026-12-10T22:08:21.000Z",
-        "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for BTC-USD (HTTP 403)"
@@ -46754,19 +46743,8 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "ETH-USD",
-        "price": 1461.49,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-10T22:08:26.000Z",
-        "asOf": "2026-12-10T22:08:26.000Z",
-        "currency": "USD",
-        "name": "ETH-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ETH-USD (HTTP 403)"
@@ -46776,19 +46754,8 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "SOL-USD",
-        "price": 58.88,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-10T22:08:26.000Z",
-        "asOf": "2026-12-10T22:08:26.000Z",
-        "currency": "USD",
-        "name": "SOL-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for SOL-USD (HTTP 403)"

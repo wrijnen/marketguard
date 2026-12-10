@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:08:13.776Z",
+  "generatedAt": "2026-12-10T22:19:24.050Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -12,8 +12,7 @@
   },
   "quotesBySource": {
     "cnbc": 43,
-    "coingecko": 3,
-    "error": 3
+    "error": 6
   },
   "errors": [
     {
@@ -41,12 +40,12 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
       "symbol": "ADA-USD",
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
