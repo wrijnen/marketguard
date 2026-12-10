@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-10T23:43:11.114Z",
+  "generatedAt": "2026-12-10T23:45:13.872Z",
   "scope": "all",
   "entries": [
     {
@@ -46728,26 +46728,26 @@
       "error": null
     },
     {
-      "symbol": "ADYEY",
+      "symbol": "7203.T",
       "category": "stock",
-      "region": "EU",
-      "note": "US ADR (Adyen), USD",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
-        "symbol": "ADYEY",
-        "price": 8.66,
+        "symbol": "7203.T",
+        "price": 3373,
         "prevClose": null,
-        "changePct": -5.36,
-        "time": "2026-12-10T20:59:59.000Z",
-        "asOf": "2026-12-10T20:59:59.000Z",
-        "currency": "USD",
-        "name": "Adyen N.V.",
+        "changePct": null,
+        "time": "2026-12-10T00:00:00.000Z",
+        "asOf": "2026-12-10T00:00:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
         "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
@@ -46756,11 +46756,11 @@
       "note": null,
       "quote": {
         "symbol": "BTC-USD",
-        "price": 47053,
+        "price": 47025,
         "prevClose": null,
         "changePct": null,
-        "time": "2026-12-10T23:43:12.000Z",
-        "asOf": "2026-12-10T23:43:12.000Z",
+        "time": "2026-12-10T23:45:03.000Z",
+        "asOf": "2026-12-10T23:45:03.000Z",
         "currency": "USD",
         "name": "BTC-USD (crypto)",
         "realTime": true,
@@ -46770,6 +46770,17 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for BTC-USD (HTTP 403)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
@@ -46794,39 +46805,6 @@
       "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
-      "symbol": "SOL-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3373,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-10T00:00:00.000Z",
-        "asOf": "2026-12-10T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
       "symbol": "ADA-USD",
       "category": "crypto",
       "region": "Global",
@@ -46836,6 +46814,28 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ADYEY",
+      "category": "stock",
+      "region": "EU",
+      "note": "US ADR (Adyen), USD",
+      "quote": {
+        "symbol": "ADYEY",
+        "price": 8.66,
+        "prevClose": null,
+        "changePct": -5.36,
+        "time": "2026-12-10T20:59:59.000Z",
+        "asOf": "2026-12-10T20:59:59.000Z",
+        "currency": "USD",
+        "name": "Adyen N.V.",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
