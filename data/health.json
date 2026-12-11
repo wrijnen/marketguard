@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:18:16.385Z",
+  "generatedAt": "2026-12-11T16:25:10.214Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -8,77 +8,77 @@
     "nasdaq": 37,
     "error": 5,
     "yahoo(cached)": 3,
-    "yahoo": 1,
-    "nasdaq-proxy": 3
+    "nasdaq-proxy": 4
   },
   "quotesBySource": {
     "cnbc": 43,
-    "error": 6
+    "coingecko": 1,
+    "error": 5
   },
   "errors": [
     {
       "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (fetch failed)"
+      "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
-      "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (fetch failed)"
-    },
-    {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
-      "error": "history unavailable for BTC-USD (fetch failed)"
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (fetch failed)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (fetch failed)"
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (fetch failed)"
+      "error": "history unavailable for SOL-USD (HTTP 403)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (fetch failed)"
-    },
-    {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (fetch failed)"
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
-      "error": "history unavailable for BTC-USD (fetch failed)"
-    },
-    {
-      "symbol": "RELIANCE.NS",
-      "error": "history unavailable for RELIANCE.NS (fetch failed)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (fetch failed)"
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (fetch failed)"
+      "error": "history unavailable for SOL-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
-      "error": "history unavailable for XRP-USD (fetch failed)"
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
-      "error": "history unavailable for ADA-USD (fetch failed)"
+      "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
     }
   ]
 }
