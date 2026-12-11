@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-11T05:09:08.487Z",
+  "generatedAt": "2026-12-11T07:06:51.737Z",
   "scope": "all",
   "entries": [
     {
@@ -7092,7 +7092,7 @@
         "symbol": ".VIX",
         "price": 26.23,
         "prevClose": null,
-        "changePct": 26.53,
+        "changePct": null,
         "time": "2026-12-10T00:00:00.000Z",
         "asOf": "2026-12-10T00:00:00.000Z",
         "currency": "USD",
@@ -45656,6 +45656,84 @@
       "error": null
     },
     {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": {
+        "symbol": "ETH-USD",
+        "price": 1445.989990234375,
+        "prevClose": 1509.607177734375,
+        "changePct": -4.214155075459892,
+        "time": "2026-12-11T00:00:00.000Z",
+        "asOf": "2026-12-11T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Ethereum USD",
+        "source": "yahoo-close",
+        "realTime": false
+      },
+      "quoteError": null,
+      "snapshot": {
+        "symbol": "ETH-USD",
+        "asOf": 1796947200000,
+        "splitsAdjusted": 0,
+        "stopPctUsed": 15,
+        "close": 1445.989990234375,
+        "prevClose": 1509.607177734375,
+        "changePct": -4.214155075459892,
+        "ma50": null,
+        "ma200": 1456.6321716308594,
+        "ma50series": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ma200series": [
+          null,
+          null,
+          null,
+          1456.6321716308594
+        ],
+        "high": 1509.607177734375,
+        "low": 1402.7252197265625,
+        "stop": 1283.1661010742187,
+        "stopAtr": null,
+        "dist": 11.260374571041453,
+        "distAtr": null,
+        "pctFromHigh": -4.214155075459891,
+        "trend3m": 0.2697380427646445,
+        "volPct": null,
+        "atr14": null,
+        "atrPct": null,
+        "status": "safe",
+        "threshold": 5,
+        "badges": [
+          "nearTop",
+          "safeBuffer"
+        ],
+        "meta": {
+          "name": "Ethereum USD",
+          "currency": "USD",
+          "exchange": "CCC",
+          "source": "yahoo"
+        },
+        "spark": [
+          1442.10009765625,
+          1428.8314208984375,
+          1509.607177734375,
+          1445.989990234375
+        ]
+      },
+      "meta": {
+        "name": "Ethereum USD",
+        "currency": "USD",
+        "exchange": "CCC",
+        "source": "yahoo"
+      },
+      "error": null
+    },
+    {
       "symbol": "INDA",
       "category": "etf",
       "region": "India",
@@ -46800,11 +46878,11 @@
       "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
         "symbol": "7203.T",
-        "price": 3368,
+        "price": 3365,
         "prevClose": null,
-        "changePct": -0.15,
-        "time": "2026-12-11T04:54:49.000Z",
-        "asOf": "2026-12-11T04:54:49.000Z",
+        "changePct": -0.24,
+        "time": "2026-12-11T06:30:00.000Z",
+        "asOf": "2026-12-11T06:30:00.000Z",
         "currency": "JPY",
         "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
@@ -46813,29 +46891,7 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for BTC-USD (HTTP 403)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ETH-USD (HTTP 403)"
+      "error": "history unavailable for 7203.T (fetch failed)"
     },
     {
       "symbol": "ADYEY",
@@ -46857,40 +46913,29 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "error": "history unavailable for ADYEY (fetch failed)"
     },
     {
-      "symbol": "SOL-USD",
+      "symbol": "BTC-USD",
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 46798,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-11T07:07:00.000Z",
+        "asOf": "2026-12-11T07:07:00.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
-      "symbol": "ADA-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ADA-USD (HTTP 403)"
+      "error": "history unavailable for BTC-USD (fetch failed)"
     },
     {
       "symbol": "RELIANCE.NS",
@@ -46898,10 +46943,43 @@
       "region": "India",
       "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
       "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (HTTP 403)",
+      "quoteError": "history unavailable for RELIANCE.NS (fetch failed)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
+      "error": "history unavailable for RELIANCE.NS (fetch failed)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for SOL-USD (fetch failed)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for SOL-USD (fetch failed)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for XRP-USD (fetch failed)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for XRP-USD (fetch failed)"
+    },
+    {
+      "symbol": "ADA-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ADA-USD (fetch failed)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADA-USD (fetch failed)"
     }
   ]
 }
