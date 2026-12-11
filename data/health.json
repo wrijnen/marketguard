@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T12:54:30.944Z",
+  "generatedAt": "2026-12-11T14:42:08.958Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
@@ -12,7 +12,8 @@
   },
   "quotesBySource": {
     "cnbc": 43,
-    "error": 6
+    "coingecko": 1,
+    "error": 5
   },
   "errors": [
     {
@@ -56,16 +57,16 @@
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
       "symbol": "ETH-USD",
       "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
       "error": "history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
