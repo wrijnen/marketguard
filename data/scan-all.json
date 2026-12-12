@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-12T16:57:18.999Z",
+  "generatedAt": "2026-12-12T17:57:43.587Z",
   "scope": "all",
   "entries": [
     {
@@ -45661,6 +45661,88 @@
       "error": null
     },
     {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 47898.30078125,
+        "prevClose": 46930.4453125,
+        "changePct": 2.0623189537308955,
+        "time": "2026-12-12T00:00:00.000Z",
+        "asOf": "2026-12-12T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Bitcoin USD",
+        "source": "yahoo-close",
+        "realTime": false
+      },
+      "quoteError": null,
+      "snapshot": {
+        "symbol": "BTC-USD",
+        "asOf": 1797033600000,
+        "splitsAdjusted": 0,
+        "stopPctUsed": 15,
+        "close": 47898.30078125,
+        "prevClose": 46930.4453125,
+        "changePct": 2.0623189537308955,
+        "ma50": null,
+        "ma200": 47884.6046875,
+        "ma50series": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ma200series": [
+          null,
+          null,
+          null,
+          null,
+          47884.6046875
+        ],
+        "high": 50420.12890625,
+        "low": 45646.015625,
+        "stop": 42857.109570312496,
+        "stopAtr": null,
+        "dist": 10.524780897678317,
+        "distAtr": null,
+        "pctFromHigh": -5.001629665979291,
+        "trend3m": 1.2702172459658323,
+        "volPct": null,
+        "atr14": null,
+        "atrPct": null,
+        "status": "safe",
+        "threshold": 5,
+        "badges": [
+          "nearTop",
+          "aboveMA200",
+          "safeBuffer"
+        ],
+        "meta": {
+          "name": "Bitcoin USD",
+          "currency": "USD",
+          "exchange": "CCC",
+          "source": "yahoo"
+        },
+        "spark": [
+          47297.51953125,
+          50420.12890625,
+          46876.62890625,
+          46930.4453125,
+          47898.30078125
+        ]
+      },
+      "meta": {
+        "name": "Bitcoin USD",
+        "currency": "USD",
+        "exchange": "CCC",
+        "source": "yahoo"
+      },
+      "error": null
+    },
+    {
       "symbol": "INDA",
       "category": "etf",
       "region": "India",
@@ -46800,28 +46882,6 @@
       "error": null
     },
     {
-      "symbol": "ADYEY",
-      "category": "stock",
-      "region": "EU",
-      "note": "US ADR (Adyen), USD",
-      "quote": {
-        "symbol": "ADYEY",
-        "price": 8.65,
-        "prevClose": null,
-        "changePct": -0.12,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Adyen N.V.",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ADYEY (fetch failed)"
-    },
-    {
       "symbol": "7203.T",
       "category": "stock",
       "region": "Asia",
@@ -46841,40 +46901,7 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for 7203.T (fetch failed)"
-    },
-    {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (fetch failed)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for BTC-USD (fetch failed)"
-    },
-    {
-      "symbol": "RELIANCE.NS",
-      "category": "stock",
-      "region": "India",
-      "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
-      "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (fetch failed)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for RELIANCE.NS (fetch failed)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (fetch failed)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ETH-USD (fetch failed)"
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
@@ -46882,10 +46909,10 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for SOL-USD (fetch failed)"
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
@@ -46893,10 +46920,21 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for XRP-USD (fetch failed)"
+      "error": "history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
@@ -46904,10 +46942,43 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADA-USD (fetch failed)"
+      "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ADYEY",
+      "category": "stock",
+      "region": "EU",
+      "note": "US ADR (Adyen), USD",
+      "quote": {
+        "symbol": "ADYEY",
+        "price": 8.65,
+        "prevClose": null,
+        "changePct": -0.12,
+        "time": "2026-12-11T00:00:00.000Z",
+        "asOf": "2026-12-11T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Adyen N.V.",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "category": "stock",
+      "region": "India",
+      "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
+      "quote": null,
+      "quoteError": "history unavailable for RELIANCE.NS (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
     }
   ]
 }
