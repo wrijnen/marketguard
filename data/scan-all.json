@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-12T11:32:35.131Z",
+  "generatedAt": "2026-12-12T12:57:57.722Z",
   "scope": "all",
   "entries": [
     {
@@ -46822,17 +46822,6 @@
       "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
-      "symbol": "SOL-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -46853,6 +46842,39 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "category": "stock",
+      "region": "India",
+      "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
+      "quote": null,
+      "quoteError": "history unavailable for RELIANCE.NS (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for SOL-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "7203.T",
@@ -46877,17 +46899,6 @@
       "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
       "symbol": "ADA-USD",
       "category": "crypto",
       "region": "Global",
@@ -46897,17 +46908,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
-      "symbol": "RELIANCE.NS",
-      "category": "stock",
-      "region": "India",
-      "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
-      "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
     }
   ]
 }
