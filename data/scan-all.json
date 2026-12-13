@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-13T19:02:19.662Z",
+  "generatedAt": "2026-12-13T20:29:28.164Z",
   "scope": "all",
   "entries": [
     {
@@ -10478,14 +10478,14 @@
       "quote": {
         "symbol": "SMH",
         "price": 427.03,
-        "prevClose": 413.49,
-        "changePct": 3.2745652857384613,
-        "time": "2026-12-11T16:00:00.000Z",
-        "asOf": "2026-12-11T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": 3.27,
+        "time": "2026-12-11T00:00:00.000Z",
+        "asOf": "2026-12-11T00:00:00.000Z",
         "currency": "USD",
         "name": "VanEck Semiconductor ETF",
-        "source": "nasdaq-close",
-        "realTime": false
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -35371,14 +35371,14 @@
       "quote": {
         "symbol": "SHOP",
         "price": 161.28,
-        "prevClose": 146.2,
-        "changePct": 10.314637482900146,
-        "time": "2026-12-11T16:00:00.000Z",
-        "asOf": "2026-12-11T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": 10.31,
+        "time": "2026-12-11T00:00:00.000Z",
+        "asOf": "2026-12-11T00:00:00.000Z",
         "currency": "USD",
-        "name": "Shopify Inc. Class A Subordinate Voting Shares",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Shopify Inc.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -38781,14 +38781,14 @@
       "quote": {
         "symbol": "SPY",
         "price": 705.29,
-        "prevClose": null,
-        "changePct": 0.25,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
+        "prevClose": 703.5,
+        "changePct": 0.25444207533759255,
+        "time": "2026-12-11T16:00:00.000Z",
+        "asOf": "2026-12-11T16:00:00.000Z",
         "currency": "USD",
-        "name": "SPDR S&P 500 ETF Trust",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "State Street SPDR S&P 500 ETF Trust",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
@@ -46718,28 +46718,6 @@
       "error": null
     },
     {
-      "symbol": "ADYEY",
-      "category": "stock",
-      "region": "EU",
-      "note": "US ADR (Adyen), USD",
-      "quote": {
-        "symbol": "ADYEY",
-        "price": 8.65,
-        "prevClose": null,
-        "changePct": -0.12,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Adyen N.V.",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ADYEY (HTTP 403)"
-    },
-    {
       "symbol": "7203.T",
       "category": "stock",
       "region": "Asia",
@@ -46762,26 +46740,26 @@
       "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
+      "symbol": "ADYEY",
+      "category": "stock",
+      "region": "EU",
+      "note": "US ADR (Adyen), USD",
       "quote": {
-        "symbol": "BTC-USD",
-        "price": 47988,
+        "symbol": "ADYEY",
+        "price": 8.65,
         "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-13T19:02:26.000Z",
-        "asOf": "2026-12-13T19:02:26.000Z",
+        "changePct": -0.12,
+        "time": "2026-12-11T00:00:00.000Z",
+        "asOf": "2026-12-11T00:00:00.000Z",
         "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
+        "name": "Adyen N.V.",
+        "realTime": false,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for BTC-USD (HTTP 403)"
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
@@ -46826,6 +46804,17 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
