@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-13T14:21:00.432Z",
+  "generatedAt": "2026-12-13T15:38:39.891Z",
   "scope": "all",
   "entries": [
     {
@@ -35371,14 +35371,14 @@
       "quote": {
         "symbol": "SHOP",
         "price": 161.28,
-        "prevClose": null,
-        "changePct": 10.31,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
+        "prevClose": 146.2,
+        "changePct": 10.314637482900146,
+        "time": "2026-12-11T16:00:00.000Z",
+        "asOf": "2026-12-11T16:00:00.000Z",
         "currency": "USD",
-        "name": "Shopify Inc.",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "Shopify Inc. Class A Subordinate Voting Shares",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
@@ -46718,17 +46718,6 @@
       "error": null
     },
     {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for BTC-USD (HTTP 403)"
-    },
-    {
       "symbol": "7203.T",
       "category": "stock",
       "region": "Asia",
@@ -46762,6 +46751,17 @@
       "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for BTC-USD (HTTP 403)"
+    },
+    {
       "symbol": "SOL-USD",
       "category": "crypto",
       "region": "Global",
@@ -46771,17 +46771,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
@@ -46815,6 +46804,17 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
