@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-13T21:34:09.436Z",
+  "generatedAt": "2026-12-13T22:55:42.761Z",
   "scope": "tracked",
   "rows": [
     {
@@ -3422,14 +3422,14 @@
       "quote": {
         "symbol": "ASML",
         "price": 1313.11,
-        "prevClose": null,
-        "changePct": 5.3,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
+        "prevClose": 1247.01,
+        "changePct": 5.300679224705488,
+        "time": "2026-12-11T16:00:00.000Z",
+        "asOf": "2026-12-11T16:00:00.000Z",
         "currency": "USD",
-        "name": "ASML Holding N.V.",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "ASML Holding N.V. New York Registry Shares",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
@@ -14739,14 +14739,14 @@
       "quote": {
         "symbol": "KO",
         "price": 94.18,
-        "prevClose": null,
-        "changePct": -1.05,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
+        "prevClose": 95.18,
+        "changePct": -1.0506408909434755,
+        "time": "2026-12-11T16:00:00.000Z",
+        "asOf": "2026-12-11T16:00:00.000Z",
         "currency": "USD",
-        "name": "Coca-Cola Co",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "Coca-Cola Company (The) Common Stock",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
