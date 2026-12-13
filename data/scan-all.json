@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-13T07:44:55.936Z",
+  "generatedAt": "2026-12-13T09:37:10.672Z",
   "scope": "all",
   "entries": [
     {
@@ -12738,14 +12738,14 @@
       "quote": {
         "symbol": "ASML",
         "price": 1313.11,
-        "prevClose": null,
-        "changePct": 5.3,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
+        "prevClose": 1247.01,
+        "changePct": 5.300679224705488,
+        "time": "2026-12-11T16:00:00.000Z",
+        "asOf": "2026-12-11T16:00:00.000Z",
         "currency": "USD",
-        "name": "ASML Holding N.V.",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "ASML Holding N.V. New York Registry Shares",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
@@ -46718,28 +46718,6 @@
       "error": null
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3365,
-        "prevClose": null,
-        "changePct": -0.24,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
       "symbol": "BTC-USD",
       "category": "crypto",
       "region": "Global",
@@ -46749,28 +46727,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for BTC-USD (HTTP 403)"
-    },
-    {
-      "symbol": "ADYEY",
-      "category": "stock",
-      "region": "EU",
-      "note": "US ADR (Adyen), USD",
-      "quote": {
-        "symbol": "ADYEY",
-        "price": 8.65,
-        "prevClose": null,
-        "changePct": -0.12,
-        "time": "2026-12-11T00:00:00.000Z",
-        "asOf": "2026-12-11T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Adyen N.V.",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
@@ -46795,17 +46751,6 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "ADA-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
       "symbol": "XRP-USD",
       "category": "crypto",
       "region": "Global",
@@ -46817,6 +46762,39 @@
       "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
+      "symbol": "ADYEY",
+      "category": "stock",
+      "region": "EU",
+      "note": "US ADR (Adyen), USD",
+      "quote": {
+        "symbol": "ADYEY",
+        "price": 8.65,
+        "prevClose": null,
+        "changePct": -0.12,
+        "time": "2026-12-11T00:00:00.000Z",
+        "asOf": "2026-12-11T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Adyen N.V.",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "ADA-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ADA-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
       "symbol": "RELIANCE.NS",
       "category": "stock",
       "region": "India",
@@ -46826,6 +46804,17 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for RELIANCE.NS (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": null,
+      "quoteError": "history unavailable for 7203.T (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (HTTP 403)"
     }
   ]
 }
