@@ -314,7 +314,7 @@
     "symbol": "^VIX",
     "price": 23.25,
     "prevClose": null,
-    "changePct": -11.36,
+    "changePct": null,
     "time": "2026-12-11T00:00:00.000Z",
     "asOf": "2026-12-11T00:00:00.000Z",
     "currency": "USD",
