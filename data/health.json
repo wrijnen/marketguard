@@ -1,12 +1,11 @@
 {
-  "generatedAt": "2026-12-14T23:08:46.969Z",
+  "generatedAt": "2026-12-14T23:22:30.389Z",
   "demo": false,
   "totalSymbols": 49,
-  "okSymbols": 42,
+  "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "yahoo": 1,
-    "nasdaq": 36,
+    "nasdaq": 37,
     "error": 5,
     "yahoo(cached)": 3,
     "nasdaq-proxy": 4
@@ -21,36 +20,32 @@
       "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
       "symbol": "RELIANCE.NS",
       "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
       "symbol": "SOL-USD",
       "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
     },
     {
-      "symbol": "RELIANCE.NS",
-      "error": "quote: history unavailable for RELIANCE.NS (HTTP 403)"
+      "symbol": "XRP-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
@@ -61,12 +56,12 @@
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
       "symbol": "ETH-USD",
       "error": "history unavailable for ETH-USD (HTTP 403)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
@@ -79,6 +74,10 @@
     {
       "symbol": "7203.T",
       "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "error": "history unavailable for RELIANCE.NS (HTTP 403)"
     }
   ]
 }
