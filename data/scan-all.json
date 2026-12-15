@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-15T04:27:01.484Z",
+  "generatedAt": "2026-12-15T06:13:24.656Z",
   "scope": "all",
   "entries": [
     {
@@ -7069,8 +7069,8 @@
         "price": 24.61,
         "prevClose": null,
         "changePct": 5.85,
-        "time": "2026-12-14T21:15:01.000Z",
-        "asOf": "2026-12-14T21:15:01.000Z",
+        "time": "2026-12-14T00:00:00.000Z",
+        "asOf": "2026-12-14T00:00:00.000Z",
         "currency": "USD",
         "name": "CBOE Volatility Index",
         "realTime": true,
@@ -25129,8 +25129,8 @@
         "price": 23308.749,
         "prevClose": null,
         "changePct": -1.18,
-        "time": "2026-12-14T22:15:59.000Z",
-        "asOf": "2026-12-14T22:15:59.000Z",
+        "time": "2026-12-14T00:00:00.000Z",
+        "asOf": "2026-12-14T00:00:00.000Z",
         "currency": "USD",
         "name": "NASDAQ Composite",
         "realTime": true,
@@ -34174,8 +34174,8 @@
         "price": 48499.55,
         "prevClose": null,
         "changePct": -1.01,
-        "time": "2026-12-14T21:53:36.000Z",
-        "asOf": "2026-12-14T21:53:36.000Z",
+        "time": "2026-12-14T00:00:00.000Z",
+        "asOf": "2026-12-14T00:00:00.000Z",
         "currency": "USD",
         "name": "Dow Jones Industrial Average",
         "realTime": true,
@@ -36438,8 +36438,8 @@
         "price": 6984.58,
         "prevClose": null,
         "changePct": -1.15,
-        "time": "2026-12-14T21:53:31.000Z",
-        "asOf": "2026-12-14T21:53:31.000Z",
+        "time": "2026-12-14T00:00:00.000Z",
+        "asOf": "2026-12-14T00:00:00.000Z",
         "currency": "USD",
         "name": "S&P 500 Index",
         "realTime": true,
@@ -46631,8 +46631,8 @@
         "price": 8.58,
         "prevClose": null,
         "changePct": -0.81,
-        "time": "2026-12-14T20:59:59.000Z",
-        "asOf": "2026-12-14T20:59:59.000Z",
+        "time": "2026-12-14T00:00:00.000Z",
+        "asOf": "2026-12-14T00:00:00.000Z",
         "currency": "USD",
         "name": "Adyen N.V.",
         "realTime": false,
@@ -46642,6 +46642,17 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
@@ -46666,26 +46677,26 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (HTTP 403)",
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3421,
+        "prevClose": null,
+        "changePct": -0.84,
+        "time": "2026-12-15T05:59:06.000Z",
+        "asOf": "2026-12-15T05:59:06.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for XRP-USD (HTTP 403)"
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
@@ -46699,26 +46710,15 @@
       "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3426,
-        "prevClose": null,
-        "changePct": -0.7,
-        "time": "2026-12-15T04:12:39.000Z",
-        "asOf": "2026-12-15T04:12:39.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for XRP-USD (HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
+      "error": "history unavailable for XRP-USD (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
