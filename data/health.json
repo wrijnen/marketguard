@@ -1,24 +1,33 @@
 {
-  "generatedAt": "2026-12-15T14:50:01.884Z",
+  "generatedAt": "2026-12-15T15:59:29.747Z",
   "demo": false,
   "totalSymbols": 49,
-  "okSymbols": 42,
+  "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "nasdaq": 37,
+    "nasdaq": 34,
+    "nasdaq(cached)": 3,
     "error": 5,
     "yahoo(cached)": 3,
     "nasdaq-proxy": 4
   },
   "quotesBySource": {
     "cnbc": 43,
-    "yahoo-close": 1,
+    "coingecko": 1,
     "error": 5
   },
   "errors": [
     {
+      "symbol": "CRM",
+      "error": "history fetch failed, reused cached file: history unavailable for CRM (HTTP 403)"
+    },
+    {
       "symbol": "ADYEY",
       "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "ASML",
+      "error": "history fetch failed, reused cached file: history unavailable for ASML (HTTP 403)"
     },
     {
       "symbol": "7203.T",
@@ -41,16 +50,28 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
       "symbol": "ADA-USD",
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
     },
     {
+      "symbol": "XRP-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
+      "symbol": "FXI",
+      "error": "history fetch failed, reused cached file: history unavailable for FXI (HTTP 403)"
+    },
+    {
       "symbol": "ADYEY",
       "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
+      "symbol": "BTC-USD",
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
@@ -67,10 +88,6 @@
     {
       "symbol": "ADA-USD",
       "error": "history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
