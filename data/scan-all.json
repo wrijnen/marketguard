@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-15T23:03:53.970Z",
+  "generatedAt": "2026-12-15T23:11:05.945Z",
   "scope": "all",
   "entries": [
     {
@@ -45487,86 +45487,6 @@
       "error": null
     },
     {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 44918.58984375,
-        "prevClose": 45696.640625,
-        "changePct": -1.7026432810125196,
-        "time": "2026-12-15T00:00:00.000Z",
-        "asOf": "2026-12-15T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Bitcoin USD",
-        "source": "yahoo-close",
-        "realTime": false
-      },
-      "quoteError": null,
-      "snapshot": {
-        "symbol": "BTC-USD",
-        "asOf": 1797292800000,
-        "splitsAdjusted": 0,
-        "stopPctUsed": 15,
-        "close": 44918.58984375,
-        "prevClose": 45696.640625,
-        "changePct": -1.7026432810125196,
-        "ma50": null,
-        "ma200": 46546.70234375,
-        "ma50series": [
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        "ma200series": [
-          null,
-          null,
-          null,
-          null,
-          46546.70234375
-        ],
-        "high": 47602.0625,
-        "low": 43655.39453125,
-        "stop": 40461.753124999996,
-        "stopAtr": null,
-        "dist": 9.922031689447907,
-        "distAtr": null,
-        "pctFromHigh": -5.63730333375786,
-        "trend3m": -4.286887659713168,
-        "volPct": null,
-        "atr14": null,
-        "atrPct": null,
-        "status": "watch",
-        "threshold": 5,
-        "badges": [
-          "nearTop"
-        ],
-        "meta": {
-          "name": "Bitcoin USD",
-          "currency": "USD",
-          "exchange": "CCC",
-          "source": "yahoo"
-        },
-        "spark": [
-          46930.4453125,
-          47602.0625,
-          47585.7734375,
-          45696.640625,
-          44918.58984375
-        ]
-      },
-      "meta": {
-        "name": "Bitcoin USD",
-        "currency": "USD",
-        "exchange": "CCC",
-        "source": "yahoo"
-      },
-      "error": null
-    },
-    {
       "symbol": "INDA",
       "category": "etf",
       "region": "India",
@@ -46702,6 +46622,28 @@
       "error": null
     },
     {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3429,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-15T00:00:00.000Z",
+        "asOf": "2026-12-15T00:00:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (HTTP 403)"
+    },
+    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -46735,6 +46677,28 @@
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 44915,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-15T23:10:46.000Z",
+        "asOf": "2026-12-15T23:10:46.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for BTC-USD (HTTP 403)"
+    },
+    {
       "symbol": "ETH-USD",
       "category": "crypto",
       "region": "Global",
@@ -46766,28 +46730,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3429,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-15T00:00:00.000Z",
-        "asOf": "2026-12-15T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
