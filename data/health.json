@@ -1,20 +1,18 @@
 {
-  "generatedAt": "2026-12-15T16:25:59.833Z",
+  "generatedAt": "2026-12-15T17:24:54.639Z",
   "demo": false,
   "totalSymbols": 49,
-  "okSymbols": 42,
+  "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "yahoo": 3,
-    "nasdaq": 34,
+    "nasdaq": 37,
     "error": 5,
     "yahoo(cached)": 3,
     "nasdaq-proxy": 4
   },
   "quotesBySource": {
     "cnbc": 43,
-    "yahoo-close": 1,
-    "error": 5
+    "error": 6
   },
   "errors": [
     {
@@ -48,6 +46,10 @@
     {
       "symbol": "ADA-USD",
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "BTC-USD",
+      "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
       "symbol": "ADYEY",
