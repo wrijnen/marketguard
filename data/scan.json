@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-16T08:45:29.457Z",
+  "generatedAt": "2026-12-16T09:42:53.423Z",
   "scope": "tracked",
   "rows": [
     {
@@ -1160,14 +1160,14 @@
       "quote": {
         "symbol": "NFLX",
         "price": 58.57,
-        "prevClose": 59.41,
-        "changePct": -1.413903383268804,
-        "time": "2026-12-15T16:00:00.000Z",
-        "asOf": "2026-12-15T16:00:00.000Z",
+        "prevClose": null,
+        "changePct": -1.41,
+        "time": "2026-12-15T00:00:00.000Z",
+        "asOf": "2026-12-15T00:00:00.000Z",
         "currency": "USD",
-        "name": "Netflix, Inc. Common Stock",
-        "source": "nasdaq-close",
-        "realTime": false
+        "name": "Netflix, Inc.",
+        "realTime": true,
+        "source": "cnbc"
       },
       "quoteError": null,
       "snapshot": {
@@ -9057,14 +9057,14 @@
       "quote": {
         "symbol": "JPM",
         "price": 290.41,
-        "prevClose": null,
-        "changePct": -1.25,
-        "time": "2026-12-15T00:00:00.000Z",
-        "asOf": "2026-12-15T00:00:00.000Z",
+        "prevClose": 294.09,
+        "changePct": -1.2513176238566257,
+        "time": "2026-12-15T16:00:00.000Z",
+        "asOf": "2026-12-15T16:00:00.000Z",
         "currency": "USD",
-        "name": "JPMorgan Chase & Co",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "JP Morgan Chase & Co. Common Stock",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
@@ -10187,14 +10187,14 @@
       "quote": {
         "symbol": "SHEL",
         "price": 89.88,
-        "prevClose": null,
-        "changePct": -2.6,
-        "time": "2026-12-15T00:00:00.000Z",
-        "asOf": "2026-12-15T00:00:00.000Z",
+        "prevClose": 92.28,
+        "changePct": -2.600780234070227,
+        "time": "2026-12-15T16:00:00.000Z",
+        "asOf": "2026-12-15T16:00:00.000Z",
         "currency": "USD",
-        "name": "Shell plc",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "Shell PLC American Depositary Shares (each representing two (2) Ordinary Shares) ",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
