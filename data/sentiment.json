@@ -1,8 +1,8 @@
 {
   "fearGreed": {
-    "score": 21.8857142857143,
+    "score": 22.0285714285714,
     "rating": "extreme fear",
-    "timestamp": "2026-12-16T17:56:23+00:00",
+    "timestamp": "2026-12-16T18:11:37+00:00",
     "previousClose": 22.0857142857143,
     "weekAgo": 27.9142857142857,
     "monthAgo": 31.0673189823875,
@@ -300,23 +300,23 @@
       },
       {
         "t": 1797379200000,
-        "score": 21.8571428571429,
+        "score": 22.0285714285714,
         "rating": "extreme fear"
       },
       {
-        "t": 1797443783000,
-        "score": 21.8857142857143,
+        "t": 1797444697000,
+        "score": 22.0285714285714,
         "rating": "extreme fear"
       }
     ]
   },
   "vix": {
     "symbol": "^VIX",
-    "price": 23.99,
+    "price": 24.04,
     "prevClose": null,
-    "changePct": -5.55,
-    "time": "2026-12-16T17:59:46.000Z",
-    "asOf": "2026-12-16T17:59:46.000Z",
+    "changePct": -5.35,
+    "time": "2026-12-16T18:14:01.000Z",
+    "asOf": "2026-12-16T18:14:01.000Z",
     "currency": "USD",
     "name": "CBOE Volatility Index",
     "realTime": true,
