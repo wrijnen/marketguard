@@ -2,7 +2,7 @@
   "fearGreed": {
     "score": 22.0571428571429,
     "rating": "extreme fear",
-    "timestamp": "2026-12-16T09:26:31+00:00",
+    "timestamp": "2026-12-16T10:21:16+00:00",
     "previousClose": 22.0857142857143,
     "weekAgo": 27.9142857142857,
     "monthAgo": 31.0673189823875,
@@ -304,7 +304,7 @@
         "rating": "extreme fear"
       },
       {
-        "t": 1797413191000,
+        "t": 1797416476000,
         "score": 22.0571428571429,
         "rating": "extreme fear"
       }
