@@ -310,17 +310,6 @@
       }
     ]
   },
-  "vix": {
-    "symbol": "^VIX",
-    "price": 25.4,
-    "prevClose": null,
-    "changePct": 3.21,
-    "time": "2026-12-15T00:00:00.000Z",
-    "asOf": "2026-12-15T00:00:00.000Z",
-    "currency": "USD",
-    "name": "CBOE Volatility Index",
-    "realTime": true,
-    "source": "cnbc"
-  },
+  "vix": null,
   "demo": false
 }
