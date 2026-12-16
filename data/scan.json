@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-16T07:48:57.836Z",
+  "generatedAt": "2026-12-16T08:45:29.457Z",
   "scope": "tracked",
   "rows": [
     {
@@ -1160,14 +1160,14 @@
       "quote": {
         "symbol": "NFLX",
         "price": 58.57,
-        "prevClose": null,
-        "changePct": -1.41,
-        "time": "2026-12-15T00:00:00.000Z",
-        "asOf": "2026-12-15T00:00:00.000Z",
+        "prevClose": 59.41,
+        "changePct": -1.413903383268804,
+        "time": "2026-12-15T16:00:00.000Z",
+        "asOf": "2026-12-15T16:00:00.000Z",
         "currency": "USD",
-        "name": "Netflix, Inc.",
-        "realTime": true,
-        "source": "cnbc"
+        "name": "Netflix, Inc. Common Stock",
+        "source": "nasdaq-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
