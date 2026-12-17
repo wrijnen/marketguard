@@ -1,29 +1,22 @@
 {
-  "generatedAt": "2026-12-17T16:30:17.533Z",
+  "generatedAt": "2026-12-17T16:58:53.165Z",
   "demo": false,
   "totalSymbols": 49,
-  "okSymbols": 1,
+  "okSymbols": 2,
   "status": "degraded",
   "historyBySource": {
-    "nasdaq(cached)": 34,
+    "yahoo": 2,
+    "nasdaq(cached)": 32,
     "yahoo(cached)": 6,
     "error": 5,
     "nasdaq-proxy(cached)": 4
   },
   "quotesBySource": {
     "cnbc": 43,
-    "error": 3,
-    "coingecko": 3
+    "error": 2,
+    "coingecko": 4
   },
   "errors": [
-    {
-      "symbol": "AAPL",
-      "error": "history fetch failed, reused cached file: history unavailable for AAPL (HTTP 403)"
-    },
-    {
-      "symbol": "AMZN",
-      "error": "history fetch failed, reused cached file: history unavailable for AMZN (HTTP 403)"
-    },
     {
       "symbol": "MSFT",
       "error": "history fetch failed, reused cached file: history unavailable for MSFT (HTTP 403)"
@@ -33,16 +26,12 @@
       "error": "history fetch failed, reused cached file: history unavailable for NVDA (HTTP 403)"
     },
     {
-      "symbol": "GOOGL",
-      "error": "history fetch failed, reused cached file: history unavailable for GOOGL (HTTP 403)"
-    },
-    {
       "symbol": "META",
       "error": "history fetch failed, reused cached file: history unavailable for META (HTTP 403)"
     },
     {
-      "symbol": "TSLA",
-      "error": "history fetch failed, reused cached file: history unavailable for TSLA (HTTP 403)"
+      "symbol": "AMZN",
+      "error": "history fetch failed, reused cached file: history unavailable for AMZN (HTTP 403)"
     },
     {
       "symbol": "JPM",
@@ -51,6 +40,10 @@
     {
       "symbol": "AMD",
       "error": "history fetch failed, reused cached file: history unavailable for AMD (HTTP 403)"
+    },
+    {
+      "symbol": "TSLA",
+      "error": "history fetch failed, reused cached file: history unavailable for TSLA (HTTP 403)"
     },
     {
       "symbol": "NFLX",
@@ -65,12 +58,12 @@
       "error": "history fetch failed, reused cached file: history unavailable for CRM (HTTP 403)"
     },
     {
-      "symbol": "ORCL",
-      "error": "history fetch failed, reused cached file: history unavailable for ORCL (HTTP 403)"
-    },
-    {
       "symbol": "COST",
       "error": "history fetch failed, reused cached file: history unavailable for COST (HTTP 403)"
+    },
+    {
+      "symbol": "ORCL",
+      "error": "history fetch failed, reused cached file: history unavailable for ORCL (HTTP 403)"
     },
     {
       "symbol": "COIN",
@@ -81,48 +74,44 @@
       "error": "history fetch failed, reused cached file: history unavailable for PLTR (HTTP 403)"
     },
     {
-      "symbol": "SHOP",
-      "error": "history fetch failed, reused cached file: history unavailable for SHOP (HTTP 403)"
-    },
-    {
       "symbol": "MSTR",
       "error": "history fetch failed, reused cached file: history unavailable for MSTR (HTTP 403)"
     },
     {
-      "symbol": "ASML",
-      "error": "history fetch failed, reused cached file: history unavailable for ASML (HTTP 403)"
+      "symbol": "SHOP",
+      "error": "history fetch failed, reused cached file: history unavailable for SHOP (HTTP 403)"
     },
     {
       "symbol": "KO",
       "error": "history fetch failed, reused cached file: history unavailable for KO (HTTP 403)"
     },
     {
-      "symbol": "ING",
-      "error": "history fetch failed, reused cached file: history unavailable for ING (HTTP 403)"
+      "symbol": "ASML",
+      "error": "history fetch failed, reused cached file: history unavailable for ASML (HTTP 403)"
     },
     {
       "symbol": "SHEL",
       "error": "history fetch failed, reused cached file: history unavailable for SHEL (HTTP 403)"
     },
     {
-      "symbol": "NVO",
-      "error": "history fetch failed, reused cached file: history unavailable for NVO (HTTP 403)"
-    },
-    {
-      "symbol": "SAP",
-      "error": "history fetch failed, reused cached file: history unavailable for SAP (HTTP 403)"
+      "symbol": "ING",
+      "error": "history fetch failed, reused cached file: history unavailable for ING (HTTP 403)"
     },
     {
       "symbol": "TSM",
       "error": "history fetch failed, reused cached file: history unavailable for TSM (HTTP 403)"
     },
     {
-      "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (HTTP 403)"
+      "symbol": "SAP",
+      "error": "history fetch failed, reused cached file: history unavailable for SAP (HTTP 403)"
     },
     {
-      "symbol": "BABA",
-      "error": "history fetch failed, reused cached file: history unavailable for BABA (HTTP 403)"
+      "symbol": "NVO",
+      "error": "history fetch failed, reused cached file: history unavailable for NVO (HTTP 403)"
+    },
+    {
+      "symbol": "ADYEY",
+      "error": "history unavailable for ADYEY (HTTP 403)"
     },
     {
       "symbol": "TM",
@@ -137,12 +126,16 @@
       "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
-      "symbol": "RELIANCE.NS",
-      "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
+      "symbol": "BABA",
+      "error": "history fetch failed, reused cached file: history unavailable for BABA (HTTP 403)"
     },
     {
       "symbol": "SPY",
       "error": "history fetch failed, reused cached file: history unavailable for SPY (HTTP 403)"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
     },
     {
       "symbol": "QQQ",
@@ -153,48 +146,48 @@
       "error": "history fetch failed, reused cached file: history unavailable for IWM (HTTP 403)"
     },
     {
-      "symbol": "VTI",
-      "error": "history fetch failed, reused cached file: history unavailable for VTI (HTTP 403)"
-    },
-    {
       "symbol": "SMH",
       "error": "history fetch failed, reused cached file: history unavailable for SMH (HTTP 403)"
-    },
-    {
-      "symbol": "ARKK",
-      "error": "history fetch failed, reused cached file: history unavailable for ARKK (HTTP 403)"
     },
     {
       "symbol": "XLF",
       "error": "history fetch failed, reused cached file: history unavailable for XLF (HTTP 403)"
     },
     {
-      "symbol": "FXI",
-      "error": "history fetch failed, reused cached file: history unavailable for FXI (HTTP 403)"
+      "symbol": "VTI",
+      "error": "history fetch failed, reused cached file: history unavailable for VTI (HTTP 403)"
     },
     {
-      "symbol": "INDA",
-      "error": "history fetch failed, reused cached file: history unavailable for INDA (HTTP 403)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
+      "symbol": "ARKK",
+      "error": "history fetch failed, reused cached file: history unavailable for ARKK (HTTP 403)"
     },
     {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (HTTP 403)"
     },
     {
-      "symbol": "XRP-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
       "error": "history unavailable for SOL-USD (HTTP 403)"
     },
     {
+      "symbol": "XRP-USD",
+      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
+    },
+    {
       "symbol": "ADA-USD",
       "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
+    },
+    {
+      "symbol": "INDA",
+      "error": "history fetch failed, reused cached file: history unavailable for INDA (HTTP 403)"
+    },
+    {
+      "symbol": "FXI",
+      "error": "history fetch failed, reused cached file: history unavailable for FXI (HTTP 403)"
     },
     {
       "symbol": ".SPX",
@@ -213,8 +206,8 @@
       "error": "history fetch failed, reused cached file: history unavailable for .VIX (This operation was aborted)"
     },
     {
-      "symbol": "NVDA",
-      "error": "history unavailable for NVDA (fetch failed)"
+      "symbol": "META",
+      "error": "history unavailable for META (fetch failed)"
     },
     {
       "symbol": "MSFT",
@@ -225,24 +218,12 @@
       "error": "history unavailable for AMZN (fetch failed)"
     },
     {
-      "symbol": "AAPL",
-      "error": "history unavailable for AAPL (fetch failed)"
+      "symbol": "NVDA",
+      "error": "history unavailable for NVDA (fetch failed)"
     },
     {
       "symbol": "JPM",
       "error": "history unavailable for JPM (fetch failed)"
-    },
-    {
-      "symbol": "TSLA",
-      "error": "history unavailable for TSLA (fetch failed)"
-    },
-    {
-      "symbol": "META",
-      "error": "history unavailable for META (fetch failed)"
-    },
-    {
-      "symbol": "GOOGL",
-      "error": "history unavailable for GOOGL (fetch failed)"
     },
     {
       "symbol": "AMD",
@@ -253,32 +234,44 @@
       "error": "history unavailable for NFLX (fetch failed)"
     },
     {
-      "symbol": "AVGO",
-      "error": "history unavailable for AVGO (fetch failed)"
-    },
-    {
-      "symbol": "CRM",
-      "error": "history unavailable for CRM (fetch failed)"
-    },
-    {
-      "symbol": "MSTR",
-      "error": "history unavailable for MSTR (fetch failed)"
-    },
-    {
-      "symbol": "ORCL",
-      "error": "history unavailable for ORCL (fetch failed)"
-    },
-    {
-      "symbol": "PLTR",
-      "error": "history unavailable for PLTR (fetch failed)"
+      "symbol": "TSLA",
+      "error": "history unavailable for TSLA (fetch failed)"
     },
     {
       "symbol": "COST",
       "error": "history unavailable for COST (fetch failed)"
     },
     {
+      "symbol": "ORCL",
+      "error": "history unavailable for ORCL (fetch failed)"
+    },
+    {
+      "symbol": "CRM",
+      "error": "history unavailable for CRM (fetch failed)"
+    },
+    {
+      "symbol": "AVGO",
+      "error": "history unavailable for AVGO (fetch failed)"
+    },
+    {
+      "symbol": "COIN",
+      "error": "history unavailable for COIN (fetch failed)"
+    },
+    {
+      "symbol": "MSTR",
+      "error": "history unavailable for MSTR (fetch failed)"
+    },
+    {
+      "symbol": "PLTR",
+      "error": "history unavailable for PLTR (fetch failed)"
+    },
+    {
       "symbol": "SHOP",
       "error": "history unavailable for SHOP (fetch failed)"
+    },
+    {
+      "symbol": "ING",
+      "error": "history unavailable for ING (fetch failed)"
     },
     {
       "symbol": "SHEL",
@@ -301,36 +294,28 @@
       "error": "history unavailable for SAP (fetch failed)"
     },
     {
-      "symbol": "ING",
-      "error": "history unavailable for ING (fetch failed)"
+      "symbol": "TSM",
+      "error": "history unavailable for TSM (fetch failed)"
     },
     {
       "symbol": "ADYEY",
       "error": "history unavailable for ADYEY (fetch failed)"
     },
     {
-      "symbol": "BABA",
-      "error": "history unavailable for BABA (fetch failed)"
-    },
-    {
-      "symbol": "TSM",
-      "error": "history unavailable for TSM (fetch failed)"
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (fetch failed)"
     },
     {
       "symbol": "TM",
       "error": "history unavailable for TM (fetch failed)"
     },
     {
+      "symbol": "BABA",
+      "error": "history unavailable for BABA (fetch failed)"
+    },
+    {
       "symbol": "SONY",
       "error": "history unavailable for SONY (fetch failed)"
-    },
-    {
-      "symbol": "SPY",
-      "error": "history unavailable for SPY (fetch failed)"
-    },
-    {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (fetch failed)"
     },
     {
       "symbol": "QQQ",
@@ -341,6 +326,10 @@
       "error": "history unavailable for IWM (fetch failed)"
     },
     {
+      "symbol": "SPY",
+      "error": "history unavailable for SPY (fetch failed)"
+    },
+    {
       "symbol": "VTI",
       "error": "history unavailable for VTI (fetch failed)"
     },
@@ -349,40 +338,40 @@
       "error": "history unavailable for SMH (fetch failed)"
     },
     {
-      "symbol": "RELIANCE.NS",
-      "error": "history unavailable for RELIANCE.NS (fetch failed)"
-    },
-    {
-      "symbol": "ARKK",
-      "error": "history unavailable for ARKK (fetch failed)"
-    },
-    {
       "symbol": "XLF",
       "error": "history unavailable for XLF (fetch failed)"
     },
     {
-      "symbol": "FXI",
-      "error": "history unavailable for FXI (fetch failed)"
-    },
-    {
-      "symbol": "INDA",
-      "error": "history unavailable for INDA (fetch failed)"
+      "symbol": "RELIANCE.NS",
+      "error": "history unavailable for RELIANCE.NS (fetch failed)"
     },
     {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (fetch failed)"
     },
     {
+      "symbol": "ARKK",
+      "error": "history unavailable for ARKK (fetch failed)"
+    },
+    {
+      "symbol": "INDA",
+      "error": "history unavailable for INDA (fetch failed)"
+    },
+    {
+      "symbol": "FXI",
+      "error": "history unavailable for FXI (fetch failed)"
+    },
+    {
       "symbol": "ETH-USD",
       "error": "history unavailable for ETH-USD (fetch failed)"
     },
     {
-      "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (fetch failed)"
-    },
-    {
       "symbol": "XRP-USD",
       "error": "history unavailable for XRP-USD (fetch failed)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "error": "history unavailable for SOL-USD (fetch failed)"
     },
     {
       "symbol": "ADA-USD",
