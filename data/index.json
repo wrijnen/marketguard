@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T17:59:32.317Z",
+  "generatedAt": "2026-12-17T18:59:46.792Z",
   "demo": false,
   "symbols": [
     "AAPL",
@@ -70,8 +70,8 @@
   ],
   "health": "degraded",
   "pipeline": {
-    "quotes": "CNBC real-time -> Yahoo v7 -> Stooq -> latest session close; crypto via CoinGecko (per-row quote.source, quote.realTime)",
-    "history": "Yahoo adjusted close -> Nasdaq API (stocks/etf) -> Stooq; crypto via CoinGecko; indices via proxy ETF scaled to the index level (per-file meta.source)",
-    "refreshedBy": "GitHub Actions \"Update Pages market data\": every 5 min on weekdays 13-22 UTC, every 30 min otherwise, and on pushes to the code branch. Fails loudly (exit 1) when no symbol could be fetched."
+    "quotes": "CNBC -> Yahoo v7 -> Stooq -> latest session close; crypto via CoinGecko (per-row source, timestamp, and freshness)",
+    "history": "Split-adjusted Yahoo OHLCV -> Nasdaq -> Stooq; crypto via CoinGecko; index proxies scaled to current index quotes; fresh and cached histories used",
+    "refreshedBy": "Serialized GitHub Actions refresh: every 5 min on weekdays 13-22 UTC, every 30 min in other hours and on weekends. Exit 1 when no usable fresh or cached snapshot remains."
   }
 }

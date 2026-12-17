@@ -1,408 +1,249 @@
 {
-  "generatedAt": "2026-12-17T17:59:32.317Z",
+  "generatedAt": "2026-12-17T18:59:46.792Z",
   "demo": false,
   "totalSymbols": 49,
-  "okSymbols": 1,
+  "okSymbols": 44,
+  "freshSymbols": 0,
+  "cachedSymbols": 44,
   "status": "degraded",
   "historyBySource": {
-    "yahoo(cached)": 9,
     "nasdaq(cached)": 31,
+    "yahoo(cached)": 9,
     "error": 5,
     "nasdaq-proxy(cached)": 4
   },
   "quotesBySource": {
     "cnbc": 43,
-    "error": 3,
-    "coingecko": 3
+    "error": 6
   },
   "errors": [
     {
-      "symbol": "AAPL",
-      "error": "history fetch failed, reused cached file: history unavailable for AAPL (HTTP 403)"
-    },
-    {
       "symbol": "AMZN",
-      "error": "history fetch failed, reused cached file: history unavailable for AMZN (HTTP 403)"
-    },
-    {
-      "symbol": "NVDA",
-      "error": "history fetch failed, reused cached file: history unavailable for NVDA (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for AMZN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "MSFT",
-      "error": "history fetch failed, reused cached file: history unavailable for MSFT (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for MSFT (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
-      "symbol": "GOOGL",
-      "error": "history fetch failed, reused cached file: history unavailable for GOOGL (HTTP 403)"
+      "symbol": "NVDA",
+      "error": "history fetch failed, reused cached file: history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "AAPL",
+      "error": "history fetch failed, reused cached file: history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "META",
-      "error": "history fetch failed, reused cached file: history unavailable for META (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "GOOGL",
+      "error": "history fetch failed, reused cached file: history unavailable for GOOGL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "JPM",
-      "error": "history fetch failed, reused cached file: history unavailable for JPM (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "TSLA",
-      "error": "history fetch failed, reused cached file: history unavailable for TSLA (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "NFLX",
-      "error": "history fetch failed, reused cached file: history unavailable for NFLX (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for NFLX (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "AMD",
-      "error": "history fetch failed, reused cached file: history unavailable for AMD (HTTP 403)"
-    },
-    {
-      "symbol": "CRM",
-      "error": "history fetch failed, reused cached file: history unavailable for CRM (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for AMD (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "AVGO",
-      "error": "history fetch failed, reused cached file: history unavailable for AVGO (HTTP 403)"
-    },
-    {
-      "symbol": "ORCL",
-      "error": "history fetch failed, reused cached file: history unavailable for ORCL (HTTP 403)"
-    },
-    {
-      "symbol": "PLTR",
-      "error": "history fetch failed, reused cached file: history unavailable for PLTR (HTTP 403)"
-    },
-    {
-      "symbol": "COST",
-      "error": "history fetch failed, reused cached file: history unavailable for COST (HTTP 403)"
-    },
-    {
-      "symbol": "COIN",
-      "error": "history fetch failed, reused cached file: history unavailable for COIN (HTTP 403)"
-    },
-    {
-      "symbol": "SHOP",
-      "error": "history fetch failed, reused cached file: history unavailable for SHOP (HTTP 403)"
-    },
-    {
-      "symbol": "MSTR",
-      "error": "history fetch failed, reused cached file: history unavailable for MSTR (HTTP 403)"
-    },
-    {
-      "symbol": "ASML",
-      "error": "history fetch failed, reused cached file: history unavailable for ASML (HTTP 403)"
-    },
-    {
-      "symbol": "KO",
-      "error": "history fetch failed, reused cached file: history unavailable for KO (HTTP 403)"
-    },
-    {
-      "symbol": "ING",
-      "error": "history fetch failed, reused cached file: history unavailable for ING (HTTP 403)"
-    },
-    {
-      "symbol": "SHEL",
-      "error": "history fetch failed, reused cached file: history unavailable for SHEL (HTTP 403)"
-    },
-    {
-      "symbol": "SAP",
-      "error": "history fetch failed, reused cached file: history unavailable for SAP (HTTP 403)"
-    },
-    {
-      "symbol": "NVO",
-      "error": "history fetch failed, reused cached file: history unavailable for NVO (HTTP 403)"
-    },
-    {
-      "symbol": "TSM",
-      "error": "history fetch failed, reused cached file: history unavailable for TSM (HTTP 403)"
-    },
-    {
-      "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (HTTP 403)"
-    },
-    {
-      "symbol": "BABA",
-      "error": "history fetch failed, reused cached file: history unavailable for BABA (HTTP 403)"
-    },
-    {
-      "symbol": "TM",
-      "error": "history fetch failed, reused cached file: history unavailable for TM (HTTP 403)"
-    },
-    {
-      "symbol": "SONY",
-      "error": "history fetch failed, reused cached file: history unavailable for SONY (HTTP 403)"
-    },
-    {
-      "symbol": "SPY",
-      "error": "history fetch failed, reused cached file: history unavailable for SPY (HTTP 403)"
-    },
-    {
-      "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
-      "symbol": "RELIANCE.NS",
-      "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
-    },
-    {
-      "symbol": "QQQ",
-      "error": "history fetch failed, reused cached file: history unavailable for QQQ (HTTP 403)"
-    },
-    {
-      "symbol": "IWM",
-      "error": "history fetch failed, reused cached file: history unavailable for IWM (HTTP 403)"
-    },
-    {
-      "symbol": "SMH",
-      "error": "history fetch failed, reused cached file: history unavailable for SMH (HTTP 403)"
-    },
-    {
-      "symbol": "VTI",
-      "error": "history fetch failed, reused cached file: history unavailable for VTI (HTTP 403)"
-    },
-    {
-      "symbol": "XLF",
-      "error": "history fetch failed, reused cached file: history unavailable for XLF (HTTP 403)"
-    },
-    {
-      "symbol": "ARKK",
-      "error": "history fetch failed, reused cached file: history unavailable for ARKK (HTTP 403)"
-    },
-    {
-      "symbol": "FXI",
-      "error": "history fetch failed, reused cached file: history unavailable for FXI (HTTP 403)"
-    },
-    {
-      "symbol": "INDA",
-      "error": "history fetch failed, reused cached file: history unavailable for INDA (HTTP 403)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
-      "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (HTTP 403)"
-    },
-    {
-      "symbol": "BTC-USD",
-      "error": "history unavailable for BTC-USD (HTTP 403)"
-    },
-    {
-      "symbol": "XRP-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (HTTP 403)"
-    },
-    {
-      "symbol": "ADA-USD",
-      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (HTTP 403)"
-    },
-    {
-      "symbol": ".SPX",
-      "error": "history fetch failed, reused cached file: history unavailable for .SPX (This operation was aborted)"
-    },
-    {
-      "symbol": ".DJI",
-      "error": "history fetch failed, reused cached file: history unavailable for .DJI (This operation was aborted)"
-    },
-    {
-      "symbol": ".IXIC",
-      "error": "history fetch failed, reused cached file: history unavailable for .IXIC (This operation was aborted)"
-    },
-    {
-      "symbol": ".VIX",
-      "error": "history fetch failed, reused cached file: history unavailable for .VIX (This operation was aborted)"
-    },
-    {
-      "symbol": "MSFT",
-      "error": "history unavailable for MSFT (HTTP 403)"
-    },
-    {
-      "symbol": "AMZN",
-      "error": "history unavailable for AMZN (HTTP 403)"
-    },
-    {
-      "symbol": "NVDA",
-      "error": "history unavailable for NVDA (HTTP 403)"
-    },
-    {
-      "symbol": "AAPL",
-      "error": "history unavailable for AAPL (HTTP 403)"
-    },
-    {
-      "symbol": "META",
-      "error": "history unavailable for META (HTTP 403)"
-    },
-    {
-      "symbol": "GOOGL",
-      "error": "history unavailable for GOOGL (HTTP 403)"
-    },
-    {
-      "symbol": "TSLA",
-      "error": "history unavailable for TSLA (HTTP 403)"
-    },
-    {
-      "symbol": "JPM",
-      "error": "history unavailable for JPM (HTTP 403)"
+      "error": "history fetch failed, reused cached file: history unavailable for AVGO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "CRM",
-      "error": "history unavailable for CRM (fetch failed)"
-    },
-    {
-      "symbol": "AMD",
-      "error": "history unavailable for AMD (fetch failed)"
-    },
-    {
-      "symbol": "NFLX",
-      "error": "history unavailable for NFLX (fetch failed)"
-    },
-    {
-      "symbol": "ORCL",
-      "error": "history unavailable for ORCL (fetch failed)"
-    },
-    {
-      "symbol": "PLTR",
-      "error": "history unavailable for PLTR (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for CRM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "COST",
-      "error": "history unavailable for COST (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for COST (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "ORCL",
+      "error": "history fetch failed, reused cached file: history unavailable for ORCL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "PLTR",
+      "error": "history fetch failed, reused cached file: history unavailable for PLTR (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "COIN",
-      "error": "history unavailable for COIN (fetch failed)"
-    },
-    {
-      "symbol": "MSTR",
-      "error": "history unavailable for MSTR (fetch failed)"
-    },
-    {
-      "symbol": "KO",
-      "error": "history unavailable for KO (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for COIN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "SHOP",
-      "error": "history unavailable for SHOP (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for SHOP (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "MSTR",
+      "error": "history fetch failed, reused cached file: history unavailable for MSTR (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "ASML",
-      "error": "history unavailable for ASML (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for ASML (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
-      "symbol": "SHEL",
-      "error": "history unavailable for SHEL (fetch failed)"
+      "symbol": "KO",
+      "error": "history fetch failed, reused cached file: history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "ING",
-      "error": "history unavailable for ING (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for ING (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
-      "symbol": "SAP",
-      "error": "history unavailable for SAP (fetch failed)"
-    },
-    {
-      "symbol": "ADYEY",
-      "error": "history unavailable for ADYEY (fetch failed)"
+      "symbol": "SHEL",
+      "error": "history fetch failed, reused cached file: history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "NVO",
-      "error": "history unavailable for NVO (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for NVO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
-      "symbol": "BABA",
-      "error": "history unavailable for BABA (fetch failed)"
+      "symbol": "SAP",
+      "error": "history fetch failed, reused cached file: history unavailable for SAP (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "TSM",
-      "error": "history unavailable for TSM (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for TSM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
-      "symbol": "SONY",
-      "error": "history unavailable for SONY (fetch failed)"
+      "symbol": "ADYEY",
+      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "TM",
-      "error": "history unavailable for TM (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for TM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "BABA",
+      "error": "history fetch failed, reused cached file: history unavailable for BABA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "7203.T",
-      "error": "history unavailable for 7203.T (fetch failed)"
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
-      "symbol": "SPY",
-      "error": "history unavailable for SPY (fetch failed)"
-    },
-    {
-      "symbol": "QQQ",
-      "error": "history unavailable for QQQ (fetch failed)"
-    },
-    {
-      "symbol": "IWM",
-      "error": "history unavailable for IWM (fetch failed)"
-    },
-    {
-      "symbol": "VTI",
-      "error": "history unavailable for VTI (fetch failed)"
-    },
-    {
-      "symbol": "SMH",
-      "error": "history unavailable for SMH (fetch failed)"
+      "symbol": "SONY",
+      "error": "history fetch failed, reused cached file: history unavailable for SONY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
-      "error": "history unavailable for RELIANCE.NS (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "SPY",
+      "error": "history fetch failed, reused cached file: history unavailable for SPY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "IWM",
+      "error": "history fetch failed, reused cached file: history unavailable for IWM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "SMH",
+      "error": "history fetch failed, reused cached file: history unavailable for SMH (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "QQQ",
+      "error": "history fetch failed, reused cached file: history unavailable for QQQ (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "VTI",
+      "error": "history fetch failed, reused cached file: history unavailable for VTI (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "XLF",
-      "error": "history unavailable for XLF (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for XLF (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "ARKK",
-      "error": "history unavailable for ARKK (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for ARKK (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "FXI",
-      "error": "history unavailable for FXI (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for FXI (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "INDA",
-      "error": "history unavailable for INDA (fetch failed)"
-    },
-    {
-      "symbol": "BTC-USD",
-      "error": "history unavailable for BTC-USD (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for INDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (fetch failed)"
+      "error": "history unavailable for ETH-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
     },
     {
-      "symbol": "SOL-USD",
-      "error": "history unavailable for SOL-USD (fetch failed)"
+      "symbol": "BTC-USD",
+      "error": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
     },
     {
       "symbol": "XRP-USD",
-      "error": "history unavailable for XRP-USD (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "error": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
     },
     {
       "symbol": "ADA-USD",
-      "error": "history unavailable for ADA-USD (fetch failed)"
+      "error": "history fetch failed, reused cached file: history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
     },
     {
       "symbol": ".SPX",
-      "error": "history unavailable for .SPX (This operation was aborted)"
+      "error": "history fetch failed, reused cached file: history unavailable for .SPX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(SPY): This operation was aborted)"
     },
     {
       "symbol": ".DJI",
-      "error": "history unavailable for .DJI (This operation was aborted)"
+      "error": "history fetch failed, reused cached file: history unavailable for .DJI (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(DIA): This operation was aborted)"
     },
     {
       "symbol": ".IXIC",
-      "error": "history unavailable for .IXIC (This operation was aborted)"
+      "error": "history fetch failed, reused cached file: history unavailable for .IXIC (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(QQQ): This operation was aborted)"
     },
     {
       "symbol": ".VIX",
-      "error": "history unavailable for .VIX (This operation was aborted)"
+      "error": "history fetch failed, reused cached file: history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
+    },
+    {
+      "symbol": "ADA-USD",
+      "error": "quote: history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
+    },
+    {
+      "symbol": "XRP-USD",
+      "error": "quote: history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "error": "quote: history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "BTC-USD",
+      "error": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
+    },
+    {
+      "symbol": "7203.T",
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "ADYEY",
+      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
+    },
+    {
+      "symbol": "SOL-USD",
+      "error": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
     }
   ]
 }
