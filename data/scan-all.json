@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-17T03:30:34.891Z",
+  "generatedAt": "2026-12-17T04:34:59.888Z",
   "scope": "all",
   "entries": [
     {
@@ -46703,8 +46703,19 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (HTTP 403)",
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 45026,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-17T04:37:54.000Z",
+        "asOf": "2026-12-17T04:37:54.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for BTC-USD (HTTP 403)"
@@ -46754,28 +46765,6 @@
       "error": "history unavailable for ADA-USD (HTTP 403)"
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3286,
-        "prevClose": null,
-        "changePct": -0.99,
-        "time": "2026-12-17T02:30:00.000Z",
-        "asOf": "2026-12-17T02:30:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (HTTP 403)"
-    },
-    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -46796,6 +46785,28 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3281,
+        "prevClose": null,
+        "changePct": -1.14,
+        "time": "2026-12-17T04:23:15.000Z",
+        "asOf": "2026-12-17T04:23:15.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (HTTP 403)"
     },
     {
       "symbol": "RELIANCE.NS",
