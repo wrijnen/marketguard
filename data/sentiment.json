@@ -2,17 +2,12 @@
   "fearGreed": {
     "score": 22.5714285714286,
     "rating": "extreme fear",
-    "timestamp": "2026-12-16T23:59:53+00:00",
-    "previousClose": 22.0857142857143,
-    "weekAgo": 27.9142857142857,
-    "monthAgo": 31.0673189823875,
-    "yearAgo": 46.4,
+    "timestamp": "2026-12-17T01:00:00+00:00",
+    "previousClose": 22.5714285714286,
+    "weekAgo": 24.4857142857143,
+    "monthAgo": 25.9505791505792,
+    "yearAgo": 37.68571428571429,
     "history": [
-      {
-        "t": 1790294400000,
-        "score": 36.91428571428571,
-        "rating": "fear"
-      },
       {
         "t": 1790553600000,
         "score": 32.4,
@@ -304,7 +299,12 @@
         "rating": "extreme fear"
       },
       {
-        "t": 1797465593000,
+        "t": 1797465600000,
+        "score": 22.5714285714286,
+        "rating": "extreme fear"
+      },
+      {
+        "t": 1797469200000,
         "score": 22.5714285714286,
         "rating": "extreme fear"
       }
