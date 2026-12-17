@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-17T10:33:02.971Z",
+  "generatedAt": "2026-12-17T11:27:25.882Z",
   "scope": "tracked",
   "rows": [
     {
@@ -1076,7 +1076,7 @@
         "threshold": 5,
         "badges": [],
         "meta": {
-          "name": "NVIDIA Corporation Common Stock",
+          "name": "NVDA",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "NVDA",
@@ -1146,7 +1146,7 @@
         ]
       },
       "meta": {
-        "name": "NVIDIA Corporation Common Stock",
+        "name": "NVDA",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "NVDA",
@@ -2205,7 +2205,7 @@
         "threshold": 5,
         "badges": [],
         "meta": {
-          "name": "Netflix, Inc. Common Stock",
+          "name": "NFLX",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "NFLX",
@@ -2275,7 +2275,7 @@
         ]
       },
       "meta": {
-        "name": "Netflix, Inc. Common Stock",
+        "name": "NFLX",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "NFLX",
@@ -3334,7 +3334,7 @@
         "threshold": 5,
         "badges": [],
         "meta": {
-          "name": "Alphabet Inc. Class A Common Stock",
+          "name": "GOOGL",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "GOOGL",
@@ -3404,7 +3404,7 @@
         ]
       },
       "meta": {
-        "name": "Alphabet Inc. Class A Common Stock",
+        "name": "GOOGL",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "GOOGL",
@@ -4463,7 +4463,7 @@
         "threshold": 5,
         "badges": [],
         "meta": {
-          "name": "ASML Holding N.V. New York Registry Shares",
+          "name": "ASML",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "ASML",
@@ -4533,7 +4533,7 @@
         ]
       },
       "meta": {
-        "name": "ASML Holding N.V. New York Registry Shares",
+        "name": "ASML",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "ASML",
@@ -5595,7 +5595,7 @@
           "goldenCross"
         ],
         "meta": {
-          "name": "Advanced Micro Devices, Inc. Common Stock",
+          "name": "AMD",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "AMD",
@@ -5665,7 +5665,7 @@
         ]
       },
       "meta": {
-        "name": "Advanced Micro Devices, Inc. Common Stock",
+        "name": "AMD",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "AMD",
@@ -6726,7 +6726,7 @@
           "goldenCross"
         ],
         "meta": {
-          "name": "ING Group, N.V. Common Stock",
+          "name": "ING",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "ING",
@@ -6796,7 +6796,7 @@
         ]
       },
       "meta": {
-        "name": "ING Group, N.V. Common Stock",
+        "name": "ING",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "ING",
@@ -7857,7 +7857,7 @@
           "goldenCross"
         ],
         "meta": {
-          "name": "Tesla, Inc. Common Stock",
+          "name": "TSLA",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "TSLA",
@@ -7927,7 +7927,7 @@
         ]
       },
       "meta": {
-        "name": "Tesla, Inc. Common Stock",
+        "name": "TSLA",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "TSLA",
@@ -8988,7 +8988,7 @@
           "goldenCross"
         ],
         "meta": {
-          "name": "Microsoft Corporation Common Stock",
+          "name": "MSFT",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "MSFT",
@@ -9058,7 +9058,7 @@
         ]
       },
       "meta": {
-        "name": "Microsoft Corporation Common Stock",
+        "name": "MSFT",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "MSFT",
@@ -10120,7 +10120,7 @@
           "lowVol"
         ],
         "meta": {
-          "name": "JP Morgan Chase & Co. Common Stock",
+          "name": "JPM",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "JPM",
@@ -10190,7 +10190,7 @@
         ]
       },
       "meta": {
-        "name": "JP Morgan Chase & Co. Common Stock",
+        "name": "JPM",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "JPM",
@@ -11252,7 +11252,7 @@
           "lowVol"
         ],
         "meta": {
-          "name": "Shell PLC American Depositary Shares (each representing two (2) Ordinary Shares) ",
+          "name": "SHEL",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "SHEL",
@@ -11322,7 +11322,7 @@
         ]
       },
       "meta": {
-        "name": "Shell PLC American Depositary Shares (each representing two (2) Ordinary Shares) ",
+        "name": "SHEL",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "SHEL",
@@ -12386,7 +12386,7 @@
           "recovered"
         ],
         "meta": {
-          "name": "Meta Platforms, Inc. Class A Common Stock",
+          "name": "META",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "META",
@@ -12456,7 +12456,7 @@
         ]
       },
       "meta": {
-        "name": "Meta Platforms, Inc. Class A Common Stock",
+        "name": "META",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "META",
@@ -13518,7 +13518,7 @@
           "goldenCross"
         ],
         "meta": {
-          "name": "Amazon.com, Inc. Common Stock",
+          "name": "AMZN",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "AMZN",
@@ -13588,7 +13588,7 @@
         ]
       },
       "meta": {
-        "name": "Amazon.com, Inc. Common Stock",
+        "name": "AMZN",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "AMZN",
@@ -14652,7 +14652,7 @@
           "lowVol"
         ],
         "meta": {
-          "name": "Apple Inc. Common Stock",
+          "name": "AAPL",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "AAPL",
@@ -14722,7 +14722,7 @@
         ]
       },
       "meta": {
-        "name": "Apple Inc. Common Stock",
+        "name": "AAPL",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "AAPL",
@@ -15786,7 +15786,7 @@
           "lowVol"
         ],
         "meta": {
-          "name": "Coca-Cola Company (The) Common Stock",
+          "name": "KO",
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "KO",
@@ -15856,7 +15856,7 @@
         ]
       },
       "meta": {
-        "name": "Coca-Cola Company (The) Common Stock",
+        "name": "KO",
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "KO",
