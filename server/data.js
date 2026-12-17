@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { computeSnapshot, RANGE_DAYS, sliceRange } from './indicators.js';
+import { adjustSplits, computeSnapshot, RANGE_DAYS, sliceRange, withCurrentPrice } from './indicators.js';
 import { demoHistory, demoQuote, demoSentiment, ratingOf } from './demo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -220,7 +220,8 @@ async function fetchQuoteYahooV7(symbol) {
   const q = j?.quoteResponse?.result?.[0];
   const price = q?.regularMarketPrice;
   if (!q || !Number.isFinite(price) || price <= 0) throw new Error('yahoo: no quote');
-  const t = q.regularMarketTime ? new Date(q.regularMarketTime * 1000).toISOString() : new Date().toISOString();
+  const t = q.regularMarketTime ? new Date(q.regularMarketTime * 1000).toISOString() : null;
+  const delayed = Number.isFinite(q.exchangeDataDelayedBy) && q.exchangeDataDelayedBy > 0;
   return {
     symbol,
     price,
@@ -230,7 +231,7 @@ async function fetchQuoteYahooV7(symbol) {
     asOf: t,
     currency: q.currency || guessCurrency(symbol),
     name: q.shortName || q.longName || symbol,
-    realTime: true,
+    realTime: !delayed && q.marketState === 'REGULAR',
     source: 'yahoo',
   };
 }
@@ -246,13 +247,16 @@ async function fetchHistoryYahoo(symbol, range = '2y') {
   const adj = r.indicators?.adjclose?.[0]?.adjclose || [];
   const rows = [];
   for (let i = 0; i < ts.length; i++) {
-    const c = adj[i] ?? q.close?.[i];
+    const rawClose = q.close?.[i];
+    const c = adj[i] ?? rawClose;
     if (c == null || !Number.isFinite(c)) continue;
+    const scale = Number.isFinite(rawClose) && rawClose > 0 ? c / rawClose : 1;
+    const adjusted = (value) => Number.isFinite(value) ? value * scale : c;
     rows.push({
       t: ts[i] * 1000,
-      o: q.open?.[i] ?? c,
-      h: q.high?.[i] ?? c,
-      l: q.low?.[i] ?? c,
+      o: adjusted(q.open?.[i]),
+      h: adjusted(q.high?.[i]),
+      l: adjusted(q.low?.[i]),
       c,
       v: q.volume?.[i] ?? 0,
     });
@@ -297,7 +301,7 @@ export async function fetchHistory(symbol, range = '2y', opts = {}) {
   if (DEMO) {
     return { rows: demoHistory(symbol), meta: { name: symbol, currency: guessCurrency(symbol), demo: true, source: 'demo' } };
   }
-  const key = `hist:${symbol}:${opts.category || ''}`;
+  const key = `hist:${symbol}:${opts.category || ''}:${range}`;
   const hit = cacheGet(key, 5 * 60_000);
   if (hit) return hit;
   const s = String(symbol).toUpperCase();
@@ -316,17 +320,17 @@ export async function fetchHistory(symbol, range = '2y', opts = {}) {
     tries.push(['nasdaq', () => fetchHistoryNasdaq(s, opts.category === 'etf' ? 'etf' : 'stocks')]);
     tries.push(['stooq', () => fetchHistoryStooq(s)]);
   }
-  let lastErr;
+  const errors = [];
   for (const [name, fn] of tries) {
     try {
       const out = await fn();
       cacheSet(key, out);
       return out;
     } catch (e) {
-      lastErr = e;
+      errors.push(`${name}: ${e.message}`);
     }
   }
-  const err = new Error(`history unavailable for ${symbol} (${lastErr?.message || 'all sources failed'})`);
+  const err = new Error(`history unavailable for ${symbol} (${errors.join('; ') || 'all sources failed'})`);
   err.code = 'UPSTREAM';
   throw err;
 }
@@ -353,16 +357,19 @@ export async function fetchQuote(symbol, opts = {}) {
       const parts = lines[lines.length - 1].split(',');
       const close = parseFloat(parts[6]);
       if (!Number.isFinite(close) || close <= 0) throw new Error('stooq: no price');
+      const stamp = `${parts[1] || ''} ${parts[2] || ''}`.trim();
+      const parsed = Date.parse(`${parts[1] || ''}T${parts[2] || '00:00:00'}Z`);
+      const asOf = Number.isFinite(parsed) ? new Date(parsed).toISOString() : null;
       return {
         symbol,
         price: close,
         prevClose: close,
         changePct: 0,
-        time: `${parts[1] || ''} ${parts[2] || ''}`.trim(),
-        asOf: new Date().toISOString(),
+        time: asOf || stamp,
+        asOf,
         currency: guessCurrency(s),
         source: 'stooq',
-        realTime: true,
+        realTime: false,
       };
     }]);
   }
@@ -406,18 +413,21 @@ export function effectiveStopPct(symbol, settings) {
 export async function getSnapshot(symbol, settings, opts = {}) {
   const s = String(symbol).toUpperCase();
   const category = opts.category || (isCrypto(s) ? 'crypto' : isIndex(s) ? 'index' : 'stock');
-  let h = await fetchHistory(s, '2y', { category });
+  let h = opts.history || await fetchHistory(s, '2y', { category });
   let quote = null;
   try {
     quote = await fetchQuote(s, { category });
   } catch {
     quote = null;
   }
-  if (h.meta.proxy && quote?.price) {
+  if (h.meta.proxy) {
+    if (!quote?.price) throw new Error(`index quote unavailable for ${s}; cannot scale ${h.meta.proxy} history`);
     h = { rows: scaleRowsToPrice(h.rows, quote.price), meta: h.meta };
   }
   const snap = computeSnapshot(h.rows, { ...settings, stopPct: effectiveStopPct(s, settings), symbol: s });
-  return { ...snap, meta: h.meta, rows: h.rows, quote };
+  if (!snap) throw new Error(`history unavailable for ${s}`);
+  const current = withCurrentPrice(snap, quote);
+  return { ...current, meta: h.meta, rows: adjustSplits(h.rows).rows, quote };
 }
 
 function sortByDist(rows) {
@@ -434,7 +444,7 @@ function sortByDist(rows) {
 
 // entries: strings or { symbol, category, region, note }. Quote and history are fetched
 // independently so a symbol with a live quote but no history still shows its price.
-export async function scanUniverse(entries, settings) {
+export async function scanUniverse(entries, settings, opts = {}) {
   const list = (entries || []).map((e) => (typeof e === 'string' ? { symbol: e } : e));
   const rows = [];
   let idx = 0;
@@ -449,7 +459,7 @@ export async function scanUniverse(entries, settings) {
       let meta = null;
       let error = null;
       try {
-        const snap = await getSnapshot(sym, settings, { category });
+        const snap = await getSnapshot(sym, settings, { category, history: opts.histories?.get(sym) });
         meta = snap.meta;
         snapshot = { ...snap, spark: snap.rows.slice(-60).map((r) => r.c) };
         delete snapshot.rows;

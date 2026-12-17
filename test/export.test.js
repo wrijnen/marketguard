@@ -10,9 +10,15 @@ const { dataFileName } = await import('../public/indicators.js');
 
 test('runExport writes static site data (demo mode)', async () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'sla-export-'));
+  fs.mkdirSync(path.join(out, 'history'), { recursive: true });
+  const legacyFile = path.join(out, 'history', 'AAPL.json');
+  fs.writeFileSync(legacyFile, JSON.stringify({ symbol: 'AAPL', meta: { source: 'yahoo' }, rows: [] }));
   const settings = { ...DEFAULT_EXPORT_SETTINGS, universe: ['AAPL', 'ASML.AS'] };
   const res = await runExport(out, settings);
   assert.equal(res.symbols, 2);
+  assert.equal(fs.existsSync(legacyFile), false, 'legacy history files are removed after migration');
+  assert.equal(res.health.freshSymbols, res.health.okSymbols);
+  assert.equal(res.health.cachedSymbols, 0);
 
   const index = JSON.parse(fs.readFileSync(path.join(out, 'index.json'), 'utf8'));
   assert.deepEqual(index.symbols, ['AAPL', 'ASML.AS']);
@@ -30,6 +36,10 @@ test('runExport writes static site data (demo mode)', async () => {
     assert.ok(r.snapshot.dist != null);
     assert.ok(Array.isArray(r.snapshot.spark));
   }
+
+  const scanAll = JSON.parse(fs.readFileSync(path.join(out, 'scan-all.json'), 'utf8'));
+  assert.ok(scanAll.rows.some((row) => row.symbol === 'ASML.AS'), 'custom tracked symbols remain in the static market rows');
+  assert.ok(scanAll.entries.some((entry) => entry.symbol === 'ASML.AS'));
 
   const hist = JSON.parse(fs.readFileSync(path.join(out, 'history', `${dataFileName('ASML.AS')}.json`), 'utf8'));
   assert.equal(hist.symbol, 'ASML.AS');

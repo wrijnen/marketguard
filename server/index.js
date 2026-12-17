@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   DATA_DIR,
   DEMO,
+  RANGE_DAYS,
   fetchHistory,
   fetchQuote,
   fetchSentiment,
@@ -14,7 +15,9 @@ import {
   sliceRange,
 } from './data.js';
 import { AlertStore } from './alerts.js';
-import { DEFAULT_UNIVERSE, SCAN_UNIVERSE, scanEntry } from './universe.js';
+import { adjustSplits } from './indicators.js';
+import { applySettingsPatch, sanitizeSettings } from '../public/settings.js';
+import { DEFAULT_UNIVERSE, marketEntries, scanEntry } from './universe.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -25,33 +28,18 @@ const HOST = process.env.HOST || '127.0.0.1';
 const settingsFile = path.join(DATA_DIR, 'settings.json');
 const defaultSettings = { stopPct: 15, lookback: 252, atrMult: 2, threshold: 5, universe: DEFAULT_UNIVERSE, stops: {} };
 
-function sanitizeStops(stops) {
-  const out = {};
-  if (stops && typeof stops === 'object' && !Array.isArray(stops)) {
-    for (const [k, v] of Object.entries(stops)) {
-      const n = Number(v);
-      if (String(k).trim() && Number.isFinite(n) && n >= 1 && n <= 50) out[String(k).trim().toUpperCase()] = n;
-    }
-  }
-  return out;
-}
-
 function loadSettings() {
   try {
-    const parsed = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-    return {
-      ...defaultSettings,
-      ...parsed,
-      universe: Array.isArray(parsed.universe) && parsed.universe.length ? parsed.universe : defaultSettings.universe,
-      stops: sanitizeStops(parsed.stops),
-    };
+    return sanitizeSettings(JSON.parse(fs.readFileSync(settingsFile, 'utf8')), defaultSettings);
   } catch {
-    return { ...defaultSettings, stops: {} };
+    return sanitizeSettings({}, defaultSettings);
   }
 }
 function saveSettings(s) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(settingsFile, JSON.stringify(s, null, 2));
+  const tmp = `${settingsFile}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(s, null, 2));
+  fs.renameSync(tmp, settingsFile);
 }
 let settings = loadSettings();
 
@@ -146,24 +134,15 @@ const server = http.createServer(async (req, res) => {
       if (p === '/api/settings' && req.method === 'GET') return send(res, 200, settings);
       if (p === '/api/settings' && req.method === 'PUT') {
         const body = await readBody(req);
-        const next = { ...settings };
-        for (const k of ['stopPct', 'lookback', 'atrMult', 'threshold']) {
-          if (body[k] != null && Number.isFinite(Number(body[k]))) next[k] = Number(body[k]);
-        }
-        if (Array.isArray(body.universe)) {
-          const cleaned = [...new Set(body.universe.map((s) => String(s).trim().toUpperCase()).filter(Boolean))];
-          if (cleaned.length) next.universe = cleaned;
-        }
-        if (body.stops != null) next.stops = sanitizeStops(body.stops);
-        settings = next;
+        settings = applySettingsPatch(settings, body);
         saveSettings(settings);
         return send(res, 200, settings);
       }
       if (p === '/api/scan' && req.method === 'GET') {
         const scope = u.searchParams.get('scope') === 'tracked' ? 'tracked' : 'all';
-        const entries = scope === 'tracked' ? settings.universe : SCAN_UNIVERSE;
+        const entries = scope === 'tracked' ? settings.universe : marketEntries(settings.universe);
         const rows = await scanUniverse(entries, settings);
-        return send(res, 200, { settings, generatedAt: new Date().toISOString(), scope, entries: scope === 'all' ? SCAN_UNIVERSE : undefined, rows });
+        return send(res, 200, { settings, generatedAt: new Date().toISOString(), scope, entries: scope === 'all' ? entries : undefined, rows });
       }
       if (p === '/api/quote' && req.method === 'GET') {
         const syms = (u.searchParams.get('symbols') || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -180,13 +159,16 @@ const server = http.createServer(async (req, res) => {
       if (p.startsWith('/api/history/') && req.method === 'GET') {
         const sym = decodeURIComponent(p.slice('/api/history/'.length));
         const range = u.searchParams.get('range') || '1y';
+        if (!RANGE_DAYS[range]) return send(res, 400, { error: 'invalid range' });
         const entry = scanEntry(sym);
         let h = await fetchHistory(sym, '2y', { category: entry.category });
         const quote = await fetchQuote(sym, { category: entry.category }).catch(() => null);
-        if (h.meta.proxy && quote?.price) {
+        if (h.meta.proxy) {
+          if (!quote?.price) return send(res, 503, { error: `index quote unavailable for ${sym}` });
           h = { rows: scaleRowsToPrice(h.rows, quote.price), meta: h.meta };
         }
-        return send(res, 200, { symbol: sym, meta: h.meta, range, rows: sliceRange(h.rows, range) });
+        const adjusted = adjustSplits(h.rows);
+        return send(res, 200, { symbol: sym, meta: { ...h.meta, splitsAdjusted: adjusted.splits }, range, rows: sliceRange(adjusted.rows, range) });
       }
       if (p === '/api/sentiment' && req.method === 'GET') return send(res, 200, await fetchSentiment());
       if (p === '/api/alerts' && req.method === 'GET') {
@@ -235,7 +217,7 @@ setInterval(() => {
 }, 60_000).unref();
 
 server.listen(PORT, HOST, () => {
-  console.log(`StopLoss Alert dashboard listening on http://${HOST}:${PORT}${DEMO ? ' (DEMO mode: synthetic data)' : ''}`);
+  console.log(`MarketGuard listening on http://${HOST}:${PORT}${DEMO ? ' (DEMO mode: synthetic data)' : ''}`);
 });
 
 export { server };

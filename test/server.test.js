@@ -76,6 +76,11 @@ test('history endpoint serves chart rows', async () => {
   assert.ok(body.meta);
 });
 
+test('history endpoint rejects unknown ranges', async () => {
+  const res = await fetch(`${BASE}/api/history/AAPL?range=unknown`);
+  assert.equal(res.status, 400);
+});
+
 test('sentiment endpoint works in demo mode', async () => {
   const res = await fetch(`${BASE}/api/sentiment`);
   const body = await res.json();
@@ -120,6 +125,33 @@ test('per-symbol stop overrides are accepted and applied', async () => {
   const aapl = scan.rows.find((r) => r.symbol === 'AAPL');
   assert.equal(aapl.snapshot.stopPctUsed, 25);
   assert.ok(Math.abs(aapl.snapshot.stop - aapl.snapshot.high * 0.75) < 1e-6);
+});
+
+test('custom tracked symbols are included in the default scan used by the UI', async () => {
+  const res = await fetch(`${BASE}/api/settings`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ universe: ['AAPL', 'AUDIT_CUSTOM'] }),
+  });
+  assert.equal(res.status, 200);
+  const all = await (await fetch(`${BASE}/api/scan`)).json();
+  const tracked = await (await fetch(`${BASE}/api/scan?scope=tracked`)).json();
+  assert.ok(all.rows.some((row) => row.symbol === 'AUDIT_CUSTOM' && row.snapshot));
+  assert.ok(all.entries.some((entry) => entry.symbol === 'AUDIT_CUSTOM'));
+  assert.deepEqual(tracked.rows.map((row) => row.symbol).sort(), ['AAPL', 'AUDIT_CUSTOM']);
+});
+
+test('invalid settings are rejected without changing stored values', async () => {
+  const before = await (await fetch(`${BASE}/api/settings`)).json();
+  const res = await fetch(`${BASE}/api/settings`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ stopPct: -20, lookback: 2.5 }),
+  });
+  assert.equal(res.status, 400);
+  const after = await (await fetch(`${BASE}/api/settings`)).json();
+  assert.equal(after.stopPct, before.stopPct);
+  assert.equal(after.lookback, before.lookback);
 });
 
 test('alert CRUD + evaluation flow', async () => {
@@ -174,11 +206,25 @@ test('alert CRUD + evaluation flow', async () => {
   assert.ok(!list3.alerts.some((a) => a.id === created.id));
 });
 
+test('the watchlist can be emptied while the market scan remains available', async () => {
+  const res = await fetch(`${BASE}/api/settings`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ universe: [] }),
+  });
+  assert.equal(res.status, 200);
+  assert.deepEqual((await res.json()).universe, []);
+  const tracked = await (await fetch(`${BASE}/api/scan?scope=tracked`)).json();
+  assert.equal(tracked.rows.length, 0);
+  const all = await (await fetch(`${BASE}/api/scan`)).json();
+  assert.ok(all.rows.length >= 49);
+});
+
 test('static index is served', async () => {
   const res = await fetch(`${BASE}/`);
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.match(html, /Stoploss Alert/i);
+  assert.match(html, /MarketGuard/i);
 });
 
 test('unknown api route returns 404 json', async () => {

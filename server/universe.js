@@ -86,3 +86,12 @@ export const SCAN_SYMBOLS = SCAN_UNIVERSE.map((e) => e.symbol);
 export function scanEntry(symbol) {
   return SCAN_UNIVERSE.find((e) => e.symbol === String(symbol).toUpperCase()) || { symbol: String(symbol).toUpperCase(), category: 'stock', region: 'US' };
 }
+
+export function marketEntries(tracked = []) {
+  const entries = [...SCAN_UNIVERSE];
+  for (const value of tracked) {
+    const entry = scanEntry(value);
+    if (!entries.some((item) => item.symbol === entry.symbol)) entries.push(entry);
+  }
+  return entries;
+}

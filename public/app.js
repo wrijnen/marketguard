@@ -1,4 +1,6 @@
-import { BADGES, computeEvents, computeSnapshot, dataFileName, sliceRange, stopRuleText } from './indicators.js';
+import { adjustSplits, BADGES, computeEvents, computeSnapshot, dataFileName, distanceToStopPct, RANGE_DAYS, sliceRange, stopRuleText, withCurrentPrice } from './indicators.js';
+import { applySettingsPatch } from './settings.js';
+import { dueDigestEntries, nextDailyDigest, nextWeeklyDigest } from './schedule.js';
 
 const STATUS_META = {
   safe: { label: 'Safe', cls: 'status-safe' },
@@ -45,6 +47,7 @@ const state = {
   scanAll: [],
   entries: [],
   scanGeneratedAt: null,
+  dataAsOf: null,
   scanSource: null,
   alerts: [],
   log: [],
@@ -66,7 +69,9 @@ const state = {
   snapSig: null,
   eventsCache: new Map(),
   historyLoaded: false,
-  digest: { daily: [], weekly: [], lastDaily: 0, lastWeekly: 0 },
+  lastFocus: null,
+  alertErrorShown: false,
+  digest: { daily: [], weekly: [] },
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -124,21 +129,20 @@ async function scanAllJsonCache() {
   return state.scanAllCache;
 }
 
-function snapSigOf(baseSettings, overrides, universe) {
+function snapSigOf(settings, universe) {
   return JSON.stringify({
-    stopPct: baseSettings.stopPct,
-    lookback: baseSettings.lookback,
-    atrMult: baseSettings.atrMult,
-    threshold: baseSettings.threshold,
-    stops: overrides.stops || {},
+    stopPct: settings.stopPct,
+    lookback: settings.lookback,
+    atrMult: settings.atrMult,
+    threshold: settings.threshold,
+    stops: settings.stops || {},
     universe,
   });
 }
 
-function effectiveStopPct(sym) {
-  const s = state.settings || {};
-  const over = s.stops?.[String(sym).toUpperCase()];
-  return Number.isFinite(Number(over)) ? Number(over) : s.stopPct ?? 15;
+function effectiveStopPct(sym, settings = state.settings || {}) {
+  const over = settings.stops?.[String(sym).toUpperCase()];
+  return Number.isFinite(Number(over)) ? Number(over) : settings.stopPct ?? 15;
 }
 
 async function baseSettings() {
@@ -160,48 +164,54 @@ async function historyOf(sym) {
 async function staticScan(scope = 'all') {
   const idx = await indexCache();
   const all = await scanAllJsonCache();
+  const trackedSnapshot = await scanJsonCache();
+  await baseSettings();
   const settings = mergedSettings();
-  const overrides = loadLS(LS_SETTINGS, {});
   const universe = settings.universe || idx.symbols || [];
-  const rows = (all.rows || []).map((r) => ({ ...r }));
-  const sig = snapSigOf(all.settings || settings, overrides, universe);
+  const merged = new Map();
+  for (const row of [...(trackedSnapshot.rows || []), ...(all.rows || [])]) merged.set(row.symbol, { ...row });
+  const rows = [...merged.values()];
+  const sig = snapSigOf(settings, universe);
   if (state.snapSig !== sig) {
-    state.snapSig = sig;
     state.histCache.clear();
     state.eventsCache.clear();
     await Promise.all(
       rows.map(async (r) => {
+        delete r.snapshot;
+        delete r.error;
         try {
           const hj = await historyOf(r.symbol);
-          const snap = computeSnapshot(hj.rows, { ...settings, stopPct: effectiveStopPct(r.symbol), symbol: r.symbol });
-          if (snap) {
-            snap.spark = hj.rows.slice(-60).map((x) => x.c);
-            r.snapshot = snap;
-            r.meta = r.meta || hj.meta;
-            delete r.error;
-          }
-          if (!r.quote) {
-            const closes = hj.rows.map((x) => x.c);
+          const adjusted = adjustSplits(hj.rows).rows;
+          const baseSnapshot = computeSnapshot(hj.rows, { ...settings, stopPct: effectiveStopPct(r.symbol, settings), symbol: r.symbol });
+          if (!baseSnapshot) throw new Error('no valid history');
+          r.meta = { ...r.meta, ...hj.meta };
+          if (!r.quote && adjusted.length) {
+            const closes = adjusted.map((x) => x.c);
             const last = closes[closes.length - 1];
             const prev = closes[closes.length - 2];
+            const asOf = new Date(adjusted[adjusted.length - 1].t).toISOString();
             r.quote = {
               symbol: r.symbol,
               price: last,
               prevClose: prev ?? last,
               changePct: prev ? ((last - prev) / prev) * 100 : 0,
-              time: new Date(hj.rows[hj.rows.length - 1].t).toISOString(),
-              asOf: new Date(hj.rows[hj.rows.length - 1].t).toISOString(),
+              time: asOf,
+              asOf,
               currency: hj.meta?.currency,
               name: hj.meta?.name,
               source: `${hj.meta?.source || 'history'}-close`,
               realTime: false,
             };
           }
-        } catch {
-          if (!r.snapshot && !r.error) r.error = 'no data';
+          const snap = withCurrentPrice(baseSnapshot, r.quote);
+          snap.spark = adjusted.slice(-60).map((x) => x.c);
+          r.snapshot = snap;
+        } catch (e) {
+          r.error = e.message || 'no data';
         }
       })
     );
+    state.snapSig = sig;
   }
   const byDist = (a, b) => {
     const da = a.snapshot?.dist;
@@ -212,18 +222,25 @@ async function staticScan(scope = 'all') {
     return da - db;
   };
   rows.sort(byDist);
+  all.rows = rows;
+  all.settings = settings;
   const tracked = rows.filter((r) => universe.includes(r.symbol));
-  return { settings, generatedAt: idx.generatedAt, scope, entries: all.entries || null, rows: scope === 'tracked' ? tracked : rows, tracked };
+  return { settings, generatedAt: idx.generatedAt, scope, entries: all.entries || trackedSnapshot.entries || null, rows: scope === 'tracked' ? tracked : rows, tracked };
 }
 
 function staticValidate(body) {
+  body = body && typeof body === 'object' ? body : {};
   const sym = String(body.symbol || '').trim().toUpperCase();
   if (!sym) throw new Error('symbol is required');
+  if (sym.length > 32 || !/^[A-Z0-9.^_-]+$/.test(sym)) throw new Error('invalid symbol');
   if (!ALERT_TYPES.includes(body.type)) throw new Error('invalid type');
   let val = null;
   if (body.type !== 'stop_breach' && body.type !== 'recovery') {
     val = Number(body.value);
     if (!Number.isFinite(val)) throw new Error('value must be a number');
+    if (((body.type === 'below' || body.type === 'above') && val <= 0) || (body.type === 'near_stop' && val < 0)) {
+      throw new Error('price alert values must be positive and near_stop values non-negative');
+    }
   }
   return { sym, type: body.type, val, sched: ALERT_SCHEDULES.includes(body.schedule) ? body.schedule : 'realtime' };
 }
@@ -251,7 +268,7 @@ function staticAlertAdd(body) {
 
 async function staticEvaluate() {
   const scan = await staticScan();
-  const bySym = new Map(scan.rows.filter((r) => r.snapshot).map((r) => [r.symbol, r]));
+  const bySym = new Map(scan.rows.filter((r) => r.quote).map((r) => [r.symbol, r]));
   const alerts = loadLS(LS_ALERTS, []);
   const log = loadLS(LS_LOG, []);
   const fired = [];
@@ -260,7 +277,7 @@ async function staticEvaluate() {
     if (!a.active) continue;
     const row = bySym.get(a.symbol);
     const price = row?.quote?.price;
-    if (price == null) continue;
+    if (!Number.isFinite(price)) continue;
     const s = row.snapshot;
     let cond = false;
     let msg = '';
@@ -270,15 +287,20 @@ async function staticEvaluate() {
     } else if (a.type === 'above') {
       cond = price >= a.value;
       msg = `${a.symbol} at ${price} rose above ${a.value}`;
-    } else if (a.type === 'stop_breach') {
-      cond = s.stop != null && price <= s.stop;
-      msg = `${a.symbol} stop-loss breached, ${price} at or below stop ${s.stop}`;
-    } else if (a.type === 'recovery') {
-      cond = s.badges?.includes('recovered') && (s.dist ?? 0) > 0;
-      msg = `${a.symbol} recovered above its stop-loss, distance ${s.dist?.toFixed(2)}%, price ${price}`;
-    } else if (a.type === 'near_stop') {
-      cond = s.dist != null && s.dist <= a.value;
-      msg = `${a.symbol} within ${a.value}% of stop-loss, distance ${s.dist?.toFixed(2)}% against stop ${s.stop}`;
+    } else {
+      if (!s || !Number.isFinite(s.stop)) continue;
+      const d = distanceToStopPct(price, s.stop);
+      if (d == null) continue;
+      if (a.type === 'stop_breach') {
+        cond = d <= 0;
+        msg = `${a.symbol} stop-loss breached, ${price} at or below stop ${s.stop}`;
+      } else if (a.type === 'recovery') {
+        cond = s.badges?.includes('recovered') && d > 0;
+        msg = `${a.symbol} recovered above its stop-loss, distance ${d.toFixed(2)}%, price ${price}`;
+      } else if (a.type === 'near_stop') {
+        cond = d >= 0 && d <= a.value;
+        msg = `${a.symbol} within ${a.value}% of stop-loss, distance ${d.toFixed(2)}% against stop ${s.stop}`;
+      }
     }
     if (cond && a.state !== 'triggered') {
       a.state = 'triggered';
@@ -295,7 +317,7 @@ async function staticEvaluate() {
       changed = true;
     }
   }
-  if (changed || fired.length) {
+  if (changed) {
     saveLS(LS_ALERTS, alerts);
     saveLS(LS_LOG, log);
   }
@@ -306,10 +328,19 @@ async function staticApi(path, opts = {}) {
   const method = (opts.method || 'GET').toUpperCase();
   const body = opts.body ? JSON.parse(opts.body) : {};
   if (path === 'api/health') return { ok: true, demo: (await indexCache()).demo, static: true, time: new Date().toISOString() };
-  if (path === 'api/settings' && method === 'GET') return mergedSettings();
-  if (path === 'api/settings' && method === 'PUT') {
-    saveLS(LS_SETTINGS, { ...loadLS(LS_SETTINGS, {}), ...body });
+  if (path === 'api/settings' && method === 'GET') {
+    await baseSettings();
     return mergedSettings();
+  }
+  if (path === 'api/settings' && method === 'PUT') {
+    await baseSettings();
+    const next = applySettingsPatch(mergedSettings(), body);
+    const patch = {};
+    for (const key of ['stopPct', 'lookback', 'atrMult', 'threshold', 'universe', 'stops']) {
+      if (body[key] != null) patch[key] = next[key];
+    }
+    saveLS(LS_SETTINGS, { ...loadLS(LS_SETTINGS, {}), ...patch });
+    return next;
   }
   const scanMatch = path.match(/^api\/scan(?:\?(.*))?$/);
   if (scanMatch && method === 'GET') {
@@ -320,8 +351,10 @@ async function staticApi(path, opts = {}) {
   if (h && method === 'GET') {
     const sym = decodeURIComponent(h[1]);
     const range = new URLSearchParams(path.split('?')[1] || '').get('range') || '1y';
+    if (!RANGE_DAYS[range]) throw new Error('invalid range');
     const hj = await historyOf(sym);
-    return { symbol: sym, meta: hj.meta, range, rows: sliceRange(hj.rows, range) };
+    const adjusted = adjustSplits(hj.rows);
+    return { symbol: sym, meta: { ...hj.meta, splitsAdjusted: adjusted.splits }, range, rows: sliceRange(adjusted.rows, range) };
   }
   if (path === 'api/sentiment' && method === 'GET') return fetchJson('data/sentiment.json');
   const q = path.match(/^api\/quote\?symbols=(.*)$/);
@@ -339,15 +372,17 @@ async function staticApi(path, opts = {}) {
     const a = list.find((x) => x.id === patch[1]);
     if (!a) throw new Error('alert not found');
     const { sym, type, val, sched } = staticValidate({ symbol: body.symbol ?? a.symbol, type: body.type ?? a.type, value: body.value !== undefined ? body.value : a.value, schedule: body.schedule ?? a.schedule });
+    const changed = type !== a.type || sym !== a.symbol || val !== a.value;
     a.symbol = sym;
     a.type = type;
     a.value = val;
     a.schedule = sched;
     if (body.note !== undefined) a.note = String(body.note || '');
     if (body.active !== undefined) a.active = !!body.active;
-    if (type !== a.type) {
+    if (changed) {
       a.state = 'clear';
       a.triggeredAt = null;
+      a.acknowledged = false;
     }
     saveLS(LS_ALERTS, list);
     return { alert: a };
@@ -396,8 +431,8 @@ function fmtTime(ts) {
 
 function freshnessLabel(q) {
   if (!q) return '';
-  const live = q.realTime ? 'Live' : 'Delayed 15m';
-  return `${live}${q.source ? ` · ${q.source}` : ''}`;
+  const freshness = q.demo || q.source === 'demo' ? 'Demo' : q.realTime === true ? 'Live' : q.realTime === false ? 'Delayed' : 'Freshness unknown';
+  return `${freshness}${q.source ? ` · ${q.source}` : ''}`;
 }
 
 function curChip(cur) {
@@ -433,9 +468,10 @@ function notifyBrowser(title, body) {
 
 function statusColor(dist) {
   if (dist == null) return 'var(--muted)';
+  if (Math.abs(dist) > 40) return 'var(--check)';
   if (dist <= 0) return 'var(--breach)';
   if (dist <= (state.settings?.threshold ?? 5)) return 'var(--near)';
-  if (dist <= 10) return 'var(--muted)';
+  if (dist <= 10 + 1e-9) return 'var(--muted)';
   return 'var(--safe)';
 }
 
@@ -495,7 +531,7 @@ function drawDetailChart(canvas, rows, snapshot) {
   const iw = w - padL - padR;
   const ih = h - padT - padB;
   const closes = rows.map((r) => r.c);
-  const off = rows.length - (snapshot?.ma50series?.length || rows.length);
+  const off = Math.max(0, (snapshot?.ma50series?.length || rows.length) - rows.length);
   const ma50 = rows.map((r, i) => snapshot?.ma50series?.[i + off] ?? null);
   const ma200 = rows.map((r, i) => snapshot?.ma200series?.[i + off] ?? null);
   const allVals = [...closes];
@@ -602,12 +638,12 @@ function distCellHtml(dist) {
 
 function rowActionsHtml(r, tracked) {
   const trackBtn = tracked
-    ? `<button class="icon-btn" data-act="remove" data-symbol="${esc(r.symbol)}" title="Remove from dashboard">remove</button>`
-    : `<button class="icon-btn" data-act="track" data-symbol="${esc(r.symbol)}" title="Add to dashboard">track</button>`;
+    ? `<button type="button" class="icon-btn" data-act="remove" data-symbol="${esc(r.symbol)}" title="Remove from dashboard">Remove</button>`
+    : `<button type="button" class="icon-btn" data-act="track" data-symbol="${esc(r.symbol)}" title="Add to dashboard">Track</button>`;
   return `<div class="row-actions">
-    <button class="icon-btn" data-act="chart" data-symbol="${esc(r.symbol)}" title="Chart">chart</button>
-    <button class="icon-btn" data-act="editstop" data-symbol="${esc(r.symbol)}" title="Edit this symbol's stop %">stop%</button>
-    <button class="icon-btn" data-act="alert" data-symbol="${esc(r.symbol)}" title="Set alert">alert</button>
+    <button type="button" class="icon-btn" data-act="chart" data-symbol="${esc(r.symbol)}" title="Open chart">Chart</button>
+    <button type="button" class="icon-btn" data-act="editstop" data-symbol="${esc(r.symbol)}" title="Edit this symbol's stop %">Stop</button>
+    <button type="button" class="icon-btn" data-act="alert" data-symbol="${esc(r.symbol)}" title="Set alert">Alert</button>
     ${trackBtn}
   </div>`;
 }
@@ -616,12 +652,12 @@ function errorRowHtml(r, inCard, tracked = true) {
   const msg = r.error ? `No data for this symbol right now (${r.error}). The source may not cover it.` : 'No data for this symbol right now. The quote source may not cover it.';
   const actions = inCard
     ? `<div class="card-actions">
-        <button class="btn small" data-act="retry" data-symbol="${esc(r.symbol)}">Retry</button>
-        ${tracked ? `<button class="btn small danger" data-act="remove" data-symbol="${esc(r.symbol)}">Remove</button>` : `<button class="btn small primary" data-act="track" data-symbol="${esc(r.symbol)}">Track</button>`}
+        <button type="button" class="btn small" data-act="retry" data-symbol="${esc(r.symbol)}">Retry</button>
+        ${tracked ? `<button type="button" class="btn small danger" data-act="remove" data-symbol="${esc(r.symbol)}">Remove</button>` : `<button type="button" class="btn small primary" data-act="track" data-symbol="${esc(r.symbol)}">Track</button>`}
       </div>`
     : `<div class="row-actions">
-        <button class="icon-btn" data-act="retry" data-symbol="${esc(r.symbol)}">retry</button>
-        ${tracked ? `<button class="icon-btn" data-act="remove" data-symbol="${esc(r.symbol)}">remove</button>` : `<button class="icon-btn" data-act="track" data-symbol="${esc(r.symbol)}">track</button>`}
+        <button type="button" class="icon-btn" data-act="retry" data-symbol="${esc(r.symbol)}">retry</button>
+        ${tracked ? `<button type="button" class="icon-btn" data-act="remove" data-symbol="${esc(r.symbol)}">remove</button>` : `<button type="button" class="icon-btn" data-act="track" data-symbol="${esc(r.symbol)}">track</button>`}
       </div>`;
   if (inCard) {
     return `<div class="stock-card" data-symbol="${esc(r.symbol)}" tabindex="0">
@@ -630,7 +666,7 @@ function errorRowHtml(r, inCard, tracked = true) {
       ${actions}
     </div>`;
   }
-  return `<tr data-symbol="${esc(r.symbol)}" tabindex="0"><td class="sym">${esc(r.symbol)}</td><td colspan="9" class="muted">${esc(msg)}</td><td>${actions}</td></tr>`;
+  return `<tr data-symbol="${esc(r.symbol)}" tabindex="0"><td class="sym">${esc(r.symbol)}</td><td colspan="8" class="muted">${esc(msg)}</td><td>${actions}</td></tr>`;
 }
 
 function cardHtml(r, opts = {}) {
@@ -644,7 +680,7 @@ function cardHtml(r, opts = {}) {
   const st = STATUS_META[s.status] || STATUS_META.unknown;
   const asof = q.asOf || q.time;
   const customStop = state.settings?.stops?.[r.symbol];
-  const stopLabel = customStop != null ? `Stop-loss (${customStop}% custom)` : `Stop-loss (${s.stopPctUsed ?? state.settings?.stopPct ?? 15}%)`;
+  const stopLabel = `Stop-loss · ${esc(s.stopPctUsed ?? effectiveStopPct(r.symbol))}%${customStop != null ? ' · Custom' : ''}`;
   return `<div class="stock-card status-${s.status}" data-symbol="${esc(r.symbol)}" tabindex="0">
     <div class="card-top">
       <div><span class="card-symbol">${esc(r.symbol)}</span> <span class="card-name">${esc(r.meta?.name || r.note || '')}</span></div>
@@ -654,21 +690,21 @@ function cardHtml(r, opts = {}) {
       <div><span class="card-price">${fmtPrice(price, cur)}</span>${curChip(cur)}<div class="card-asof">${asof ? `${freshnessLabel(q)} · ${fmtTime(asof)}` : freshnessLabel(q)}</div></div>
       <span class="chg ${chg >= 0 ? 'up' : 'down'}">${fmtPct(chg)}</span>
     </div>
-    <canvas class="spark" data-spark="${esc(r.symbol)}"></canvas>
+    <canvas class="spark" data-spark="${esc(r.symbol)}" role="img" aria-label="${esc(r.symbol)} 60-session price and stop-loss chart"></canvas>
     <div class="stop-row"><span>${stopLabel} <b>${fmtPrice(s.stop, cur)}</b>${curChip(cur)}</span>
       <span>High <b>${fmtPrice(s.high, cur)}</b></span>
-      <button class="icon-btn" data-act="editstop" data-symbol="${esc(r.symbol)}" title="Edit this symbol's stop %">✎</button>
+      <button type="button" class="icon-btn" data-act="editstop" data-symbol="${esc(r.symbol)}" title="Edit this symbol's stop %">✎</button>
     </div>
     <div class="stop-row"><span>Distance to stop</span>${distCellHtml(s.dist)}</div>
     ${s.status === 'check' ? `<div class="check-note">Stop is more than 40% from price — usually an unadjusted stock split. Prices are split-adjusted automatically; verify the history source.</div>` : ''}
     ${s.splitsAdjusted ? `<div class="check-note dim">${s.splitsAdjusted} split(s) auto-adjusted in history</div>` : ''}
     <div class="badges">${badgeHtml(s.badges)}</div>
     <div class="card-actions">
-      <button class="btn small" data-act="chart" data-symbol="${esc(r.symbol)}">Chart</button>
-      <button class="btn small" data-act="alert" data-symbol="${esc(r.symbol)}">Alert</button>
+      <button type="button" class="btn small" data-act="chart" data-symbol="${esc(r.symbol)}">Chart</button>
+      <button type="button" class="btn small" data-act="alert" data-symbol="${esc(r.symbol)}">Alert</button>
       ${tracked
-        ? `<button class="btn small danger" data-act="remove" data-symbol="${esc(r.symbol)}">Remove</button>`
-        : `<button class="btn small primary" data-act="track" data-symbol="${esc(r.symbol)}">Track</button>`}
+        ? `<button type="button" class="btn small danger" data-act="remove" data-symbol="${esc(r.symbol)}">Remove</button>`
+        : `<button type="button" class="btn small primary" data-act="track" data-symbol="${esc(r.symbol)}">Track</button>`}
     </div>
   </div>`;
 }
@@ -690,8 +726,8 @@ function tableRowHtml(r, point) {
     <td class="name">${esc(r.meta?.name || r.note || '')}</td>
     <td class="num">${fmtPrice(price, cur)}${curChip(cur)}<div class="sub">${asof ? `${freshnessLabel(q)} · ${fmtTime(asof)}` : freshnessLabel(q)}</div></td>
     <td class="num" style="color:${chg >= 0 ? 'var(--safe)' : 'var(--breach)'}">${fmtPct(chg)}</td>
-    <td><canvas class="spark-sm" data-spark="${esc(r.symbol)}"></canvas></td>
-    <td class="num">${fmtPrice(s.stop, cur)}${customStop != null ? `<div class="sub">${customStop}% custom</div>` : ''}<div class="sub">${curChip(cur)}</div></td>
+    <td><canvas class="spark-sm" data-spark="${esc(r.symbol)}" role="img" aria-label="${esc(r.symbol)} 60-session price and stop-loss chart"></canvas></td>
+    <td class="num">${fmtPrice(s.stop, cur)}${customStop != null ? `<div class="sub">${esc(customStop)}% · Custom</div>` : ''}<div class="sub">${curChip(cur)}</div></td>
     <td>${distCellHtml(s.dist)}</td>
     <td><span class="status-chip ${st.cls}">${st.label}</span></td>
     <td><div class="badges">${badgeHtml(s.badges)}</div></td>
@@ -700,8 +736,9 @@ function tableRowHtml(r, point) {
 }
 
 function paintSparklines(containerSel) {
+  const rows = state.scanAll.length ? state.scanAll : state.scan;
   $$(containerSel + ' .spark, ' + containerSel + ' .spark-sm').forEach((c) => {
-    const row = state.scan.find((r) => r.symbol === c.dataset.spark);
+    const row = rows.find((r) => r.symbol === c.dataset.spark);
     if (row?.snapshot) drawSparkline(c, row.snapshot.spark, row.snapshot.stop);
   });
 }
@@ -722,7 +759,7 @@ function renderStats() {
   const t = state.settings?.threshold ?? 5;
   const recovered = rows.filter((r) => r.snapshot?.badges.includes('recovered')).length;
   $('#stats-row').innerHTML = `
-    <div class="stat-card"><div class="label">Tracked symbols</div><div class="value">${rows.filter((r) => r.snapshot).length}</div></div>
+    <div class="stat-card"><div class="label">Tracked symbols</div><div class="value">${rows.length}</div></div>
     <div class="stat-card"><div class="label">Breached</div><div class="value" style="color:var(--breach)">${c.breached}</div></div>
     <div class="stat-card"><div class="label">Near stop, within ${t}%</div><div class="value" style="color:var(--near)">${c.near}</div></div>
     <div class="stat-card"><div class="label">Watch, ≤10%</div><div class="value" style="color:var(--muted)">${c.watch}</div></div>
@@ -742,15 +779,15 @@ function renderDashFilters() {
     ['check', `Check data (${c.check})`],
   ];
   $('#dash-filters').innerHTML = opts
-    .map(([k, label]) => `<button class="filter-chip ${state.dashFilter === k ? 'on' : ''}" data-dfilter="${k}">${esc(label)}</button>`)
+    .map(([k, label]) => `<button type="button" class="filter-chip ${state.dashFilter === k ? 'on' : ''}" data-dfilter="${k}" aria-pressed="${state.dashFilter === k}">${esc(label)}</button>`)
     .join('');
 }
 
 function renderScanFilters() {
   const cats = [...new Set(state.scanAll.map((r) => r.category || 'stock'))].sort();
   const regions = [...new Set(state.scanAll.map((r) => r.region || 'US'))].sort();
-  const catChips = ['all', ...cats].map((k) => `<button class="filter-chip ${state.catFilter === k ? 'on' : ''}" data-cat="${esc(k)}">${k === 'all' ? 'All categories' : esc(k)}</button>`).join('');
-  const regChips = ['all', ...regions].map((k) => `<button class="filter-chip ${state.regionFilter === k ? 'on' : ''}" data-region="${esc(k)}">${k === 'all' ? 'All regions' : esc(k)}</button>`).join('');
+  const catChips = ['all', ...cats].map((k) => `<button type="button" class="filter-chip ${state.catFilter === k ? 'on' : ''}" data-cat="${esc(k)}" aria-pressed="${state.catFilter === k}">${k === 'all' ? 'All categories' : esc(k)}</button>`).join('');
+  const regChips = ['all', ...regions].map((k) => `<button type="button" class="filter-chip ${state.regionFilter === k ? 'on' : ''}" data-region="${esc(k)}" aria-pressed="${state.regionFilter === k}">${k === 'all' ? 'All regions' : esc(k)}</button>`).join('');
   $('#scan-cat-filters').innerHTML = catChips;
   $('#scan-region-filters').innerHTML = regChips;
 }
@@ -830,12 +867,16 @@ async function renderHistory() {
   const summary = $('#hist-summary');
   const tracked = state.scan.filter((r) => r.snapshot);
   if (!tracked.length) {
-    tbody.innerHTML = '<tr><td colspan="6"><div class="empty">No tracked symbols yet.</div></td></tr>';
+    summary.textContent = 'Add a tracked symbol with available history to see events.';
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty">No tracked symbols with available history.</div></td></tr>';
     return;
   }
   tbody.innerHTML = '<tr><td colspan="6"><div class="empty">Loading history…</div></td></tr>';
+  summary.textContent = 'Loading breach, recovery, and reset events…';
   const settings = state.settings || {};
   const events = [];
+  const cutoff = Date.now() - RANGE_DAYS['1y'] * 86400000;
+  let failed = 0;
   await Promise.all(
     tracked.map(async (r) => {
       try {
@@ -846,18 +887,21 @@ async function renderHistory() {
           h = await api(`api/history/${encodeURIComponent(r.symbol)}?range=2y`);
           state.eventsCache.set(r.symbol, { sig: state.snapSig, h });
         }
-        const evs = computeEvents(h.rows, { lookback: settings.lookback ?? 252, stopPct: effectiveStopPct(r.symbol), source: h.meta?.source });
-        for (const e of evs) events.push({ ...e, symbol: r.symbol, currency: currencyOf(r) });
+        const evs = computeEvents(h.rows, { adjusted: true, lookback: settings.lookback ?? 252, stopPct: effectiveStopPct(r.symbol), source: h.meta?.source });
+        for (const e of evs) {
+          if (e.t >= cutoff && e.t <= Date.now()) events.push({ ...e, symbol: r.symbol, currency: currencyOf(r) });
+        }
       } catch {
-        /* skip symbols without history */
+        failed++;
       }
     })
   );
   events.sort((a, b) => b.t - a.t);
   const recent = events.slice(0, 300);
-  summary.textContent = `${events.length} events in the past year across ${tracked.length} tracked symbols — breaches (close ≤ stop), recoveries (close back above stop) and resets (stop stepped down when the old high aged out of the ${settings.lookback ?? 252}-session window). Source = history provider per symbol.`;
+  summary.textContent = `${events.length} events in the past year across ${tracked.length - failed} of ${tracked.length} tracked symbols.${failed ? ` ${failed} symbols unavailable.` : ''}${events.length > 300 ? ' Showing the latest 300.' : ''}`;
   if (!recent.length) {
-    tbody.innerHTML = '<tr><td colspan="6"><div class="empty">No breaches, recoveries or resets in the past year.</div></td></tr>';
+    const message = failed === tracked.length ? 'History is unavailable for all tracked symbols.' : 'No breaches, recoveries, or resets in the past year.';
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty">${esc(message)}</div></td></tr>`;
     return;
   }
   const EVENT_LABEL = { breach: 'Breach', recovery: 'Recovery', reset: 'Reset' };
@@ -883,24 +927,27 @@ async function renderHistory() {
 function renderStamp() {
   const el = $('#stamp');
   const gen = state.scanGeneratedAt;
-  if (!gen) {
-    el.textContent = 'no data yet';
+  const generated = Date.parse(gen);
+  if (!gen || !Number.isFinite(generated)) {
+    el.textContent = 'No market data';
+    $('#stale-badge').classList.add('hidden');
     return;
   }
-  const ageMs = Date.now() - new Date(gen).getTime();
-  const mins = Math.max(0, Math.round(ageMs / 60000));
+  const reference = state.dataAsOf ?? generated;
+  const ageMs = Math.max(0, Date.now() - reference);
+  const mins = Math.floor(ageMs / 60000);
   const src = state.scanSource || 'snapshot';
-  el.innerHTML = `updated <b>${esc(fmtTime(gen))}</b>, ${mins} min ago · <b>${esc(src)}</b>`;
-  el.title = 'Snapshot timestamp and quote source. Refreshed by GitHub Actions every 5 min on weekdays 13–22 UTC, every 30 min otherwise, and on code pushes.';
+  el.innerHTML = `Data <b>${esc(fmtTime(reference))}</b> · ${mins} min old · <b>${esc(src)}</b>`;
+  el.title = `Snapshot generated ${fmtTime(gen)}. Age is based on the oldest available quote timestamp.`;
   const stale = ageMs > STALE_MS;
   const sb = $('#stale-badge');
   sb.classList.toggle('hidden', !stale);
-  if (stale) sb.textContent = `stale data: ${mins} min old`;
+  if (stale) sb.textContent = `Stale data · ${mins} min`;
 }
 
 function renderBadgeFilters() {
   $('#badge-filters').innerHTML = BADGES.map(
-    (b) => `<button class="filter-chip ${state.filters.has(b.key) ? 'on' : ''}" data-filter="${esc(b.key)}">${esc(b.label)}</button>`
+    (b) => `<button type="button" class="filter-chip ${state.filters.has(b.key) ? 'on' : ''}" data-filter="${esc(b.key)}" aria-pressed="${state.filters.has(b.key)}">${esc(b.label)}</button>`
   ).join('');
 }
 
@@ -925,9 +972,9 @@ function renderAlerts() {
           <div class="meta">${esc(ALERT_SCHEDULE_LABELS[a.schedule] || 'real-time')}, created ${esc(fmtTime(a.createdAt))}${a.triggeredAt ? `, fired ${esc(fmtTime(a.triggeredAt))}` : ''}${state.mode === 'static' ? ', stored in this browser' : ''}</div>
           ${a.note ? `<div class="note">${esc(a.note)}</div>` : ''}
           <div class="actions">
-            ${a.state === 'triggered' && !a.acknowledged ? `<button class="btn small" data-ack="${esc(a.id)}">Acknowledge</button>` : ''}
-            <button class="btn small" data-edit="${esc(a.id)}">Edit</button>
-            <button class="btn small danger" data-del="${esc(a.id)}">Delete</button>
+            ${a.state === 'triggered' && !a.acknowledged ? `<button type="button" class="btn small" data-ack="${esc(a.id)}">Acknowledge</button>` : ''}
+            <button type="button" class="btn small" data-edit="${esc(a.id)}">Edit</button>
+            <button type="button" class="btn small danger" data-del="${esc(a.id)}">Delete</button>
           </div>
         </div>`;
       })
@@ -985,37 +1032,38 @@ function renderPermStatus() {
 async function openDetail(symbol) {
   state.detail = symbol;
   state.detailRange = '1y';
-  const overlay = $('#modal-overlay');
   const modal = $('#modal');
-  overlay.classList.remove('hidden');
+  showModal(`${symbol} details`);
   modal.innerHTML = '<div class="empty">Loading chart…</div>';
+  focusModal();
   try {
     const h = await api(`api/history/${encodeURIComponent(symbol)}?range=${state.detailRange}`);
     const scan = await api('api/scan');
     const row = scan.rows.find((r) => r.symbol === symbol);
     renderDetailModal(symbol, h, row?.snapshot);
   } catch (e) {
-    modal.innerHTML = `<div class="empty">No chart data for ${esc(symbol)}.</div><div class="modal-actions"><button class="btn" id="modal-close2">Close</button></div>`;
+    modal.innerHTML = `<div class="empty">No chart data for ${esc(symbol)}.</div><div class="modal-actions"><button type="button" class="btn" id="modal-close2">Close</button></div>`;
     $('#modal-close2').onclick = closeModal;
+    focusModal();
   }
 }
 
 function renderDetailModal(symbol, h, snapshot) {
   const modal = $('#modal');
   const s = snapshot;
-  const q = state.scan.find((r) => r.symbol === symbol)?.quote;
+  const q = state.scanAll.find((r) => r.symbol === symbol)?.quote;
   const cur = h.meta?.currency || q?.currency;
   const ranges = ['1mo', '3mo', '6mo', '1y', '2y'];
   modal.innerHTML = `
-    <button class="btn small ghost modal-close" id="modal-close">Close</button>
-    <h3>${esc(symbol)}</h3>
+    <button type="button" class="btn small ghost modal-close" id="modal-close">Close</button>
+    <h3 id="modal-title">${esc(symbol)}</h3>
     <div class="sub">${esc(h.meta?.name || '')}${h.meta?.exchange ? `, ${esc(h.meta.exchange)}` : ''}${h.meta?.source ? `, history via ${esc(h.meta.source)}` : ''}</div>
     <div class="sub">${fmtPrice(q?.price ?? s?.close, cur)} ${s ? `<span class="chg ${((q?.changePct ?? s.changePct) ?? 0) >= 0 ? 'up' : 'down'}">${fmtPct(q?.changePct ?? s.changePct)}</span>` : ''}${q?.asOf ? ` as of ${esc(fmtTime(q.asOf))}${q.source ? ` (${esc(q.source)})` : ''}` : ''}, stop-loss ${s ? fmtPrice(s.stop, cur) : 'n/a'}, distance ${s ? fmtPct(s.dist) : 'n/a'}</div>
-    <div class="range-btns">${ranges.map((r) => `<button class="btn small ${r === state.detailRange ? 'active' : ''}" data-range="${r}">${r.toUpperCase()}</button>`).join('')}</div>
-    <canvas class="chart-canvas" id="detail-chart"></canvas>
+    <div class="range-btns">${ranges.map((r) => `<button type="button" class="btn small ${r === state.detailRange ? 'active' : ''}" data-range="${r}">${r.toUpperCase()}</button>`).join('')}</div>
+    <canvas class="chart-canvas" id="detail-chart" role="img" aria-label="${esc(symbol)} price history, moving averages, and current stop-loss"></canvas>
     <div class="detail-stats">
       ${s ? `
-      <div class="detail-stat"><div class="k">Stop-loss, ${state.settings?.stopPct}%</div><div class="v" style="color:var(--breach)">${fmtPrice(s.stop, cur)}</div></div>
+      <div class="detail-stat"><div class="k">Stop-loss, ${s.stopPctUsed ?? effectiveStopPct(symbol)}%</div><div class="v" style="color:var(--breach)">${fmtPrice(s.stop, cur)}</div></div>
       <div class="detail-stat"><div class="k">ATR stop, ${state.settings?.atrMult}×ATR</div><div class="v" style="color:var(--near)">${fmtPrice(s.stopAtr, cur)}</div></div>
       <div class="detail-stat"><div class="k">MA50</div><div class="v">${fmtPrice(s.ma50, cur)}</div></div>
       <div class="detail-stat"><div class="k">MA200</div><div class="v">${fmtPrice(s.ma200, cur)}</div></div>
@@ -1026,8 +1074,8 @@ function renderDetailModal(symbol, h, snapshot) {
     </div>
     <div class="badges" style="margin-bottom:10px">${s ? badgeHtml(s.badges, 99) : ''}</div>
     <div class="modal-actions">
-      <button class="btn primary" id="detail-alert">Set alert</button>
-      <button class="btn ghost" id="detail-close">Close</button>
+      <button type="button" class="btn primary" id="detail-alert">Set alert</button>
+      <button type="button" class="btn ghost" id="detail-close">Close</button>
     </div>`;
   $('#modal-close').onclick = closeModal;
   $('#detail-close').onclick = closeModal;
@@ -1040,23 +1088,64 @@ function renderDetailModal(symbol, h, snapshot) {
     };
   });
   drawDetailChart($('#detail-chart'), h.rows, s);
+  focusModal();
+}
+
+function showModal(label) {
+  const overlay = $('#modal-overlay');
+  const modal = $('#modal');
+  if (overlay.classList.contains('hidden')) state.lastFocus = document.activeElement;
+  modal.setAttribute('aria-label', label);
+  overlay.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+}
+
+function focusModal() {
+  requestAnimationFrame(() => {
+    const target = $('#modal input, #modal select') || $('#modal button') || $('#modal');
+    target?.focus();
+  });
 }
 
 function closeModal() {
-  $('#modal-overlay').classList.add('hidden');
+  const overlay = $('#modal-overlay');
+  if (!overlay || overlay.classList.contains('hidden')) return;
+  overlay.classList.add('hidden');
+  document.body.classList.remove('modal-open');
   state.detail = null;
+  const lastFocus = state.lastFocus;
+  state.lastFocus = null;
+  if (lastFocus?.isConnected) lastFocus.focus();
+}
+
+function trapModalFocus(e) {
+  if (e.key !== 'Tab' || $('#modal-overlay').classList.contains('hidden')) return;
+  const items = $$('#modal button:not([disabled]), #modal input:not([disabled]), #modal select:not([disabled]), #modal [tabindex="0"]').filter((el) => el.offsetParent !== null);
+  if (!items.length) {
+    e.preventDefault();
+    $('#modal').focus();
+    return;
+  }
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !$('#modal').contains(document.activeElement))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
 }
 
 function openAlertModal(symbol = '', alert = null) {
-  const overlay = $('#modal-overlay');
   const modal = $('#modal');
-  overlay.classList.remove('hidden');
+  showModal(alert ? 'Edit alert' : 'New alert');
   const allSyms = [...new Set([...(state.settings?.universe || []), ...state.scanAll.map((r) => r.symbol)])];
   const options = allSyms.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   const editing = !!alert;
   modal.innerHTML = `
-    <button class="btn small ghost modal-close" id="modal-close">Close</button>
-    <h3>${editing ? 'Edit alert' : 'New alert'}</h3>
+    <button type="button" class="btn small ghost modal-close" id="modal-close">Close</button>
+    <h3 id="modal-title">${editing ? 'Edit alert' : 'New alert'}</h3>
     <div class="sub">${state.mode === 'static' ? 'Stored in this browser and checked locally every 30 s while the page is open.' : 'Checked server-side every 60 s; this page shows a toast and sends a browser notification while it is open.'} Rules and the triggered log persist across reloads.</div>
     <div class="form-grid">
       <label>Symbol
@@ -1084,8 +1173,8 @@ function openAlertModal(symbol = '', alert = null) {
     </div>
     <div class="form-error hidden" id="f-error"></div>
     <div class="modal-actions">
-      <button class="btn ghost" id="f-cancel">Cancel</button>
-      <button class="btn primary" id="f-save">${editing ? 'Save changes' : 'Create alert'}</button>
+      <button type="button" class="btn ghost" id="f-cancel">Cancel</button>
+      <button type="button" class="btn primary" id="f-save">${editing ? 'Save changes' : 'Create alert'}</button>
     </div>`;
   const typeSel = $('#f-type');
   const valueWrap = $('#f-value-wrap');
@@ -1136,25 +1225,25 @@ function openAlertModal(symbol = '', alert = null) {
       errBox.classList.remove('hidden');
     }
   };
+  focusModal();
 }
 
 function openStopModal(symbol) {
-  const overlay = $('#modal-overlay');
   const modal = $('#modal');
-  overlay.classList.remove('hidden');
+  showModal(`Stop-loss settings for ${symbol}`);
   const global = state.settings?.stopPct ?? 15;
   const current = state.settings?.stops?.[symbol];
   modal.innerHTML = `
-    <button class="btn small ghost modal-close" id="modal-close">Close</button>
-    <h3>Stop % for ${esc(symbol)}</h3>
-    <div class="sub">Global stop is ${global}%. Set a per-symbol override here; leave empty to use the global value. Persisted with your settings (server: data/settings.json, static site: this browser).</div>
+    <button type="button" class="btn small ghost modal-close" id="modal-close">Close</button>
+    <h3 id="modal-title">Stop % for ${esc(symbol)}</h3>
+    <div class="sub">Global stop is ${esc(global)}%. Set a per-symbol override here; leave empty to use the global value. Persisted with your settings (server: data/settings.json, static site: this browser).</div>
     <div class="form-grid">
-      <label class="full">Stop % for ${esc(symbol)} <input id="s-value" type="number" min="1" max="50" step="0.5" value="${current ?? ''}" placeholder="global: ${global}" /></label>
+      <label class="full">Stop % for ${esc(symbol)} <input id="s-value" type="number" min="1" max="50" step="0.5" value="${esc(current ?? '')}" placeholder="global: ${esc(global)}" /></label>
     </div>
     <div class="form-error hidden" id="f-error"></div>
     <div class="modal-actions">
-      <button class="btn ghost" id="f-cancel">Cancel</button>
-      <button class="btn primary" id="f-save">Save stop</button>
+      <button type="button" class="btn ghost" id="f-cancel">Cancel</button>
+      <button type="button" class="btn primary" id="f-save">Save stop</button>
     </div>`;
   $('#modal-close').onclick = closeModal;
   $('#f-cancel').onclick = closeModal;
@@ -1173,57 +1262,44 @@ function openStopModal(symbol) {
       }
       stops[symbol] = v;
     }
-    await api('api/settings', { method: 'PUT', body: JSON.stringify({ stops }) });
-    toast(raw === '' ? `${symbol} uses the global ${global}% stop` : `${symbol} stop set to ${raw}%`);
-    closeModal();
-    await loadScan();
+    try {
+      await api('api/settings', { method: 'PUT', body: JSON.stringify({ stops }) });
+      toast(raw === '' ? `${symbol} uses the global ${global}% stop` : `${symbol} stop set to ${raw}%`);
+      closeModal();
+      await loadScan();
+    } catch (e) {
+      errBox.textContent = `Could not save stop: ${e.message}`;
+      errBox.classList.remove('hidden');
+    }
   };
-}
-
-function nextDailyDigest() {
-  const d = new Date();
-  d.setHours(17, 45, 0, 0);
-  if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
-  return d;
-}
-function nextWeeklyDigest() {
-  const d = new Date();
-  d.setHours(16, 30, 0, 0);
-  let add = (5 - d.getDay() + 7) % 7;
-  if (add === 0 && d.getTime() <= Date.now()) add = 7;
-  d.setDate(d.getDate() + add);
-  return d;
+  focusModal();
 }
 
 function flushDigests() {
   const now = Date.now();
-  if (state.digest.daily.length && now >= nextDailyDigest().getTime() - 60_000 && now - state.digest.lastDaily > 60_000) {
-    const items = state.digest.daily.splice(0);
-    state.digest.lastDaily = now;
-    const body = items.slice(0, 3).map((e) => e.message).join(' | ') + (items.length > 3 ? ` | +${items.length - 3} more` : '');
-    toast(`Daily digest: ${items.length} alert${items.length > 1 ? 's' : ''} triggered`);
-    notifyBrowser(`Daily alert digest (${items.length})`, body);
-  }
-  if (state.digest.weekly.length && now >= nextWeeklyDigest().getTime() - 60_000 && now - state.digest.lastWeekly > 60_000) {
-    const items = state.digest.weekly.splice(0);
-    state.digest.lastWeekly = now;
-    const body = items.slice(0, 3).map((e) => e.message).join(' | ') + (items.length > 3 ? ` | +${items.length - 3} more` : '');
-    toast(`Weekly digest: ${items.length} alert${items.length > 1 ? 's' : ''} triggered`);
-    notifyBrowser(`Weekly alert digest (${items.length})`, body);
+  for (const [schedule, nextDigest, label] of [['daily', nextDailyDigest, 'Daily'], ['weekly', nextWeeklyDigest, 'Weekly']]) {
+    const { due, pending } = dueDigestEntries(state.digest[schedule], nextDigest, now);
+    state.digest[schedule] = pending;
+    if (!due.length) continue;
+    const body = due.slice(0, 3).map((e) => e.message).join(' | ') + (due.length > 3 ? ` | +${due.length - 3} more` : '');
+    toast(`${label} digest: ${due.length} alert${due.length > 1 ? 's' : ''} triggered`);
+    notifyBrowser(`MarketGuard ${label.toLowerCase()} digest (${due.length})`, body);
   }
 }
 
 async function evaluateAlerts() {
   try {
     const { fired } = await api('api/evaluate', { method: 'POST', body: '{}' });
+    state.alertErrorShown = false;
     for (const f of fired || []) {
       if (state.notified.has(f.entry.id)) continue;
       state.notified.add(f.entry.id);
       const alert = (state.alerts || []).find((a) => a.id === f.alert?.id || a.id === f.entry.alertId);
-      const schedule = f.alert?.schedule || alert?.schedule || 'realtime';
+      const requested = f.alert?.schedule || alert?.schedule || 'realtime';
+      const schedule = requested === 'daily' || requested === 'weekly' ? requested : 'realtime';
       if (schedule === 'realtime') {
         toast(`Alert: ${f.entry.message}`);
-        notifyBrowser('Stoploss Alert', f.entry.message);
+        notifyBrowser('MarketGuard', f.entry.message);
       } else {
         state.digest[schedule].push(f.entry);
         toast(`${f.entry.message} (queued for ${ALERT_SCHEDULE_LABELS[schedule]} digest)`);
@@ -1231,8 +1307,9 @@ async function evaluateAlerts() {
     }
     if (fired?.length) await loadAlerts();
     flushDigests();
-  } catch {
-    /* server may be restarting */
+  } catch (e) {
+    if (!state.alertErrorShown) toast(`Alert evaluation unavailable: ${e.message}`);
+    state.alertErrorShown = true;
   }
 }
 
@@ -1250,6 +1327,7 @@ async function loadScan() {
         state.indexCache = idx;
         state.scanJsonCache = null;
         state.scanAllCache = null;
+        state.baseSettingsCache = null;
         state.histCache.clear();
         state.eventsCache.clear();
         state.snapSig = null;
@@ -1265,8 +1343,17 @@ async function loadScan() {
   const universe = data.settings?.universe || [];
   state.scan = data.tracked || state.scanAll.filter((r) => universe.includes(r.symbol));
   state.scanGeneratedAt = data.generatedAt || null;
-  const srcs = state.scanAll.map((r) => r.quote?.source).filter(Boolean);
-  state.scanSource = srcs.length ? srcs.sort((a, b) => srcs.filter((v) => v === a).length - srcs.filter((v) => v === b).length)[0] : null;
+  const sourceCounts = {};
+  const dataTimes = [];
+  for (const row of state.scanAll) {
+    const source = row.quote?.source;
+    if (source) sourceCounts[source] = (sourceCounts[source] || 0) + 1;
+    const raw = row.quote?.asOf || row.quote?.time || row.snapshot?.asOf;
+    const timestamp = typeof raw === 'number' ? raw : Date.parse(raw);
+    if (Number.isFinite(timestamp)) dataTimes.push(timestamp);
+  }
+  state.scanSource = Object.entries(sourceCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  state.dataAsOf = dataTimes.length ? Math.min(...dataTimes) : null;
   const health = await api('api/health').catch(() => ({}));
   state.demo = !!health.demo;
   $('#demo-badge').classList.toggle('hidden', !state.demo);
@@ -1300,8 +1387,13 @@ function activateTab(view) {
     const on = x.dataset.view === view;
     x.classList.toggle('active', on);
     x.setAttribute('aria-selected', on ? 'true' : 'false');
+    x.tabIndex = on ? 0 : -1;
   });
-  $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
+  $$('.view').forEach((v) => {
+    const on = v.id === `view-${view}`;
+    v.classList.toggle('active', on);
+    v.setAttribute('aria-hidden', on ? 'false' : 'true');
+  });
   requestAnimationFrame(() => {
     paintSparklines('#cards-grid');
     paintSparklines('#scan-tbody');
@@ -1312,17 +1404,21 @@ function activateTab(view) {
 
 function initTheme() {
   const saved = loadLS(LS_THEME, null);
-  const theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const theme = saved === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
   const btn = $('#theme-toggle');
   if (btn) {
-    btn.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
-    btn.title = 'Toggle light/dark theme';
-    btn.setAttribute('aria-label', 'Toggle light/dark theme');
+    btn.textContent = theme === 'light' ? 'Dark theme' : 'Light theme';
+    btn.title = `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`;
+    btn.setAttribute('aria-label', btn.title);
   }
 }
 
 function init() {
+  window.addEventListener('unhandledrejection', (e) => {
+    toast(e.reason?.message || 'The action could not be completed');
+    e.preventDefault();
+  });
   $$('#tabs .tab').forEach((t) => {
     t.onclick = () => activateTab(t.dataset.view);
   });
@@ -1332,7 +1428,9 @@ function init() {
     document.documentElement.dataset.theme = next;
     saveLS(LS_THEME, next);
     const btn = $('#theme-toggle');
-    btn.textContent = next === 'light' ? 'Dark mode' : 'Light mode';
+    btn.textContent = next === 'light' ? 'Dark theme' : 'Light theme';
+    btn.title = `Switch to ${next === 'light' ? 'dark' : 'light'} theme`;
+    btn.setAttribute('aria-label', btn.title);
   };
 
   document.addEventListener('keydown', (e) => {
@@ -1340,17 +1438,22 @@ function init() {
       closeModal();
       return;
     }
-    if (e.target.closest('input, select, textarea, button')) return;
-    const tabBar = e.target.closest('#tabs');
-    if (tabBar && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-      e.preventDefault();
-      const tabs = $$('#tabs .tab');
-      const i = tabs.findIndex((t) => t.classList.contains('active'));
-      const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-      tabs[next].focus();
-      activateTab(tabs[next].dataset.view);
+    if (e.key === 'Tab' && !$('#modal-overlay').classList.contains('hidden')) {
+      trapModalFocus(e);
       return;
     }
+    if (!$('#modal-overlay').classList.contains('hidden')) return;
+    const tabBar = e.target.closest('#tabs');
+    if (tabBar && ['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      const tabs = $$('#tabs .tab');
+      const current = tabs.findIndex((t) => t.classList.contains('active'));
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (current + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      activateTab(tabs[next].dataset.view);
+      tabs[next].focus();
+      return;
+    }
+    if (e.target.closest('input, select, textarea, button')) return;
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-symbol], .stock-card[data-symbol]')) {
       e.preventDefault();
       openDetail(e.target.dataset.symbol);
@@ -1434,7 +1537,7 @@ function init() {
       renderPermStatus();
     }
     if (Notification.permission === 'granted') {
-      notifyBrowser('Stoploss Alert test', 'This is a test notification. Alerts fire while this page is open.');
+      notifyBrowser('MarketGuard test', 'This is a test notification. Alerts fire while this page is open.');
       toast('Test notification sent');
     } else {
       toast('Notification permission not granted, nothing sent');
@@ -1524,4 +1627,15 @@ async function main() {
   setInterval(flushDigests, 30_000);
 }
 
-main().catch((e) => toast(`Startup error: ${e.message}`));
+export { flushDigests, state, staticApi, staticEvaluate, staticScan };
+
+if (typeof document !== 'undefined') {
+  main().catch((e) => {
+    toast(`Startup error: ${e.message}`);
+    const notice = $('#app-notice');
+    if (notice) {
+      notice.textContent = `MarketGuard could not load market data: ${e.message}`;
+      notice.classList.remove('hidden');
+    }
+  });
+}

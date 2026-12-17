@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEMO, fetchHistory, fetchQuote, fetchSentiment, scanUniverse, isCrypto, isIndex } from './data.js';
-import { DEFAULT_UNIVERSE, SCAN_UNIVERSE } from './universe.js';
+import { DEFAULT_UNIVERSE, marketEntries, SCAN_UNIVERSE } from './universe.js';
 import { dataFileName } from '../public/indicators.js';
+import { sanitizeSettings } from '../public/settings.js';
 
 export const DEFAULT_EXPORT_SETTINGS = { stopPct: 15, lookback: 252, atrMult: 2, threshold: 5, universe: DEFAULT_UNIVERSE, stops: {} };
 
@@ -17,20 +18,28 @@ function bump(obj, key) {
   obj[key] = (obj[key] || 0) + 1;
 }
 
+function legacyDataFileName(symbol) {
+  return String(symbol).replace(/[^A-Za-z0-9]/g, '_');
+}
+
 // Fetch history for every symbol; if a source fails but a previous export file exists,
 // reuse it (marked cached) so one broken upstream does not blank the site.
 async function exportHistories(out, symbols) {
   const historyBySource = {};
   const errors = [];
+  const histories = new Map();
   let idx = 0;
   const concurrency = 4;
   async function worker() {
     while (idx < symbols.length) {
       const sym = symbols[idx++];
       const file = path.join(out, 'history', `${dataFileName(sym)}.json`);
+      const legacyFile = path.join(out, 'history', `${legacyDataFileName(sym)}.json`);
+      if (!fs.existsSync(file) && fs.existsSync(legacyFile)) fs.copyFileSync(legacyFile, file);
       const category = categoryOf(sym);
       try {
         const h = await fetchHistory(sym, '2y', { category });
+        histories.set(sym, h);
         fs.writeFileSync(file, JSON.stringify({ symbol: sym, meta: h.meta, rows: h.rows }));
         bump(historyBySource, h.meta.source);
       } catch (e) {
@@ -38,6 +47,7 @@ async function exportHistories(out, symbols) {
           try {
             const prev = JSON.parse(fs.readFileSync(file, 'utf8'));
             prev.meta = { ...prev.meta, cached: true, cacheReason: e.message };
+            histories.set(sym, { rows: prev.rows, meta: prev.meta });
             fs.writeFileSync(file, JSON.stringify(prev));
             bump(historyBySource, `${prev.meta.source || 'history'}(cached)`);
             errors.push({ symbol: sym, error: `history fetch failed, reused cached file: ${e.message}` });
@@ -52,23 +62,25 @@ async function exportHistories(out, symbols) {
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, symbols.length) }, () => worker()));
-  return { historyBySource, errors };
+  return { historyBySource, errors, histories };
 }
 
 export async function runExport(outDir, settings = DEFAULT_EXPORT_SETTINGS) {
+  settings = sanitizeSettings(settings, DEFAULT_EXPORT_SETTINGS);
   const out = path.resolve(outDir);
   fs.mkdirSync(path.join(out, 'history'), { recursive: true });
   const generatedAt = new Date().toISOString();
 
-  const scanEntries = [...SCAN_UNIVERSE];
-  for (const s of settings.universe || []) {
-    if (!scanEntries.some((e) => e.symbol === s)) scanEntries.push({ symbol: s, category: categoryOf(s), region: 'US' });
-  }
+  const scanEntries = marketEntries(settings.universe || []);
   const allSymbols = [...new Set(scanEntries.map((e) => e.symbol))];
 
-  const { historyBySource, errors: historyErrors } = await exportHistories(out, allSymbols);
+  const { historyBySource, errors: historyErrors, histories } = await exportHistories(out, allSymbols);
+  const expectedFiles = new Set(allSymbols.map((symbol) => `${dataFileName(symbol)}.json`));
+  for (const file of fs.readdirSync(path.join(out, 'history'))) {
+    if (file.endsWith('.json') && !expectedFiles.has(file)) fs.rmSync(path.join(out, 'history', file));
+  }
 
-  const scanRows = await scanUniverse(scanEntries, settings);
+  const scanRows = await scanUniverse(scanEntries, settings, { histories });
   const quotesBySource = {};
   const scanErrors = [];
   for (const r of scanRows) {
@@ -80,14 +92,16 @@ export async function runExport(outDir, settings = DEFAULT_EXPORT_SETTINGS) {
 
   const trackedSet = new Set(settings.universe || []);
   const trackedRows = scanRows.filter((r) => trackedSet.has(r.symbol));
-  const marketRows = scanRows.filter((r) => SCAN_UNIVERSE.some((e) => e.symbol === r.symbol));
 
   const okSymbols = scanRows.filter((r) => r.snapshot).length;
+  const cachedSymbols = scanRows.filter((r) => r.snapshot && r.meta?.cached).length;
   const health = {
     generatedAt,
     demo: DEMO,
     totalSymbols: scanRows.length,
     okSymbols,
+    freshSymbols: okSymbols - cachedSymbols,
+    cachedSymbols,
     status: okSymbols === 0 ? 'failed' : historyErrors.length + scanErrors.length ? 'degraded' : 'ok',
     historyBySource,
     quotesBySource,
@@ -105,9 +119,9 @@ export async function runExport(outDir, settings = DEFAULT_EXPORT_SETTINGS) {
         scanSymbols: scanEntries.map((e) => e.symbol),
         health: health.status,
         pipeline: {
-          quotes: 'CNBC real-time -> Yahoo v7 -> Stooq -> latest session close; crypto via CoinGecko (per-row quote.source, quote.realTime)',
-          history: 'Yahoo adjusted close -> Nasdaq API (stocks/etf) -> Stooq; crypto via CoinGecko; indices via proxy ETF scaled to the index level (per-file meta.source)',
-          refreshedBy: 'GitHub Actions "Update Pages market data": every 5 min on weekdays 13-22 UTC, every 30 min otherwise, and on pushes to the code branch. Fails loudly (exit 1) when no symbol could be fetched.',
+          quotes: 'CNBC -> Yahoo v7 -> Stooq -> latest session close; crypto via CoinGecko (per-row source, timestamp, and freshness)',
+          history: 'Split-adjusted Yahoo OHLCV -> Nasdaq -> Stooq; crypto via CoinGecko; index proxies scaled to current index quotes; fresh and cached histories used',
+          refreshedBy: 'Serialized GitHub Actions refresh: every 5 min on weekdays 13-22 UTC, every 30 min in other hours and on weekends. Exit 1 when no usable fresh or cached snapshot remains.',
         },
       },
       null,
@@ -118,7 +132,7 @@ export async function runExport(outDir, settings = DEFAULT_EXPORT_SETTINGS) {
   fs.writeFileSync(path.join(out, 'scan.json'), JSON.stringify({ settings, generatedAt, scope: 'tracked', rows: trackedRows }, null, 2));
   fs.writeFileSync(
     path.join(out, 'scan-all.json'),
-    JSON.stringify({ settings, generatedAt, scope: 'all', entries: SCAN_UNIVERSE, rows: marketRows }, null, 2)
+    JSON.stringify({ settings, generatedAt, scope: 'all', entries: scanEntries, rows: scanRows }, null, 2)
   );
   try {
     fs.writeFileSync(path.join(out, 'sentiment.json'), JSON.stringify(await fetchSentiment(), null, 2));
@@ -138,9 +152,9 @@ if (isMain) {
   const out = argVal('out', path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data'));
   runExport(out)
     .then((r) => {
-      console.log(`exported ${r.symbols} tracked + ${r.scanned} scanned (${r.okSymbols} ok, health=${r.health.status}) to ${r.out} (${r.generatedAt})${DEMO ? ' [DEMO]' : ''}`);
+      console.log(`exported ${r.symbols} tracked + ${r.scanned} scanned (${r.okSymbols} usable: ${r.health.freshSymbols} fresh, ${r.health.cachedSymbols} cached; health=${r.health.status}) to ${r.out} (${r.generatedAt})${DEMO ? ' [DEMO]' : ''}`);
       if (r.health.status === 'failed') {
-        console.error('export failed loudly: no symbol could be fetched from any source');
+        console.error('export failed: no usable fresh or cached snapshot remains');
         process.exit(1);
       }
     })

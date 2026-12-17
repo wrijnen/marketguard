@@ -99,7 +99,7 @@ export function statusFor(dist, threshold = 5) {
   if (Math.abs(dist) > CHECK_DIST_PCT) return 'check';
   if (dist <= 0) return 'breached';
   if (dist <= threshold) return 'near';
-  if (dist <= 10) return 'watch';
+  if (dist <= 10 + 1e-9) return 'watch';
   return 'safe';
 }
 
@@ -119,15 +119,15 @@ export function adjustSplits(hist) {
     const gapDays = cur.t != null && prev.t != null ? (cur.t - prev.t) / 86400000 : 1;
     if (gapDays > 7) continue;
     const ratio = cur.c / prev.c;
-    const isSplit = SPLIT_FACTORS.some((f) => Math.abs(ratio / f - 1) < 0.03);
-    if (isSplit) {
+    const factor = SPLIT_FACTORS.find((f) => Math.abs(ratio / f - 1) < 0.03);
+    if (factor != null) {
       splits++;
       for (let j = 0; j < i; j++) {
         const r = rows[j];
-        if (r.c != null) r.c *= ratio;
-        if (r.o != null) r.o *= ratio;
-        if (r.h != null) r.h *= ratio;
-        if (r.l != null) r.l *= ratio;
+        if (r.c != null) r.c *= factor;
+        if (r.o != null) r.o *= factor;
+        if (r.h != null) r.h *= factor;
+        if (r.l != null) r.l *= factor;
       }
     }
   }
@@ -138,7 +138,8 @@ export function adjustSplits(hist) {
 // stop series as the snapshot. "reset" = the stop stepped down because the old
 // lookback high aged out of the window.
 export function computeEvents(hist, opts = {}) {
-  const rows = (hist || []).filter((r) => r && r.c != null && Number.isFinite(r.c));
+  const adjusted = opts.adjusted ? (hist || []).map((r) => ({ ...r })) : adjustSplits(hist).rows;
+  const rows = adjusted.filter((r) => r && r.c != null && Number.isFinite(r.c));
   if (rows.length < 2) return [];
   const lookback = opts.lookback ?? 252;
   const stopPct = opts.stopPct ?? 15;
@@ -172,7 +173,8 @@ export function stopRuleText(settings = {}) {
     : lookback >= 126 ? 'past 6 months (126 sessions)'
     : lookback >= 63 ? 'past 3 months (63 sessions)'
     : `past ${lookback} sessions`;
-  const rule = `Stop = ${stopPct}% below the highest close of the ${lb}` + (atrMult ? `; ATR stop = 1Y high − ${atrMult}×ATR(14) shown in the detail chart` : '') + '.';
+  const atrLookback = lookback >= 252 ? '1Y' : lookback >= 126 ? '6M' : lookback >= 63 ? '3M' : `${lookback} sessions`;
+  const rule = `Stop = ${stopPct}% below the highest close of the ${lb}` + (atrMult ? `; ATR stop = ${atrLookback} high − ${atrMult}×ATR(14) shown in the detail chart` : '') + '.';
   const tooltip =
     'The stop ratchets up with new highs and never moves down while that high is inside the lookback window; when the old high ages out of the window the stop steps down (logged as a "reset" in the History tab). ' +
     'A breach does not lower the stop (MarketGuard-style): the row stays "Breached" until the price recovers above the stop. ' +
@@ -209,11 +211,10 @@ export function computeSnapshot(hist, opts = {}) {
   const prevClose = closes.length > 1 ? closes[closes.length - 2] : close;
   const changePct = prevClose ? ((close - prevClose) / prevClose) * 100 : 0;
 
-  const maPeriod200 = Math.min(200, closes.length);
   const ma50 = sma(closes, 50);
-  const ma200 = sma(closes, maPeriod200);
+  const ma200 = sma(closes, 200);
   const ma50series = smaSeries(closes, 50);
-  const ma200series = smaSeries(closes, maPeriod200);
+  const ma200series = smaSeries(closes, 200);
 
   const stop = trailingStop(closes, lookback, stopPct);
   const stopAtr = atrStop(highs, lows, closes, lookback, atrMult, 14);
@@ -247,7 +248,7 @@ export function computeSnapshot(hist, opts = {}) {
   if (ma200 != null && close >= ma200) badges.push('aboveMA200');
   if (ma50 != null && ma200 != null && ma50 > ma200) badges.push('goldenCross');
   if (vol != null && vol * 100 < 30) badges.push('lowVol');
-  if (dist != null && dist >= 10) badges.push('safeBuffer');
+  if (dist != null && dist > 10 + 1e-9) badges.push('safeBuffer');
   if (recovered) badges.push('recovered');
 
   return {
@@ -276,6 +277,44 @@ export function computeSnapshot(hist, opts = {}) {
     status: statusFor(dist, threshold),
     threshold,
     badges,
+    breachedRecently,
+  };
+}
+
+export function withCurrentPrice(snapshot, quote) {
+  if (!snapshot || !Number.isFinite(quote?.price) || quote.price <= 0) return snapshot;
+  const close = quote.price;
+  const dist = distanceToStopPct(close, snapshot.stop);
+  const distAtr = distanceToStopPct(close, snapshot.stopAtr);
+  const pctFromHigh = snapshot.high ? (close / snapshot.high - 1) * 100 : null;
+  const previousTrend = snapshot.trend3m;
+  const reference = previousTrend != null && snapshot.close ? snapshot.close / (1 + previousTrend / 100) : null;
+  const trend3m = reference ? (close / reference - 1) * 100 : previousTrend;
+  const prevClose = Number.isFinite(quote.prevClose) ? quote.prevClose : snapshot.prevClose;
+  const changePct = Number.isFinite(quote.changePct) ? quote.changePct : prevClose ? (close / prevClose - 1) * 100 : snapshot.changePct;
+  const active = new Set(snapshot.badges);
+  const setBadge = (key, condition) => {
+    if (condition) active.add(key);
+    else active.delete(key);
+  };
+  setBadge('trend10', trend3m != null && trend3m >= 10);
+  setBadge('trend20', trend3m != null && trend3m >= 20);
+  setBadge('nearTop', pctFromHigh != null && pctFromHigh >= -10);
+  setBadge('aboveMA50', snapshot.ma50 != null && close >= snapshot.ma50);
+  setBadge('aboveMA200', snapshot.ma200 != null && close >= snapshot.ma200);
+  setBadge('safeBuffer', dist != null && dist > 10 + 1e-9);
+  setBadge('recovered', snapshot.breachedRecently && dist != null && dist > 0);
+  return {
+    ...snapshot,
+    close,
+    prevClose,
+    changePct,
+    dist,
+    distAtr,
+    pctFromHigh,
+    trend3m,
+    status: statusFor(dist, snapshot.threshold),
+    badges: BADGES.map((badge) => badge.key).filter((key) => active.has(key)),
   };
 }
 
@@ -290,5 +329,8 @@ export function sliceRange(rows, range) {
 }
 
 export function dataFileName(symbol) {
-  return String(symbol).replace(/[^A-Za-z0-9]/g, '_');
+  const value = String(symbol);
+  const base = value.replace(/[^A-Za-z0-9]/g, '_').slice(0, 32) || 'symbol';
+  const hex = Array.from(new TextEncoder().encode(value), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return `${base}--${hex}`;
 }
