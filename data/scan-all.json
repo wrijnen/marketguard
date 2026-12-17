@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-17T22:18:27.464Z",
+  "generatedAt": "2026-12-17T22:54:05.170Z",
   "scope": "all",
   "entries": [
     {
@@ -4841,7 +4841,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -9741,7 +9741,9 @@
           "name": "NVIDIA Corporation",
           "currency": "USD",
           "exchange": "NMS",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           224.2216339111328,
@@ -9810,7 +9812,9 @@
         "name": "NVIDIA Corporation",
         "currency": "USD",
         "exchange": "NMS",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -36279,7 +36283,9 @@
           "name": "Invesco QQQ Trust",
           "currency": "USD",
           "exchange": "NGM",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for QQQ (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           741.0999755859375,
@@ -36348,7 +36354,9 @@
         "name": "Invesco QQQ Trust",
         "currency": "USD",
         "exchange": "NGM",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for QQQ (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -51173,22 +51181,11 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 45788,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-17T22:20:35.000Z",
-        "asOf": "2026-12-17T22:20:35.000Z",
-        "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+      "error": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
     },
     {
       "symbol": "ETH-USD",
