@@ -1,210 +1,176 @@
-# 🛑 StopLoss Alert — Live Stoploss Tracker Dashboard
+# MarketGuard
 
-A modern, self-hosted dashboard that recreates the core feature set of
-[stoplossalert.nl](https://www.stoplossalert.nl/) (a Dutch "Live Stoploss Tracker"):
-**track real stocks against a trailing stop-loss level, see which names are closest
-to their stop first, and get alerts when levels are approached or breached.**
+MarketGuard is a self-hosted stop-loss risk monitor for stocks, ETFs, crypto, and indices. It tracks trailing stops, ranks positions by current distance to stop, records breach history, and evaluates configurable price alerts.
 
-- **Repo:** https://github.com/wrijnen/marketguard
-- **Live site (GitHub Pages):** https://wrijnen.github.io/marketguard/
+- **Repository:** https://github.com/wrijnen/marketguard
+- **GitHub Pages:** https://wrijnen.github.io/marketguard/
+- **Stack:** Node.js and vanilla JavaScript, with no runtime dependencies or frontend build step
 
-> Not affiliated with or endorsed by stoplossalert.nl. Alerts are for **educational
-> purposes only and do not constitute financial advice.**
+MarketGuard is not affiliated with stoplossalert.nl. Market data may be delayed. The project is for educational use only and does not provide financial advice.
 
-![stack](https://img.shields.io/badge/stack-Node.js%20(zero%20deps)%20%2B%20vanilla%20JS-22c55e)
+## Features
 
-## Features (core of stoplossalert.nl, recreated)
-
-- **Live stoploss tracker** — every watched stock gets a trailing stop-loss computed
-  from its high-watermark close over a configurable lookback (3M / 6M / 1Y):
-  `stop = max(close, lookback) × (1 − stop%)`, applied to **split-adjusted** prices.
-  An ATR-based stop (`high − mult × ATR(14)`) is shown alongside. The stop rule is
-  printed on screen in plain words, with a tooltip explaining the ratchet/reset behaviour
-  (see below). Per-symbol stop % can be edited with the ✎ button next to each stop-loss.
-- **Scanner sorted by distance** — "stocks within X% of their stoploss level, sorted
-  by distance (closest first)", exactly like the original. The wide market scan covers
-  **49 names** — US, EU (ADRs), Asia (ADRs + Tokyo), India, ETFs, crypto and indices —
-  with **category** (stock/ETF/crypto/index) and **region** (US/EU/Asia/India) filters,
-  and a **Track** button to add any result to the Dashboard. Rows are grouped into
-  clearly labelled sections: **Check data / Breached / Near stop (≤ threshold) /
-  Watch (≤10%) / Safe (>10%)**, using the exact same status function as the Dashboard
-  cards, so counts always agree. Status chips: `SAFE / WATCH / NEAR STOP / BREACHED /
-  CHECK DATA` (a stop more than 40% from price is flagged "Check data" — usually an
-  unadjusted split; history is auto split-adjusted, so this should be rare).
-- **Breach history tab** — breaches, recoveries and stop resets over the past year,
-  computed from daily history: date, symbol, event, price, stop at the time, and the
-  history source per row.
-- **Technical badges & filters** — 3M uptrend >10% / >20%, within 10% of top,
-  above MA50 / MA200, Golden Cross (MA50 > MA200), low volatility <30%,
-  safe buffer >10% above stop, and "recovered" (breached recently, back above stop).
-  Badges remain filterable via chips.
-- **Real market data, no API key** — quotes: **CNBC real-time → Yahoo v7 → Stooq →
-  latest session close**; history: **Yahoo adjusted close → Nasdaq API → Stooq**, crypto
-  via **CoinGecko**, indices quoted real-time from CNBC with history from a proxy ETF
-  (SPY/DIA/QQQ/VIXY) rescaled to the index level. Every quote shows its own
-  **freshness (Live / Delayed 15m), source and timestamp**, and every price shows its
-  **currency** (ASML, ING, Shell etc. are US ADR listings in USD — the UI says so).
-  CNN **Fear & Greed Index** and VIX sit in the header.
-- **Alerts** — create/edit/delete alerts per symbol: price drops below / rises above a
-  level, "within X% of stop-loss", "stop-loss breached", or "recovery above stop", with
-  delivery real-time, daily digest 17:45 or weekly digest Friday 16:30. Rules and the
-  triggered log persist across reloads (server: `data/alerts.json`; Pages: browser
-  `localStorage`). Alerts **only run while the page is open** — there is no email/SMS
-  delivery; digests and browser notifications are delivered in-app.
-- **Modern dashboard UI** — dark/light toggle, sparkline cards, interactive chart with
-  MA50/MA200 + dashed stop-loss line, grouped scanner table that becomes a card list on
-  phones, sort/filter bar (All/Breached/Near/Watch/Safe/Check, closest-to-stop first),
-  keyboard navigation (arrow keys across tabs, Enter on a row opens its chart, Esc closes
-  dialogs), status always labelled with text (never colour alone). Zero frontend
-  dependencies (hand-rolled canvas charts).
-
-Not included (require paid APIs on the original site): options-chain premium scanning
-(cash-secured puts / covered calls) and AI sentiment analysis.
+- **Tracked dashboard:** add any supported symbol, including symbols outside the default market universe. Custom tracked symbols appear in server scans, static exports, charts, and alerts.
+- **Current-price risk:** distance, status, and price-based badges use the latest available quote rather than mixing a live price with a stale closing-price distance.
+- **Trailing stops:** configurable global and per-symbol stop percentages, 3M/6M/1Y lookbacks, and an ATR-based alternative stop.
+- **Market scanner:** 49 default symbols across US, EU, Asia, India, ETFs, crypto, and indices, with category, region, indicator, and status filters.
+- **Consistent history:** split-adjusted closes and OHLC values are used for snapshots, sparklines, charts, and breach/recovery/reset events.
+- **Honest indicators:** MA50 and MA200 are shown only when enough observations exist. Quote timestamps distinguish live, delayed, demo, and unknown freshness.
+- **Breach history:** one year of breaches, recoveries, and stop resets, with unavailable symbols reported explicitly.
+- **Persistent alerts:** below/above price, near-stop, stop-breach, and recovery rules with real-time, daily, or weekly delivery. Edit and clear transitions persist correctly in server and static modes.
+- **Reliable static mode:** local settings survive refreshes, new export data invalidates caches, and cached histories can still produce snapshots when upstream providers fail.
+- **Accessible workspace:** semantic tabs, keyboard navigation, focus-trapped dialogs, labeled controls, live regions, reduced-motion support, and responsive tables/cards.
 
 ## Quick start
 
-Requires Node.js ≥ 18. No `npm install` needed — zero dependencies.
+Requires Node.js 18 or newer. No `npm install` is needed.
 
 ```bash
-npm start          # http://127.0.0.1:3000  (real market data)
-npm run demo       # DEMO=1: synthetic data, works fully offline
-npm test           # unit + API smoke tests (node --test)
+npm start          # http://127.0.0.1:3000 with real market data
+npm run demo       # synthetic data, fully offline
+npm test           # unit, API, export, scheduling, and static-frontend tests
 ```
 
-Configuration via environment variables:
+The server binds to loopback by default.
 
-| Var    | Default     | Meaning                                   |
-| ------ | ----------- | ----------------------------------------- |
-| `PORT` | `3000`      | listen port                               |
-| `HOST` | `127.0.0.1` | bind address (loopback by default)        |
-| `DEMO` | off         | `1` = generate synthetic market data      |
-| `DATA_DIR` | `./data`  | where settings/alerts/cache are persisted |
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `PORT` | `3000` | Listen port |
+| `HOST` | `127.0.0.1` | Bind address |
+| `DEMO` | off | `1` enables synthetic data |
+| `DATA_DIR` | `./data` | Settings, alerts, and runtime persistence |
 
-## How the stop-loss works (and the ratchet-vs-reset choice)
+## Stop-loss calculation
 
-For each symbol, daily history is fetched, **split-adjusted** (a day-over-day jump that
-matches a round split factor — 2:1, 3:1, 10:1, … — rescales all earlier prices into the
-new unit, the same idea as Yahoo's adjusted close), and the snapshot computes:
+For each symbol, MarketGuard adjusts daily history and computes:
 
-- `stop = max(close over lookback) × (1 − stopPct/100)` — trailing stop
-- `stopATR = max(high over lookback) − atrMult × ATR(14)` — volatility-based alt
-- `distance% = (close − stop) / close × 100` — negative means **breached**
-- status: `|dist| > 40%` → **Check data** (data-sanity guard), `dist ≤ 0` → **Breached**,
-  `≤ threshold%` → **Near stop**, `≤ 10%` → **Watch**, else **Safe**
-- indicators: MA50, MA200, Golden Cross, 3M trend, % from lookback high,
-  30-day annualized volatility, ATR(14)
+- `stop = highest adjusted close in lookback × (1 − stopPct / 100)`
+- `stopATR = highest adjusted high in lookback − atrMult × ATR(14)`
+- `distance% = (current quote − stop) / current quote × 100`
 
-**Ratchet vs reset after a breach (MarketGuard-style):** the stop **ratchets up** with new
-highs and never moves down while that high is inside the lookback window; it only **steps
-down ("resets") when the old high ages out of the window** — those resets are listed in the
-History tab. A breach does **not** lower the stop: a breached position stays "Breached"
-until the price recovers above the stop (logged as a *recovery*). The scanner sorts
-ascending by `distance%`, so names closest to their stop are on top.
+A negative distance means the current quote is below the stop. Status rules are:
+
+| Condition | Status |
+| --- | --- |
+| `abs(distance) > 40%` | Check data |
+| `distance <= 0` | Breached |
+| `distance <= threshold` | Near stop |
+| `distance <= 10%` | Watch |
+| Otherwise | Safe |
+
+The stop ratchets upward with new highs and steps down only when an old high leaves the lookback window. A breach does not lower the stop. Split detection uses the matched split factor, preserving ordinary market movement between sessions. Yahoo OHLC values are scaled onto the same adjustment basis as adjusted close.
+
+MA50 requires 50 observations and MA200 requires 200. The safe-buffer badge starts strictly above 10%, with a small floating-point tolerance at the boundary.
+
+## Settings validation
+
+Server and static modes share the same validation rules:
+
+| Setting | Accepted values |
+| --- | --- |
+| `stopPct` | 1–50 |
+| `lookback` | Integer from 1–1000 sessions |
+| `atrMult` | 0.5–6 |
+| `threshold` | 1–30 |
+| `stops` | Per-symbol values from 1–50 |
+| `universe` | Up to 200 unique, valid symbols; an empty watchlist is allowed |
+
+Invalid server updates return HTTP 400 without changing stored settings. Settings writes use a temporary file and atomic rename.
 
 ## API
 
 | Method | Path | Description |
-| ------ | ---- | ----------- |
-| GET  | `/api/health` | status + demo flag |
-| GET/PUT | `/api/settings` | stop %, lookback, ATR mult, alert threshold, universe, per-symbol `stops` map |
-| GET  | `/api/scan?scope=all\|tracked` | scanned rows (default `all` = 49-name market scan; `tracked` = dashboard watchlist) with quote + snapshot, sorted by distance to stop |
-| GET  | `/api/quote?symbols=A,B` | latest quotes (each with `source`, `asOf`, `realTime`, `currency`) |
-| GET  | `/api/history/:symbol?range=1y` | daily OHLCV for charts (+ breach/recovery/reset events are derived client-side) |
-| GET  | `/api/sentiment` | CNN Fear & Greed + VIX |
-| GET/POST | `/api/alerts` | list / create alert |
-| PATCH | `/api/alerts/:id` | edit an existing alert (same validation as create) |
-| DELETE | `/api/alerts/:id` | delete alert |
-| POST | `/api/alerts/:id/ack` | acknowledge a triggered alert |
-| POST | `/api/evaluate` | force alert evaluation, returns newly fired alerts |
+| --- | --- | --- |
+| GET | `/api/health` | Status and demo flag |
+| GET/PUT | `/api/settings` | Read or validate/update settings |
+| GET | `/api/scan?scope=all\|tracked` | Market plus custom tracked rows, or tracked rows only |
+| GET | `/api/quote?symbols=A,B` | Latest quotes with source, timestamp, currency, and freshness |
+| GET | `/api/history/:symbol?range=1y` | Split-adjusted daily OHLCV |
+| GET | `/api/sentiment` | CNN Fear & Greed and VIX |
+| GET/POST | `/api/alerts` | List or create alerts |
+| PATCH | `/api/alerts/:id` | Edit and reset changed alert state |
+| DELETE | `/api/alerts/:id` | Delete an alert |
+| POST | `/api/alerts/:id/ack` | Acknowledge a triggered alert |
+| POST | `/api/evaluate` | Evaluate rules and return newly fired alerts |
 
-Alert body: `{ "symbol": "AAPL", "type": "below|above|near_stop|stop_breach|recovery", "value": 150, "note": "…", "schedule": "realtime|daily|weekly" }`
-(`value` omitted for `stop_breach`/`recovery`.)
+Alert body:
 
-## 🌐 GitHub Pages (hosted, no server needed)
+```json
+{
+  "symbol": "AAPL",
+  "type": "below|above|near_stop|stop_breach|recovery",
+  "value": 150,
+  "note": "Optional note",
+  "schedule": "realtime|daily|weekly"
+}
+```
 
-The same dashboard runs as a **static site on GitHub Pages** at
-https://wrijnen.github.io/marketguard/ :
+`value` is omitted for `stop_breach` and `recovery`. Price-alert values must be positive; near-stop values must be non-negative. Stop-based rules use the current quote and current stop distance. Near-stop rules do not duplicate an already breached condition.
 
-- **Active refresh mechanism: a scheduled GitHub Action.** `.github/workflows/update-data.yml`
-  runs **every 5 minutes on weekdays 13–22 UTC** (≈ 09:00–17:00 ET / 15:00–23:00 CET), every 30 min
-  otherwise, on every push to the default branch, and on manual dispatch. It runs
-  `server/export.js` on GitHub's runners and commits JSON snapshots to the `gh-pages` branch
-  (`data/scan.json` + `data/scan-all.json`, `data/history/*.json`, `data/sentiment.json`,
-  `data/health.json`, `data/index.json`).
-  (Direct client-side fetching from the browser — Yahoo → Stooq — is **not** used: those APIs
-  send no CORS headers, so a browser cannot call them. The Action is the live path.)
-- **Fails loudly:** the export writes `data/health.json` with per-source success/error counts
-  (`historyBySource`, `quotesBySource`) and exits **1 when zero symbols could be fetched**, so a
-  broken source turns the Action run red instead of silently shipping empty data. If a single
-  symbol's history fetch fails but a previous `gh-pages` file exists, the cached file is reused
-  and marked `cached: true` (recorded in `health.json` errors) — one flaky upstream never blanks
-  the site. The winning source per quote is stored on the quote (`quote.source`: `cnbc` / `yahoo`
-  / `stooq` / `coingecko` / `*-close`) and shown per row in the UI.
-- The page revalidates `data/index.json` every 60 s and hot-reloads when a data commit lands,
-  so the screen is at most ~6 minutes behind the workflow during market hours. The header
-  shows a visible **"updated hh:mm, N min ago · source"** stamp and a **stale-data warning**
-  when the snapshot is older than 15 minutes.
-- Quotes carry their own timestamp, source and freshness (`Live` when real-time, otherwise
-  `Delayed 15m`), shown per row in the tables/cards, so any number on screen can be compared
-  against a live quote within the stated delay. The header keeps a visible
-  **"updated hh:mm, N min ago · source"** stamp plus a **stale-data warning** past 15 minutes.
-- The static frontend recomputes stop-loss levels (including your local per-symbol stop
-  overrides), statuses, badges and sparklines client-side from the history files.
-- Alerts on the Pages build are stored in your browser (`localStorage`) and evaluated
-  client-side every 30 s **while the page is open**; browser notifications and digests
-  (daily 17:45, weekly Friday 16:30) are delivered in-app. **Limits: alerts only fire while
-  the page is open, and there is no email/SMS/push delivery** — the banner on the Alerts tab
-  says so explicitly.
-- Enable Pages once: **Settings → Pages → Build and deployment → Source: "Deploy from a branch" → branch `gh-pages`, folder `/ (root)` → Save.**
-- The workflow needs **Settings → Actions → General → Workflow permissions → "Read and write permissions"** so it can push data commits to `gh-pages`.
-- Scheduled runs execute on the repo's default branch. Trigger a manual refresh anytime from the **Actions** tab ("Update Pages market data" → "Run workflow").
-- To regenerate the data locally: `node server/export.js --out public/data` (add `DEMO=1` for synthetic data without network).
+Daily digests use the first 17:45 after each trigger. Weekly digests use the first Friday 16:30 after each trigger, in the browser's local timezone. Browser notifications and digest delivery require an open page. Server rules are evaluated every 60 seconds; static rules are evaluated every 30 seconds while the page is open.
+
+## GitHub Pages and data refresh
+
+The static site uses generated JSON rather than direct browser calls to market-data providers.
+
+```bash
+node server/export.js --out public/data
+DEMO=1 node server/export.js --out public/data
+```
+
+`.github/workflows/update-data.yml` refreshes the `gh-pages` branch:
+
+- Every 5 minutes on weekdays from 13:00–22:59 UTC
+- Every 30 minutes during other weekday hours and on weekends
+- On pushes to the default branch and on manual dispatch
+
+The schedules do not overlap. A workflow concurrency group serializes data commits, and empty commits are skipped.
+
+Each export writes:
+
+- `data/scan.json` and `data/scan-all.json`
+- `data/history/*.json`
+- `data/settings.json`, `data/index.json`, and `data/sentiment.json`
+- `data/health.json` with fresh, cached, and failed symbol counts
+
+Fresh and cached histories are both used for snapshots. The export exits nonzero only when no usable fresh or cached snapshot remains. History filenames include a deterministic encoding of the full symbol to prevent punctuation collisions. Existing legacy files are migrated before stale generated files are removed.
+
+The page checks `data/index.json` every 60 seconds. New exports invalidate settings, history, and scan caches. The header's data age uses the oldest available quote timestamp, and the source label uses the most common quote source.
+
+To publish, set **Settings → Pages → Build and deployment → Source** to **Deploy from a branch**, then select `gh-pages` and `/ (root)`. The workflow needs **Read and write permissions** under **Settings → Actions → General → Workflow permissions**.
 
 ## Project layout
 
-```
+```text
 server/
-  index.js       zero-dependency HTTP server + routes (binds 127.0.0.1 by default)
-  data.js        market data layer: quotes CNBC -> Yahoo v7 -> Stooq -> latest close
-                 (crypto: CoinGecko; indices: CNBC quote + proxy-ETF history scaled to index level);
-                 history Yahoo adjusted close -> Nasdaq API -> Stooq (crypto: CoinGecko)
-  export.js      exports static JSON data (data/*.json) for the GitHub Pages build,
-                 writes health.json and exits 1 if no symbol could be fetched (fail loud)
-  indicators.js  re-exports the shared math module
-  alerts.js      persistent alert store + evaluation state machine + edit (PATCH) (server mode)
-  demo.js        seeded synthetic data for offline demo mode
-  universe.js    default watchlist + 49-entry market scan with category/region metadata
-public/          dashboard SPA (vanilla JS + canvas charts, no build step);
-                 runs against the local API (npm start) or as a static Pages site
-                 (public/indicators.js is the shared math module used by both:
-                  stop math, split adjustment, breach/recovery/reset events, statuses)
-.github/workflows/update-data.yml  scheduled market-data refresh for gh-pages (5-min weekdays)
-test/            node:test suites (indicators incl. split-adjusted + breach/reset/check cases,
-                 alerts incl. recovery + PATCH, export, API smoke via DEMO mode)
-data/            runtime persistence (gitignored)
+  index.js       HTTP server, validated settings, API routes, static files
+  data.js        Range-aware caches, quotes, adjusted history, snapshots, scans
+  alerts.js      Persistent alert store and current-price evaluation
+  export.js      Static export with cached-history fallback and health metadata
+  demo.js        Seeded offline data
+  universe.js    Default watchlist, market universe, custom-symbol merging
+  indicators.js  Re-export of the shared calculation module
+public/
+  app.js         Server/static frontend, rendering, alerts, charts, dialogs
+  indicators.js  Shared stop, split, event, indicator, and filename math
+  settings.js    Shared settings validation and sanitization
+  schedule.js    Daily/weekly digest scheduling
+  index.html     Semantic application shell
+  styles.css     Responsive professional design system
+test/            Unit, API, export, schedule, and static-browser regressions
 ```
 
 ## Design
 
-Custom modern dashboard theme (`public/styles.css`) with a **light/dark toggle**: neutral
-surfaces, Inter for UI text and Space Grotesk for display/figures, and a semantic status
-colour system — green `safe`, amber `near`/`watch`, red `breach`, purple `check data`
-(breached rows are highlighted, never dimmed; every status also has a text label).
-Positions render as cards with a sparkline that draws the stop-loss level as a dashed line;
-the scanner is a roomy, grouped table with a rescaled 0–30% distance bar and a tick at the
-alert threshold — and becomes a card list on phone widths. Note tags are capped at three
-per row with a "+N" overflow. Earlier iterations used Hallmark (Nutlope) themes; the
-current look is custom per request.
+The interface uses a light, neutral financial-workspace design by default, with an optional neutral dark theme. It uses system fonts, solid surfaces, compact tables, visible labels, restrained status colors, and a single blue accent. It does not use gradients, glassmorphism, neon colors, or decorative generated imagery.
 
-## Data sources & disclaimer
+Navigation supports arrow keys, Home, and End. Dialogs trap focus and restore it on close. Status is always written as text, forms have labels, charts have accessible names, and mobile layouts preserve access to scanner actions.
 
-Quotes (first success wins, winner stored per quote as `source`): **CNBC** real-time →
-**Yahoo Finance v7** → **Stooq** → latest session close from history. Crypto (BTC/ETH/SOL/XRP/ADA-USD)
-via **CoinGecko**. Indices (`.SPX/.DJI/.IXIC/.VIX`) quote real-time from CNBC; their daily
-history comes from a proxy ETF (SPY/DIA/QQQ/VIXY) rescaled to the index level, marked
-`nasdaq-proxy` in the file meta. History: **Yahoo Finance adjusted close → Nasdaq API →
-Stooq**, first success wins (per-file `meta.source`), with split adjustment applied on top
-(`adjustSplits` in `public/indicators.js`). Sentiment: CNN Fear & Greed Index public endpoint.
-All unofficial, free, no API key; figures may be delayed — every quote and the header stamp
-state exactly when data was taken and from which source. This tool provides alerts for
-**educational purposes only and does not constitute financial advice**.
+## Data sources
+
+- Quotes: CNBC → Yahoo Finance → Stooq → latest history close; crypto via CoinGecko
+- History: Yahoo adjusted chart data → Nasdaq → Stooq; crypto via CoinGecko
+- Index history: direct index data when available, otherwise a clearly marked proxy ETF scaled to the current index quote
+- Sentiment: CNN Fear & Greed public endpoint and VIX
+
+These are unofficial, free endpoints and can fail or rate-limit. Every quote carries its available timestamp, source, currency, and freshness so stale or delayed data is visible.
