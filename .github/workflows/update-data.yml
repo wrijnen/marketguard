@@ -2,11 +2,16 @@ name: Update Pages market data
 
 on:
   schedule:
-    - cron: '*/5 13-22 * * 1-5'   # every 5 min on weekdays ~09:00-17:00 ET / 15:00-23:00 CET (UTC hours 13-22)
-    - cron: '*/30 * * * *'        # every 30 min otherwise
+    - cron: '*/5 13-22 * * 1-5'
+    - cron: '0,30 0-12,23 * * 1-5'
+    - cron: '0,30 * * * 0,6'
   workflow_dispatch:
   push:
-    branches: [vibe/stoploss-dashboard-fef2f6]   # refresh data on code pushes too
+    branches: [vibe/stoploss-dashboard-fef2f6]
+
+concurrency:
+  group: marketguard-pages-data
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -14,6 +19,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout app code (default branch)
         uses: actions/checkout@v4
@@ -35,7 +41,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git commit -m "chore(pages): update market data $(date -u '+%Y-%m-%d %H:%M UTC')" || echo "no data changes"
+          if git diff --cached --quiet; then
+            echo "no data changes"
+            exit 0
+          fi
+          git commit -m "chore(pages): update market data $(date -u '+%Y-%m-%d %H:%M UTC')"
           git fetch origin gh-pages
           git rebase origin/gh-pages
           git push origin gh-pages

@@ -14,6 +14,8 @@ import {
   computeEvents,
   computeSnapshot,
   stopRuleText,
+  dataFileName,
+  withCurrentPrice,
 } from '../server/indicators.js';
 
 test('sma computes simple moving average', () => {
@@ -190,4 +192,53 @@ test('computeSnapshot marks recovered after a dip below stop that rebounds', () 
 test('computeSnapshot returns null on empty history', () => {
   assert.equal(computeSnapshot([], {}), null);
   assert.equal(computeSnapshot([{ t: 1, c: null }], {}), null);
+});
+
+test('split adjustment uses the split factor and preserves market movement', () => {
+  const hist = makeHist([100, 100, 51, 51, 52]);
+  const { rows, splits } = adjustSplits(hist);
+  assert.equal(splits, 1);
+  assert.deepEqual(rows.map((r) => r.c), [50, 50, 51, 51, 52]);
+});
+
+test('computeEvents does not report a breach caused only by a split', () => {
+  const hist = makeHist([100, 100, 10, 10, 12]);
+  assert.deepEqual(computeEvents(hist, { lookback: 5, stopPct: 15 }), []);
+});
+
+test('MA200 and its badges require 200 observations', () => {
+  const snap = computeSnapshot(makeHist(Array.from({ length: 10 }, (_, i) => 100 + i)), {});
+  assert.equal(snap.ma200, null);
+  assert.ok(snap.ma200series.every((value) => value === null));
+  assert.ok(!snap.badges.includes('aboveMA200'));
+  assert.ok(!snap.badges.includes('goldenCross'));
+});
+
+test('current quotes drive distance, status, and price-based badges', () => {
+  const base = computeSnapshot(makeHist(Array.from({ length: 300 }, () => 100)), { stopPct: 15, threshold: 5 });
+  const current = withCurrentPrice(base, { price: 89, prevClose: 100, changePct: -11 });
+  assert.equal(current.close, 89);
+  assert.equal(current.status, 'near');
+  assert.ok(Math.abs(current.dist - ((89 - 85) / 89) * 100) < 1e-9);
+  assert.ok(!current.badges.includes('safeBuffer'));
+});
+
+test('safe buffer starts above 10 percent, not at exactly 10 percent', () => {
+  const base = computeSnapshot(makeHist(Array.from({ length: 300 }, () => 100)), { stopPct: 15, threshold: 5 });
+  const price = base.stop / 0.9;
+  const current = withCurrentPrice(base, { price });
+  assert.ok(Math.abs(current.dist - 10) < 1e-9);
+  assert.ok(!current.badges.includes('safeBuffer'));
+});
+
+test('history filenames are deterministic and collision-resistant', () => {
+  assert.equal(dataFileName('AAPL'), dataFileName('AAPL'));
+  assert.notEqual(dataFileName('BTC-USD'), dataFileName('BTC.USD'));
+  assert.match(dataFileName('BTC-USD'), /^BTC_USD--[0-9a-f]+$/);
+});
+
+test('stop rule uses the selected lookback for the ATR high', () => {
+  const { rule } = stopRuleText({ stopPct: 15, lookback: 63, atrMult: 2 });
+  assert.match(rule, /ATR stop = 3M high/);
+  assert.doesNotMatch(rule, /ATR stop = 1Y high/);
 });

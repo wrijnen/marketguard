@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { distanceToStopPct } from './indicators.js';
 
 export const ALERT_TYPES = ['below', 'above', 'near_stop', 'stop_breach', 'recovery'];
 export const ALERT_SCHEDULES = ['realtime', 'daily', 'weekly'];
@@ -46,10 +47,16 @@ export class AlertStore {
     fs.renameSync(tmp, this.file);
   }
 
-  static validate({ symbol, type, value, schedule }) {
+  static validate(body) {
+    const { symbol, type, value, schedule } = body && typeof body === 'object' ? body : {};
     const sym = String(symbol || '').trim().toUpperCase();
     if (!sym) {
       const e = new Error('symbol is required');
+      e.statusCode = 400;
+      throw e;
+    }
+    if (sym.length > 32 || !/^[A-Z0-9.^_-]+$/.test(sym)) {
+      const e = new Error('invalid symbol');
       e.statusCode = 400;
       throw e;
     }
@@ -63,6 +70,11 @@ export class AlertStore {
       val = Number(value);
       if (!Number.isFinite(val)) {
         const e = new Error('value must be a number');
+        e.statusCode = 400;
+        throw e;
+      }
+      if (((type === 'below' || type === 'above') && val <= 0) || (type === 'near_stop' && val < 0)) {
+        const e = new Error('price alert values must be positive and near_stop values non-negative');
         e.statusCode = 400;
         throw e;
       }
@@ -106,15 +118,17 @@ export class AlertStore {
       note: patch.note !== undefined ? patch.note : a.note,
     };
     const { sym, type, val, sched } = AlertStore.validate(next);
+    const changed = type !== a.type || sym !== a.symbol || val !== a.value;
     a.symbol = sym;
     a.type = type;
     a.value = val;
     a.schedule = sched;
     if (patch.note !== undefined) a.note = String(patch.note || '');
     if (patch.active !== undefined) a.active = !!patch.active;
-    if (type !== a.type || sym !== a.symbol) {
+    if (changed) {
       a.state = 'clear';
       a.triggeredAt = null;
+      a.acknowledged = false;
     }
     this.save();
     return a;
@@ -137,6 +151,7 @@ export class AlertStore {
 
   async evaluate(quoteOf, snapshotOf) {
     const fired = [];
+    let changed = false;
     for (const a of this.state.alerts) {
       if (!a.active) continue;
       const q = await quoteOf(a.symbol);
@@ -151,21 +166,22 @@ export class AlertStore {
         msg = `${a.symbol} at ${fmt(q.price)} rose above ${fmt(a.value)}`;
       } else if (a.type === 'stop_breach' || a.type === 'near_stop' || a.type === 'recovery') {
         const s = await snapshotOf(a.symbol);
-        if (!s || s.stop == null) continue;
+        if (!s || !Number.isFinite(s.stop)) continue;
+        const d = distanceToStopPct(q.price, s.stop);
+        if (d == null) continue;
         if (a.type === 'stop_breach') {
-          cond = q.price <= s.stop;
+          cond = d <= 0;
           msg = `${a.symbol} stop-loss breached: ${fmt(q.price)} at or below stop ${fmt(s.stop)}`;
         } else if (a.type === 'recovery') {
-          cond = Array.isArray(s.badges) && s.badges.includes('recovered') && (s.dist ?? 0) > 0;
-          msg = `${a.symbol} recovered above its stop-loss (distance ${s.dist?.toFixed(2)}%, price ${fmt(q.price)})`;
+          cond = Array.isArray(s.badges) && s.badges.includes('recovered') && d > 0;
+          msg = `${a.symbol} recovered above its stop-loss (distance ${d.toFixed(2)}%, price ${fmt(q.price)})`;
         } else {
-          const d = s.dist;
-          if (d == null) continue;
-          cond = d <= a.value;
+          cond = d >= 0 && d <= a.value;
           msg = `${a.symbol} within ${a.value}% of stop-loss (distance ${d.toFixed(2)}%, stop ${fmt(s.stop)}, price ${fmt(q.price)})`;
         }
       }
       if (cond && a.state !== 'triggered') {
+        changed = true;
         a.state = 'triggered';
         a.triggeredAt = new Date().toISOString();
         a.acknowledged = false;
@@ -182,11 +198,12 @@ export class AlertStore {
         if (this.state.log.length > 200) this.state.log.length = 200;
         fired.push({ alert: a, entry });
       } else if (!cond && a.state === 'triggered') {
+        changed = true;
         a.state = 'clear';
         a.triggeredAt = null;
       }
     }
-    if (fired.length) this.save();
+    if (changed) this.save();
     return fired;
   }
 }
