@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-16T23:28:12.278Z",
+  "generatedAt": "2026-12-16T23:59:18.339Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "nasdaq": 37,
+    "yahoo": 3,
+    "nasdaq": 34,
     "error": 5,
     "yahoo(cached)": 3,
     "nasdaq-proxy": 4
@@ -29,12 +30,12 @@
       "error": "history fetch failed, reused cached file: history unavailable for RELIANCE.NS (HTTP 403)"
     },
     {
-      "symbol": "ETH-USD",
-      "error": "history unavailable for ETH-USD (HTTP 403)"
-    },
-    {
       "symbol": "BTC-USD",
       "error": "history unavailable for BTC-USD (HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "error": "history unavailable for ETH-USD (HTTP 403)"
     },
     {
       "symbol": "SOL-USD",
