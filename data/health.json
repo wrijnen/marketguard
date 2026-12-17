@@ -1,18 +1,20 @@
 {
-  "generatedAt": "2026-12-17T06:40:38.568Z",
+  "generatedAt": "2026-12-17T07:49:15.695Z",
   "demo": false,
   "totalSymbols": 49,
   "okSymbols": 41,
   "status": "degraded",
   "historyBySource": {
-    "nasdaq": 37,
+    "nasdaq": 35,
+    "yahoo": 2,
     "error": 5,
     "yahoo(cached)": 3,
     "nasdaq-proxy": 4
   },
   "quotesBySource": {
     "cnbc": 43,
-    "error": 6
+    "coingecko": 1,
+    "error": 5
   },
   "errors": [
     {
