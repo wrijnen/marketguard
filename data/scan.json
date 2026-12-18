@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-18T23:11:46.183Z",
+  "generatedAt": "2026-12-18T23:17:15.961Z",
   "scope": "tracked",
   "rows": [
     {
@@ -15858,7 +15858,9 @@
           "name": "The Coca-Cola Company",
           "currency": "USD",
           "exchange": "NYQ",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           87.32491302490234,
@@ -15927,7 +15929,9 @@
         "name": "The Coca-Cola Company",
         "currency": "USD",
         "exchange": "NYQ",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     }
