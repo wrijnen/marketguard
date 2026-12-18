@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-18T06:02:25.558Z",
+  "generatedAt": "2026-12-18T07:34:52.920Z",
   "scope": "all",
   "entries": [
     {
@@ -1355,7 +1355,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "MSTR",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for MSTR (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           161.61,
@@ -1425,7 +1427,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "MSTR",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for MSTR (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -2487,7 +2491,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "COIN",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for COIN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           199.21,
@@ -2557,7 +2563,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "COIN",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for COIN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -2567,7 +2575,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1797552000000,
@@ -4063,7 +4071,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: fetch failed)"
+          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           104.92623138427734,
@@ -4134,7 +4142,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: fetch failed)"
+        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -5196,7 +5204,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "BABA",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for BABA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           110.63,
@@ -5266,7 +5276,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "BABA",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for BABA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -6330,7 +6342,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "ORCL",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for ORCL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           139.54,
@@ -6400,7 +6414,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "ORCL",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for ORCL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -6413,7 +6429,7 @@
         "symbol": ".VIX",
         "price": 20.38,
         "prevClose": null,
-        "changePct": -14.26,
+        "changePct": null,
         "time": "2026-12-17T00:00:00.000Z",
         "asOf": "2026-12-17T00:00:00.000Z",
         "currency": "USD",
@@ -6429,7 +6445,7 @@
         "stopPctUsed": 15,
         "close": 20.38,
         "prevClose": 22.50597122302158,
-        "changePct": -14.26,
+        "changePct": -9.446254071661231,
         "ma50": 20.007379033915726,
         "ma200": 23.65525241521069,
         "ma50series": [
@@ -7467,7 +7483,9 @@
           "nasdaqSymbol": "VIXY",
           "source": "nasdaq-proxy",
           "proxy": "VIXY",
-          "proxyFor": ".VIX"
+          "proxyFor": ".VIX",
+          "cached": true,
+          "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
         },
         "spark": [
           17.698972250770808,
@@ -7539,7 +7557,9 @@
         "nasdaqSymbol": "VIXY",
         "source": "nasdaq-proxy",
         "proxy": "VIXY",
-        "proxyFor": ".VIX"
+        "proxyFor": ".VIX",
+        "cached": true,
+        "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
       },
       "error": null
     },
@@ -7549,7 +7569,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -9045,7 +9065,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: fetch failed)"
+          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           0.24712400138378143,
@@ -9116,7 +9136,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: fetch failed)"
+        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -10178,7 +10198,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "NFLX",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for NFLX (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           71.72,
@@ -10248,7 +10270,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "NFLX",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for NFLX (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -11310,7 +11334,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "NVDA",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           224.58,
@@ -11380,7 +11406,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "NVDA",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -11390,7 +11418,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1796169600000,
@@ -12888,7 +12916,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: fetch failed)"
+          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           1.52018404006958,
@@ -12959,7 +12987,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: fetch failed)"
+        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -14023,7 +14051,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "CRM",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for CRM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           238.22,
@@ -14093,7 +14123,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "CRM",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for CRM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -15157,7 +15189,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "NVO",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for NVO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           38.62,
@@ -15227,7 +15261,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "NVO",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for NVO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -16289,7 +16325,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "GOOGL",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for GOOGL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           342.36,
@@ -16359,7 +16397,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "GOOGL",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for GOOGL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -17421,7 +17461,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "SMH",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for SMH (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           600.52,
@@ -17491,7 +17533,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "SMH",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for SMH (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -18553,7 +18597,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "ASML",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for ASML (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           1722.5,
@@ -18623,7 +18669,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "ASML",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for ASML (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -19685,7 +19733,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "TSM",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for TSM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           451.15,
@@ -19755,7 +19805,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "TSM",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for TSM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -20819,7 +20871,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "FXI",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for FXI (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           34.24,
@@ -20889,7 +20943,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "FXI",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for FXI (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -21953,7 +22009,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "ING",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for ING (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           36.11,
@@ -22023,7 +22081,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "ING",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for ING (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -23087,7 +23147,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "TSLA",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           377.94,
@@ -23157,7 +23219,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "TSLA",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -24223,7 +24287,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "AMD",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for AMD (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           629.26,
@@ -24293,7 +24359,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "AMD",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for AMD (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -25358,7 +25426,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "SAP",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for SAP (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           209.11,
@@ -25428,7 +25498,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "SAP",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for SAP (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -26492,7 +26564,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "MSFT",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for MSFT (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           497.93,
@@ -26562,7 +26636,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "MSFT",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for MSFT (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -27627,7 +27703,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "AVGO",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for AVGO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           350.36,
@@ -27697,7 +27775,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "AVGO",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for AVGO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -28759,7 +28839,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "ARKK",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for ARKK (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           91.7,
@@ -28829,7 +28911,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "ARKK",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for ARKK (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -29894,7 +29978,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "TM",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for TM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           186.72,
@@ -29964,7 +30050,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "TM",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for TM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -31029,7 +31117,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "JPM",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           338.56,
@@ -31099,7 +31189,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "JPM",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -32165,7 +32257,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "SHEL",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           95.6,
@@ -32235,7 +32329,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "SHEL",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -32245,7 +32341,7 @@
       "region": "India",
       "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
       "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: nasdaq: empty; stooq: fetch failed)",
+      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)",
       "snapshot": {
         "symbol": "RELIANCE.NS",
         "asOf": 1796183100000,
@@ -33277,7 +33373,7 @@
           "exchange": "NSI",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: nasdaq: empty; stooq: fetch failed)"
+          "cacheReason": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           1302.5,
@@ -33348,7 +33444,7 @@
         "exchange": "NSI",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: nasdaq: empty; stooq: fetch failed)"
+        "cacheReason": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -34413,7 +34509,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "IWM",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for IWM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           281.66,
@@ -34483,7 +34581,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "IWM",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for IWM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -35549,7 +35649,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "SONY",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for SONY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           22.99,
@@ -35619,7 +35721,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "SONY",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for SONY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -36685,7 +36789,9 @@
           "nasdaqSymbol": "QQQ",
           "source": "nasdaq-proxy",
           "proxy": "QQQ",
-          "proxyFor": ".IXIC"
+          "proxyFor": ".IXIC",
+          "cached": true,
+          "cacheReason": "history unavailable for .IXIC (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(QQQ): This operation was aborted)"
         },
         "spark": [
           27117.265305893106,
@@ -36757,7 +36863,9 @@
         "nasdaqSymbol": "QQQ",
         "source": "nasdaq-proxy",
         "proxy": "QQQ",
-        "proxyFor": ".IXIC"
+        "proxyFor": ".IXIC",
+        "cached": true,
+        "cacheReason": "history unavailable for .IXIC (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(QQQ): This operation was aborted)"
       },
       "error": null
     },
@@ -37821,7 +37929,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "QQQ",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for QQQ (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           741.1,
@@ -37891,7 +38001,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "QQQ",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for QQQ (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -38959,7 +39071,9 @@
           "nasdaqSymbol": "DIA",
           "source": "nasdaq-proxy",
           "proxy": "DIA",
-          "proxyFor": ".DJI"
+          "proxyFor": ".DJI",
+          "cached": true,
+          "cacheReason": "history unavailable for .DJI (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(DIA): This operation was aborted)"
         },
         "spark": [
           51216.536436366594,
@@ -39031,7 +39145,9 @@
         "nasdaqSymbol": "DIA",
         "source": "nasdaq-proxy",
         "proxy": "DIA",
-        "proxyFor": ".DJI"
+        "proxyFor": ".DJI",
+        "cached": true,
+        "cacheReason": "history unavailable for .DJI (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(DIA): This operation was aborted)"
       },
       "error": null
     },
@@ -40099,7 +40215,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "META",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           777.59,
@@ -40169,7 +40287,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "META",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -41236,7 +41356,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "AMZN",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for AMZN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           249.38,
@@ -41306,7 +41428,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "AMZN",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for AMZN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -42374,7 +42498,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "COST",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for COST (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           896.48,
@@ -42444,7 +42570,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "COST",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for COST (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -43510,7 +43638,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "XLF",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for XLF (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           54.53,
@@ -43580,7 +43710,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "XLF",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for XLF (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -44647,7 +44779,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "AAPL",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           335.92,
@@ -44717,7 +44851,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "AAPL",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -45783,7 +45919,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "VTI",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for VTI (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           378.08,
@@ -45853,7 +45991,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "VTI",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for VTI (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -46921,7 +47061,9 @@
           "nasdaqSymbol": "SPY",
           "source": "nasdaq-proxy",
           "proxy": "SPY",
-          "proxyFor": ".SPX"
+          "proxyFor": ".SPX",
+          "cached": true,
+          "cacheReason": "history unavailable for .SPX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(SPY): This operation was aborted)"
         },
         "spark": [
           7677.347370470285,
@@ -46993,7 +47135,9 @@
         "nasdaqSymbol": "SPY",
         "source": "nasdaq-proxy",
         "proxy": "SPY",
-        "proxyFor": ".SPX"
+        "proxyFor": ".SPX",
+        "cached": true,
+        "cacheReason": "history unavailable for .SPX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(SPY): This operation was aborted)"
       },
       "error": null
     },
@@ -48059,7 +48203,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "SPY",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for SPY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           767.18,
@@ -48129,7 +48275,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "SPY",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for SPY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -49199,7 +49347,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "SHOP",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for SHOP (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           145.16,
@@ -49269,7 +49419,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "SHOP",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for SHOP (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -50337,7 +50489,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "PLTR",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for PLTR (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           192.59,
@@ -50407,7 +50561,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "PLTR",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for PLTR (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -51474,7 +51630,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "KO",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           88.1,
@@ -51544,7 +51702,9 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "KO",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -52614,7 +52774,9 @@
           "currency": "USD",
           "exchange": "Nasdaq",
           "nasdaqSymbol": "INDA",
-          "source": "nasdaq"
+          "source": "nasdaq",
+          "cached": true,
+          "cacheReason": "history unavailable for INDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           47.56,
@@ -52684,9 +52846,55 @@
         "currency": "USD",
         "exchange": "Nasdaq",
         "nasdaqSymbol": "INDA",
-        "source": "nasdaq"
+        "source": "nasdaq",
+        "cached": true,
+        "cacheReason": "history unavailable for INDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
+    },
+    {
+      "symbol": "BTC-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3314,
+        "prevClose": null,
+        "changePct": 1.25,
+        "time": "2026-12-18T06:30:00.000Z",
+        "asOf": "2026-12-18T06:30:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     },
     {
       "symbol": "ADYEY",
@@ -52708,62 +52916,7 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: nasdaq: empty; stooq: fetch failed)"
-    },
-    {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3300,
-        "prevClose": null,
-        "changePct": 0.82,
-        "time": "2026-12-18T05:47:55.000Z",
-        "asOf": "2026-12-18T05:47:55.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: nasdaq: empty; stooq: fetch failed)"
-    },
-    {
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 44798,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-18T06:02:36.000Z",
-        "asOf": "2026-12-18T06:02:36.000Z",
-        "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
+      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
