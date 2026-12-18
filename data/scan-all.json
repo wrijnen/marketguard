@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-18T04:12:40.540Z",
+  "generatedAt": "2026-12-18T05:10:29.360Z",
   "scope": "all",
   "entries": [
     {
@@ -2571,7 +2571,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1797552000000,
@@ -4065,7 +4065,9 @@
           "name": "Solana USD",
           "currency": "USD",
           "exchange": "CCC",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           104.92623138427734,
@@ -4134,7 +4136,9 @@
         "name": "Solana USD",
         "currency": "USD",
         "exchange": "CCC",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -6414,7 +6418,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -7910,7 +7914,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           0.24712400138378143,
@@ -7981,7 +7985,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -9129,8 +9133,8 @@
         "price": 20.38,
         "prevClose": null,
         "changePct": -14.26,
-        "time": "2026-12-17T21:15:01.000Z",
-        "asOf": "2026-12-17T21:15:01.000Z",
+        "time": "2026-12-17T00:00:00.000Z",
+        "asOf": "2026-12-17T00:00:00.000Z",
         "currency": "USD",
         "name": "CBOE Volatility Index",
         "realTime": true,
@@ -10185,7 +10189,9 @@
           "name": "CBOE Volatility Index",
           "currency": "USD",
           "exchange": "CXI",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
         },
         "spark": [
           14.869999885559082,
@@ -10254,7 +10260,9 @@
         "name": "CBOE Volatility Index",
         "currency": "USD",
         "exchange": "CXI",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
       },
       "error": null
     },
@@ -11392,7 +11400,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1796169600000,
@@ -12890,7 +12898,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           1.52018404006958,
@@ -12961,7 +12969,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -31148,8 +31156,8 @@
         "price": 24420.175,
         "prevClose": null,
         "changePct": 4.14,
-        "time": "2026-12-17T22:15:59.000Z",
-        "asOf": "2026-12-17T22:15:59.000Z",
+        "time": "2026-12-17T00:00:00.000Z",
+        "asOf": "2026-12-17T00:00:00.000Z",
         "currency": "USD",
         "name": "NASDAQ Composite",
         "realTime": true,
@@ -37948,8 +37956,8 @@
         "price": 48973.79,
         "prevClose": null,
         "changePct": 2.21,
-        "time": "2026-12-17T22:04:58.000Z",
-        "asOf": "2026-12-17T22:04:58.000Z",
+        "time": "2026-12-17T00:00:00.000Z",
+        "asOf": "2026-12-17T00:00:00.000Z",
         "currency": "USD",
         "name": "Dow Jones Industrial Average",
         "realTime": true,
@@ -44785,8 +44793,8 @@
         "price": 7196.6,
         "prevClose": null,
         "changePct": 3.19,
-        "time": "2026-12-17T22:04:54.000Z",
-        "asOf": "2026-12-17T22:04:54.000Z",
+        "time": "2026-12-17T00:00:00.000Z",
+        "asOf": "2026-12-17T00:00:00.000Z",
         "currency": "USD",
         "name": "S&P 500 Index",
         "realTime": true,
@@ -48104,7 +48112,9 @@
           "name": "State Street SPDR S&P 500 ETF Trust",
           "currency": "USD",
           "exchange": "PCX",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for SPY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           767.1799926757812,
@@ -48173,7 +48183,9 @@
         "name": "State Street SPDR S&P 500 ETF Trust",
         "currency": "USD",
         "exchange": "PCX",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for SPY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -52747,21 +52759,10 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
-    },
-    {
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "region": "Global",
-      "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+      "error": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
     },
     {
       "symbol": "ADYEY",
@@ -52773,8 +52774,8 @@
         "price": 8.59,
         "prevClose": null,
         "changePct": 2.14,
-        "time": "2026-12-17T21:00:00.000Z",
-        "asOf": "2026-12-17T21:00:00.000Z",
+        "time": "2026-12-17T00:00:00.000Z",
+        "asOf": "2026-12-17T00:00:00.000Z",
         "currency": "USD",
         "name": "Adyen N.V.",
         "realTime": false,
@@ -52792,11 +52793,11 @@
       "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
         "symbol": "7203.T",
-        "price": 3308,
+        "price": 3306,
         "prevClose": null,
-        "changePct": 1.07,
-        "time": "2026-12-18T04:00:31.000Z",
-        "asOf": "2026-12-18T04:00:31.000Z",
+        "changePct": 1.01,
+        "time": "2026-12-18T04:58:08.000Z",
+        "asOf": "2026-12-18T04:58:08.000Z",
         "currency": "JPY",
         "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
@@ -52806,6 +52807,17 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "ETH-USD",
+      "category": "crypto",
+      "region": "Global",
+      "note": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)"
     }
   ]
 }
