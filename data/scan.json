@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-18T22:01:24.757Z",
+  "generatedAt": "2026-12-18T22:37:49.064Z",
   "scope": "tracked",
   "rows": [
     {
@@ -7890,7 +7890,9 @@
           "name": "Tesla, Inc.",
           "currency": "USD",
           "exchange": "NMS",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           372.1099853515625,
@@ -7959,7 +7961,9 @@
         "name": "Tesla, Inc.",
         "currency": "USD",
         "exchange": "NMS",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
