@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-19T10:06:03.970Z",
+  "generatedAt": "2026-12-19T10:57:33.512Z",
   "scope": "all",
   "entries": [
     {
@@ -39947,7 +39947,9 @@
           "name": "Invesco QQQ Trust",
           "currency": "USD",
           "exchange": "NGM",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for QQQ (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           744.5,
@@ -40016,7 +40018,9 @@
         "name": "Invesco QQQ Trust",
         "currency": "USD",
         "exchange": "NGM",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for QQQ (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
