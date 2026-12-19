@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-19T21:57:13.582Z",
+  "generatedAt": "2026-12-19T22:25:49.871Z",
   "scope": "all",
   "entries": [
     {
@@ -7485,7 +7485,9 @@
           "name": "Solana USD",
           "currency": "USD",
           "exchange": "CCC",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           106.79365539550781,
@@ -7554,7 +7556,9 @@
         "name": "Solana USD",
         "currency": "USD",
         "exchange": "CCC",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -10719,27 +10723,16 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "BTC-USD",
-        "price": 47193,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-19T21:59:26.000Z",
-        "asOf": "2026-12-19T21:59:26.000Z",
-        "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "BTC-USD",
         "asOf": 1797638400000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 47193,
+        "close": 47172.3984375,
         "prevClose": 45702.828125,
-        "changePct": 3.260568188306179,
+        "changePct": 3.2154909724199916,
         "ma50": 60219.860546875,
         "ma200": 68898.63548828124,
         "ma50series": [
@@ -12212,10 +12205,10 @@
         "low": 40863.9296875,
         "stop": 73612.47695312499,
         "stopAtr": 81468.56554105411,
-        "dist": -55.98177050224608,
-        "distAtr": -72.62849477900136,
-        "pctFromHigh": -45.50645262820887,
-        "trend3m": -42.01062406672226,
+        "dist": -56.0498922916887,
+        "distAtr": -72.70388667855003,
+        "pctFromHigh": -45.530241160873175,
+        "trend3m": -42.035938663222275,
         "volPct": 69.93444614501165,
         "atr14": 2947.596135722946,
         "atrPct": 6.248561093683411,
@@ -12227,7 +12220,9 @@
           "name": "Bitcoin USD",
           "currency": "USD",
           "exchange": "CCC",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           84011.96875,
@@ -12296,7 +12291,9 @@
         "name": "Bitcoin USD",
         "currency": "USD",
         "exchange": "CCC",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
