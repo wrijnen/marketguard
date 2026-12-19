@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-19T01:45:39.416Z",
+  "generatedAt": "2026-12-19T02:34:49.006Z",
   "scope": "all",
   "entries": [
     {
@@ -10723,7 +10723,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -15704,7 +15704,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: This operation was aborted)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1796169600000,
@@ -55955,28 +55955,6 @@
       "error": null
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3314,
-        "prevClose": null,
-        "changePct": 1.25,
-        "time": "2026-12-18T06:30:00.000Z",
-        "asOf": "2026-12-18T06:30:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
-    },
-    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -55997,6 +55975,28 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3314,
+        "prevClose": null,
+        "changePct": 1.25,
+        "time": "2026-12-18T06:30:00.000Z",
+        "asOf": "2026-12-18T06:30:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
