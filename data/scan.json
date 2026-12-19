@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-19T00:38:41.357Z",
+  "generatedAt": "2026-12-19T01:45:39.416Z",
   "scope": "tracked",
   "rows": [
     {
@@ -12445,7 +12445,9 @@
           "name": "Meta Platforms, Inc.",
           "currency": "USD",
           "exchange": "NMS",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           751.0858154296875,
@@ -12514,7 +12516,9 @@
         "name": "Meta Platforms, Inc.",
         "currency": "USD",
         "exchange": "NMS",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
