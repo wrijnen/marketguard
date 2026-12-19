@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-19T22:25:49.871Z",
+  "generatedAt": "2026-12-19T22:56:05.552Z",
   "scope": "all",
   "entries": [
     {
@@ -10723,16 +10723,27 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 47150,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-19T22:58:04.000Z",
+        "asOf": "2026-12-19T22:58:04.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
       "snapshot": {
         "symbol": "BTC-USD",
         "asOf": 1797638400000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 47172.3984375,
+        "close": 47150,
         "prevClose": 45702.828125,
-        "changePct": 3.2154909724199916,
+        "changePct": 3.166482107063251,
         "ma50": 60219.860546875,
         "ma200": 68898.63548828124,
         "ma50series": [
@@ -12205,10 +12216,10 @@
         "low": 40863.9296875,
         "stop": 73612.47695312499,
         "stopAtr": 81468.56554105411,
-        "dist": -56.0498922916887,
-        "distAtr": -72.70388667855003,
-        "pctFromHigh": -45.530241160873175,
-        "trend3m": -42.035938663222275,
+        "dist": -56.12402323038174,
+        "distAtr": -72.78592903723035,
+        "pctFromHigh": -45.55610453711457,
+        "trend3m": -42.06346120708483,
         "volPct": 69.93444614501165,
         "atr14": 2947.596135722946,
         "atrPct": 6.248561093683411,
@@ -55991,28 +56002,6 @@
       "error": null
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3314,
-        "prevClose": null,
-        "changePct": 1.25,
-        "time": "2026-12-18T00:00:00.000Z",
-        "asOf": "2026-12-18T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
-    },
-    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -56033,6 +56022,28 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3314,
+        "prevClose": null,
+        "changePct": 1.25,
+        "time": "2026-12-18T00:00:00.000Z",
+        "asOf": "2026-12-18T00:00:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
