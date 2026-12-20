@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-20T17:25:11.172Z",
+  "generatedAt": "2026-12-20T18:07:16.384Z",
   "scope": "all",
   "entries": [
     {
@@ -4764,7 +4764,9 @@
           "name": "CBOE Volatility Index",
           "currency": "USD",
           "exchange": "CXI",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
         },
         "spark": [
           16.06999969482422,
@@ -4833,7 +4835,9 @@
         "name": "CBOE Volatility Index",
         "currency": "USD",
         "exchange": "CXI",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
       },
       "error": null
     },
@@ -7559,11 +7563,11 @@
       "note": null,
       "quote": {
         "symbol": "BTC-USD",
-        "price": 46718,
+        "price": 46725,
         "prevClose": null,
         "changePct": null,
-        "time": "2026-12-20T17:26:55.000Z",
-        "asOf": "2026-12-20T17:26:55.000Z",
+        "time": "2026-12-20T18:09:07.000Z",
+        "asOf": "2026-12-20T18:09:07.000Z",
         "currency": "USD",
         "name": "BTC-USD (crypto)",
         "realTime": true,
@@ -7575,9 +7579,9 @@
         "asOf": 1797724800000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 46718,
+        "close": 46725,
         "prevClose": 47046.83984375,
-        "changePct": -0.6989626611311861,
+        "changePct": -0.6840838721981823,
         "ma50": 59604.83078125,
         "ma200": 68811.9799609375,
         "ma50series": [
@@ -9050,10 +9054,10 @@
         "low": 40863.9296875,
         "stop": 73612.47695312499,
         "stopAtr": 81697.10697721606,
-        "dist": -57.567697575078114,
-        "distAtr": -74.87286908090256,
-        "pctFromHigh": -46.05493301728354,
-        "trend3m": -43.0390561172416,
+        "dist": -57.54409192750132,
+        "distAtr": -74.84667089826871,
+        "pctFromHigh": -46.04685014839192,
+        "trend3m": -43.03052136388787,
         "volPct": 68.65836946786189,
         "atr14": 2833.32541764197,
         "atrPct": 6.052973347173521,
@@ -9065,7 +9069,9 @@
           "name": "Bitcoin USD",
           "currency": "USD",
           "exchange": "CCC",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           81311.890625,
@@ -9134,7 +9140,9 @@
         "name": "Bitcoin USD",
         "currency": "USD",
         "exchange": "CCC",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -12217,7 +12225,9 @@
           "name": "Ethereum USD",
           "currency": "USD",
           "exchange": "CCC",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for ETH-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           2386.189208984375,
@@ -12286,7 +12296,9 @@
         "name": "Ethereum USD",
         "currency": "USD",
         "exchange": "CCC",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for ETH-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -34312,7 +34324,7 @@
       "region": "India",
       "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
       "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)",
+      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)",
       "snapshot": {
         "symbol": "RELIANCE.NS",
         "asOf": 1796183100000,
@@ -49006,7 +49018,9 @@
           "name": "S&P 500",
           "currency": "USD",
           "exchange": "SNP",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for .SPX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(SPY): This operation was aborted)"
         },
         "spark": [
           7743.41015625,
@@ -49075,7 +49089,9 @@
         "name": "S&P 500",
         "currency": "USD",
         "exchange": "SNP",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for .SPX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(SPY): This operation was aborted)"
       },
       "error": null
     },
@@ -55919,28 +55935,6 @@
       "error": null
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3314,
-        "prevClose": null,
-        "changePct": 1.25,
-        "time": "2026-12-18T00:00:00.000Z",
-        "asOf": "2026-12-18T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
-    },
-    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -55960,7 +55954,29 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3314,
+        "prevClose": null,
+        "changePct": 1.25,
+        "time": "2026-12-18T00:00:00.000Z",
+        "asOf": "2026-12-18T00:00:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
