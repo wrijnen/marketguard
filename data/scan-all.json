@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-20T21:36:19.321Z",
+  "generatedAt": "2026-12-20T22:34:07.448Z",
   "scope": "all",
   "entries": [
     {
@@ -7563,11 +7563,11 @@
       "note": null,
       "quote": {
         "symbol": "BTC-USD",
-        "price": 46616,
+        "price": 46005,
         "prevClose": null,
         "changePct": null,
-        "time": "2026-12-20T21:38:17.000Z",
-        "asOf": "2026-12-20T21:38:17.000Z",
+        "time": "2026-12-20T22:36:33.000Z",
+        "asOf": "2026-12-20T22:36:33.000Z",
         "currency": "USD",
         "name": "BTC-USD (crypto)",
         "realTime": true,
@@ -7579,9 +7579,9 @@
         "asOf": 1797724800000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 46616,
+        "close": 46005,
         "prevClose": 47046.83984375,
-        "changePct": -0.9157678712978123,
+        "changePct": -2.2144735910214486,
         "ma50": 59605.73578125,
         "ma200": 68812.2062109375,
         "ma50series": [
@@ -9054,10 +9054,10 @@
         "low": 40863.9296875,
         "stop": 73612.47695312499,
         "stopAtr": 81697.10697721606,
-        "dist": -57.91246986683755,
-        "distAtr": -75.25550664410515,
-        "pctFromHigh": -46.172711963990096,
-        "trend3m": -43.16341966611016,
+        "dist": -60.00973144902726,
+        "distAtr": -77.58310396090872,
+        "pctFromHigh": -46.87823094867352,
+        "trend3m": -43.90838170884241,
         "volPct": 68.66084728906915,
         "atr14": 2833.32541764197,
         "atrPct": 6.0471276001096514,
@@ -10728,27 +10728,16 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": {
-        "symbol": "ETH-USD",
-        "price": 1547.38,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-20T21:38:17.000Z",
-        "asOf": "2026-12-20T21:38:17.000Z",
-        "currency": "USD",
-        "name": "ETH-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
-      },
-      "quoteError": null,
+      "quote": null,
+      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ETH-USD",
         "asOf": 1797724800000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 1547.38,
+        "close": 1554.280029296875,
         "prevClose": 1563.358154296875,
-        "changePct": -1.0220405511660369,
+        "changePct": -0.580681079063608,
         "ma50": 1737.9651586914063,
         "ma200": 2038.271499633789,
         "ma50series": [
@@ -12221,10 +12210,10 @@
         "low": 1245.5218505859375,
         "stop": 2359.9980224609376,
         "stopAtr": 2609.667200600778,
-        "dist": -52.515737728349684,
-        "distAtr": -68.65069993154738,
-        "pctFromHigh": -44.26804652029024,
-        "trend3m": -35.759813626414605,
+        "dist": -51.83866343110341,
+        "distAtr": -67.90199651354581,
+        "pctFromHigh": -44.01952830771022,
+        "trend3m": -35.473355763436906,
         "volPct": 62.038094622527616,
         "atr14": 97.91591141836099,
         "atrPct": 6.299759990010048,
@@ -34335,7 +34324,7 @@
       "region": "India",
       "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
       "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)",
+      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: This operation was aborted)",
       "snapshot": {
         "symbol": "RELIANCE.NS",
         "asOf": 1796183100000,
@@ -55943,28 +55932,6 @@
       "error": null
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3314,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-18T00:00:00.000Z",
-        "asOf": "2026-12-18T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
-    },
-    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -55984,7 +55951,29 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3314,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-18T00:00:00.000Z",
+        "asOf": "2026-12-18T00:00:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
     }
   ]
 }
