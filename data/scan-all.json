@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-20T20:49:22.718Z",
+  "generatedAt": "2026-12-20T21:36:19.321Z",
   "scope": "all",
   "entries": [
     {
@@ -5983,7 +5983,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1797638400000,
@@ -7563,11 +7563,11 @@
       "note": null,
       "quote": {
         "symbol": "BTC-USD",
-        "price": 46693,
+        "price": 46616,
         "prevClose": null,
         "changePct": null,
-        "time": "2026-12-20T20:51:58.000Z",
-        "asOf": "2026-12-20T20:51:58.000Z",
+        "time": "2026-12-20T21:38:17.000Z",
+        "asOf": "2026-12-20T21:38:17.000Z",
         "currency": "USD",
         "name": "BTC-USD (crypto)",
         "realTime": true,
@@ -7579,9 +7579,9 @@
         "asOf": 1797724800000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 46693,
+        "close": 46616,
         "prevClose": 47046.83984375,
-        "changePct": -0.752101193034771,
+        "changePct": -0.9157678712978123,
         "ma50": 59605.73578125,
         "ma200": 68812.2062109375,
         "ma50series": [
@@ -9054,10 +9054,10 @@
         "low": 40863.9296875,
         "stop": 73612.47695312499,
         "stopAtr": 81697.10697721606,
-        "dist": -57.652061236427286,
-        "distAtr": -74.96649814151169,
-        "pctFromHigh": -46.083800406182206,
-        "trend3m": -43.06953737921919,
+        "dist": -57.91246986683755,
+        "distAtr": -75.25550664410515,
+        "pctFromHigh": -46.172711963990096,
+        "trend3m": -43.16341966611016,
         "volPct": 68.66084728906915,
         "atr14": 2833.32541764197,
         "atrPct": 6.0471276001096514,
@@ -9071,7 +9071,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           81311.890625,
@@ -9142,7 +9142,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -9152,7 +9152,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -10730,11 +10730,11 @@
       "note": null,
       "quote": {
         "symbol": "ETH-USD",
-        "price": 1547.92,
+        "price": 1547.38,
         "prevClose": null,
         "changePct": null,
-        "time": "2026-12-20T20:51:20.000Z",
-        "asOf": "2026-12-20T20:51:20.000Z",
+        "time": "2026-12-20T21:38:17.000Z",
+        "asOf": "2026-12-20T21:38:17.000Z",
         "currency": "USD",
         "name": "ETH-USD (crypto)",
         "realTime": true,
@@ -10746,9 +10746,9 @@
         "asOf": 1797724800000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 1547.92,
+        "close": 1547.38,
         "prevClose": 1563.358154296875,
-        "changePct": -0.9874995217470373,
+        "changePct": -1.0220405511660369,
         "ma50": 1737.9651586914063,
         "ma200": 2038.271499633789,
         "ma50series": [
@@ -12221,10 +12221,10 @@
         "low": 1245.5218505859375,
         "stop": 2359.9980224609376,
         "stopAtr": 2609.667200600778,
-        "dist": -52.46253181436621,
-        "distAtr": -68.59186525148444,
-        "pctFromHigh": -44.24859735145063,
-        "trend3m": -35.73739528015077,
+        "dist": -52.515737728349684,
+        "distAtr": -68.65069993154738,
+        "pctFromHigh": -44.26804652029024,
+        "trend3m": -35.759813626414605,
         "volPct": 62.038094622527616,
         "atr14": 97.91591141836099,
         "atrPct": 6.299759990010048,
@@ -15723,7 +15723,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1796169600000,
@@ -17221,7 +17221,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           1.52018404006958,
@@ -17292,7 +17292,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -55943,6 +55943,28 @@
       "error": null
     },
     {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3314,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-18T00:00:00.000Z",
+        "asOf": "2026-12-18T00:00:00.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -55963,28 +55985,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
-    },
-    {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3314,
-        "prevClose": null,
-        "changePct": 1.25,
-        "time": "2026-12-18T00:00:00.000Z",
-        "asOf": "2026-12-18T00:00:00.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
