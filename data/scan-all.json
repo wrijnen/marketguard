@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-21T03:14:45.352Z",
+  "generatedAt": "2026-12-21T04:21:34.542Z",
   "scope": "all",
   "entries": [
     {
@@ -5983,7 +5983,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1797638400000,
@@ -7481,7 +7481,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           106.79365539550781,
@@ -7552,7 +7552,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -7562,7 +7562,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -9058,7 +9058,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           0.24712400138378143,
@@ -9129,7 +9129,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -9139,7 +9139,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "BTC-USD",
         "asOf": 1797724800000,
@@ -10718,7 +10718,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ETH-USD",
         "asOf": 1797724800000,
@@ -15701,7 +15701,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1796169600000,
@@ -17199,7 +17199,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           1.52018404006958,
@@ -17270,7 +17270,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for XRP-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -55923,11 +55923,11 @@
       "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
         "symbol": "7203.T",
-        "price": 3424,
+        "price": 3426,
         "prevClose": null,
-        "changePct": 3.32,
-        "time": "2026-12-21T02:30:00.000Z",
-        "asOf": "2026-12-21T02:30:00.000Z",
+        "changePct": 3.38,
+        "time": "2026-12-21T04:09:26.000Z",
+        "asOf": "2026-12-21T04:09:26.000Z",
         "currency": "JPY",
         "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
