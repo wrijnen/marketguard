@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-21T06:22:04.839Z",
+  "generatedAt": "2026-12-21T07:50:55.801Z",
   "scope": "all",
   "entries": [
     {
@@ -3708,7 +3708,7 @@
         "symbol": ".VIX",
         "price": 17.39,
         "prevClose": null,
-        "changePct": -14.67,
+        "changePct": null,
         "time": "2026-12-18T00:00:00.000Z",
         "asOf": "2026-12-18T00:00:00.000Z",
         "currency": "USD",
@@ -3724,7 +3724,7 @@
         "stopPctUsed": 15,
         "close": 17.39,
         "prevClose": 20.3799991607666,
-        "changePct": -14.67,
+        "changePct": -14.67124280614608,
         "ma50": 21.342999935150146,
         "ma200": 18.83685000896454,
         "ma50series": [
@@ -7562,7 +7562,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -15701,7 +15701,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1796169600000,
@@ -48999,7 +48999,9 @@
           "name": "S&P 500",
           "currency": "USD",
           "exchange": "SNP",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for .SPX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(SPY): This operation was aborted)"
         },
         "spark": [
           7743.41015625,
@@ -49068,7 +49070,9 @@
         "name": "S&P 500",
         "currency": "USD",
         "exchange": "SNP",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for .SPX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(SPY): This operation was aborted)"
       },
       "error": null
     },
@@ -55933,11 +55937,11 @@
       "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
       "quote": {
         "symbol": "7203.T",
-        "price": 3442,
+        "price": 3440,
         "prevClose": null,
-        "changePct": 3.86,
-        "time": "2026-12-21T06:09:55.000Z",
-        "asOf": "2026-12-21T06:09:55.000Z",
+        "changePct": 3.8,
+        "time": "2026-12-21T06:30:00.000Z",
+        "asOf": "2026-12-21T06:30:00.000Z",
         "currency": "JPY",
         "name": "TOYOTA MOTOR CORPORATION",
         "realTime": false,
