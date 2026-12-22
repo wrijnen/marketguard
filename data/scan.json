@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-22T21:56:34.341Z",
+  "generatedAt": "2026-12-22T22:38:23.573Z",
   "scope": "tracked",
   "rows": [
     {
@@ -14691,7 +14691,9 @@
           "name": "Apple Inc.",
           "currency": "USD",
           "exchange": "NMS",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           329.14990234375,
@@ -14760,7 +14762,9 @@
         "name": "Apple Inc.",
         "currency": "USD",
         "exchange": "NMS",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
