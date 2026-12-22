@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-22T05:36:55.911Z",
+  "generatedAt": "2026-12-22T06:39:06.906Z",
   "scope": "all",
   "entries": [
     {
@@ -4836,7 +4836,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1797897600000,
@@ -7547,7 +7547,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1797638400000,
@@ -9125,16 +9125,27 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quote": {
+        "symbol": "BTC-USD",
+        "price": 44761,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-22T06:41:25.000Z",
+        "asOf": "2026-12-22T06:41:25.000Z",
+        "currency": "USD",
+        "name": "BTC-USD (crypto)",
+        "realTime": true,
+        "source": "coingecko"
+      },
+      "quoteError": null,
       "snapshot": {
         "symbol": "BTC-USD",
         "asOf": 1797897600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 45699.21875,
+        "close": 44761,
         "prevClose": 46406.328125,
-        "changePct": -1.5237348085272584,
+        "changePct": -3.54548224666289,
         "ma50": 58945.79625,
         "ma200": 68719.45572265625,
         "ma50series": [
@@ -10605,10 +10616,10 @@
         "low": 40863.9296875,
         "stop": 73612.47695312499,
         "stopAtr": 81825.2916191496,
-        "dist": -61.080383793486604,
-        "distAtr": -79.05183908455679,
-        "pctFromHigh": -47.23131519914033,
-        "trend3m": -44.16952611528995,
+        "dist": -64.45673008450434,
+        "distAtr": -82.80487839670607,
+        "pctFromHigh": -48.31467222027117,
+        "trend3m": -45.315742590161754,
         "volPct": 68.16888899153625,
         "atr14": 2769.233096675197,
         "atrPct": 6.059694612777592,
@@ -10703,7 +10714,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -17172,7 +17183,9 @@
           "name": "NVIDIA Corporation",
           "currency": "USD",
           "exchange": "NMS",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           228.4947967529297,
@@ -17241,7 +17254,9 @@
         "name": "NVIDIA Corporation",
         "currency": "USD",
         "exchange": "NMS",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -19428,7 +19443,9 @@
           "name": "VanEck Semiconductor ETF",
           "currency": "USD",
           "exchange": "NGM",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for SMH (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           598.426513671875,
@@ -19497,7 +19514,9 @@
         "name": "VanEck Semiconductor ETF",
         "currency": "USD",
         "exchange": "NGM",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for SMH (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -55829,6 +55848,28 @@
       "error": null
     },
     {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3569,
+        "prevClose": null,
+        "changePct": 3.75,
+        "time": "2026-12-22T06:24:59.000Z",
+        "asOf": "2026-12-22T06:24:59.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -55849,28 +55890,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
-    },
-    {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3563,
-        "prevClose": null,
-        "changePct": 3.58,
-        "time": "2026-12-22T05:24:26.000Z",
-        "asOf": "2026-12-22T05:24:26.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
