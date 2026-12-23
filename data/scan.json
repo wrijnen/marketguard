@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-23T17:21:41.717Z",
+  "generatedAt": "2026-12-23T18:06:56.158Z",
   "scope": "tracked",
   "rows": [
     {
@@ -32,11 +32,11 @@
       "note": null,
       "quote": {
         "symbol": "NVDA",
-        "price": 136.57,
+        "price": 139.05,
         "prevClose": null,
-        "changePct": 1.21,
-        "time": "2026-12-23T17:24:34.682Z",
-        "asOf": "2026-12-23T17:24:34.682Z",
+        "changePct": 3.05,
+        "time": "2026-12-23T18:11:57.857Z",
+        "asOf": "2026-12-23T18:11:57.857Z",
         "currency": "USD",
         "name": "Nvidia Corp",
         "realTime": true,
@@ -48,9 +48,9 @@
         "asOf": 1797863400000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 136.57,
+        "close": 139.05,
         "prevClose": 141.22000122070312,
-        "changePct": 1.21,
+        "changePct": 3.05,
         "ma50": 172.1663444519043,
         "ma200": 198.2295065689087,
         "ma50series": [
@@ -1061,10 +1061,10 @@
         "low": 118.25,
         "stop": 203.02950897216797,
         "stopAtr": 224.6393604839882,
-        "dist": -48.663329407752784,
-        "distAtr": -64.4866079548863,
-        "pctFromHigh": -42.82382862093546,
-        "trend3m": -40.23319670157952,
+        "dist": -46.01187268764326,
+        "distAtr": -61.55293814022883,
+        "pctFromHigh": -41.78555590350057,
+        "trend3m": -39.14788021787091,
         "volPct": 120.4216158843791,
         "atr14": 9.17114234490893,
         "atrPct": 6.484122021072659,
@@ -1078,7 +1078,7 @@
           "exchange": "NMS",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           228.4947967529297,
@@ -1149,7 +1149,7 @@
         "exchange": "NMS",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for NVDA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -1160,11 +1160,11 @@
       "note": null,
       "quote": {
         "symbol": "NFLX",
-        "price": 64.68,
+        "price": 64.45,
         "prevClose": null,
-        "changePct": 2.34,
-        "time": "2026-12-23T17:24:34.999Z",
-        "asOf": "2026-12-23T17:24:34.999Z",
+        "changePct": 1.97,
+        "time": "2026-12-23T18:11:57.782Z",
+        "asOf": "2026-12-23T18:11:57.782Z",
         "currency": "USD",
         "name": "Netflix, Inc.",
         "realTime": true,
@@ -1176,9 +1176,9 @@
         "asOf": 1797609600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 64.68,
+        "close": 64.45,
         "prevClose": 60.48,
-        "changePct": 2.34,
+        "changePct": 1.97,
         "ma50": 62.89939999999999,
         "ma200": 77.632025,
         "ma50series": [
@@ -2191,10 +2191,10 @@
         "low": 56.56,
         "stop": 91.6215,
         "stopAtr": 104.96763784453661,
-        "dist": -41.65352504638217,
-        "distAtr": -62.28762808369913,
-        "pctFromHigh": -39.994433620929584,
-        "trend3m": -11.832061068702282,
+        "dist": -42.1590380139643,
+        "distAtr": -62.86677710556494,
+        "pctFromHigh": -40.20781148529549,
+        "trend3m": -12.145583424209372,
         "volPct": 31.7105834523598,
         "atr14": 1.9886810777316895,
         "atrPct": 3.232051158348268,
@@ -2211,7 +2211,7 @@
           "nasdaqSymbol": "NFLX",
           "source": "nasdaq",
           "cached": true,
-          "cacheReason": "history unavailable for NFLX (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for NFLX (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           71.145,
@@ -2283,7 +2283,7 @@
         "nasdaqSymbol": "NFLX",
         "source": "nasdaq",
         "cached": true,
-        "cacheReason": "history unavailable for NFLX (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for NFLX (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -2294,11 +2294,11 @@
       "note": "US ADR listing, USD",
       "quote": {
         "symbol": "ASML",
-        "price": 1346.43,
+        "price": 1350.36,
         "prevClose": null,
-        "changePct": -0.26,
-        "time": "2026-12-23T17:24:34.372Z",
-        "asOf": "2026-12-23T17:24:34.372Z",
+        "changePct": 0.03,
+        "time": "2026-12-23T18:11:55.983Z",
+        "asOf": "2026-12-23T18:11:55.983Z",
         "currency": "USD",
         "name": "ASML Holding N.V.",
         "realTime": true,
@@ -2310,9 +2310,9 @@
         "asOf": 1797609600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 1346.43,
+        "close": 1350.36,
         "prevClose": 1396.2,
-        "changePct": -0.26,
+        "changePct": 0.03,
         "ma50": 1467.2623,
         "ma200": 1591.1908250000006,
         "ma50series": [
@@ -3325,10 +3325,10 @@
         "low": 1035.15,
         "stop": 1691.0240000000001,
         "stopAtr": 1880.0217552645286,
-        "dist": -25.593161174364802,
-        "distAtr": -39.630114841806,
-        "pctFromHigh": -32.32115570210713,
-        "trend3m": -21.322137297524712,
+        "dist": -25.227642998904017,
+        "distAtr": -39.22374442848786,
+        "pctFromHigh": -32.123612674923606,
+        "trend3m": -21.092490007713348,
         "volPct": 60.37805242247419,
         "atr14": 59.96912236773568,
         "atrPct": 4.180693541527692,
@@ -3343,7 +3343,7 @@
           "nasdaqSymbol": "ASML",
           "source": "nasdaq",
           "cached": true,
-          "cacheReason": "history unavailable for ASML (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for ASML (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           1743.94,
@@ -3415,7 +3415,7 @@
         "nasdaqSymbol": "ASML",
         "source": "nasdaq",
         "cached": true,
-        "cacheReason": "history unavailable for ASML (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for ASML (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -3426,11 +3426,11 @@
       "note": null,
       "quote": {
         "symbol": "GOOGL",
-        "price": 288.2,
+        "price": 288.61,
         "prevClose": null,
-        "changePct": -0.59,
-        "time": "2026-12-23T17:24:34.264Z",
-        "asOf": "2026-12-23T17:24:34.264Z",
+        "changePct": -0.45,
+        "time": "2026-12-23T18:11:57.320Z",
+        "asOf": "2026-12-23T18:11:57.320Z",
         "currency": "USD",
         "name": "Alphabet Class A",
         "realTime": true,
@@ -3442,9 +3442,9 @@
         "asOf": 1797863400000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 288.2,
+        "close": 288.61,
         "prevClose": 282.489990234375,
-        "changePct": -0.59,
+        "changePct": -0.45,
         "ma50": 296.07994567871094,
         "ma200": 333.697667388916,
         "ma50series": [
@@ -4455,10 +4455,10 @@
         "low": 259,
         "stop": 341.53953552246094,
         "stopAtr": 387.09612849619896,
-        "dist": -18.50781940404613,
-        "distAtr": -34.31510357258812,
-        "pctFromHigh": -28.27477509294386,
-        "trend3m": -17.865837022472107,
+        "dist": -18.33946693547033,
+        "distAtr": -34.12429524139806,
+        "pctFromHigh": -28.172737125518832,
+        "trend3m": -17.74899105848603,
         "volPct": 43.862830450791115,
         "atr14": 10.34650989282187,
         "atrPct": 3.5657946519984045,
@@ -4472,7 +4472,7 @@
           "exchange": "NMS",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for GOOGL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for GOOGL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           342.48577880859375,
@@ -4543,7 +4543,7 @@
         "exchange": "NMS",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for GOOGL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for GOOGL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -4554,11 +4554,11 @@
       "note": null,
       "quote": {
         "symbol": "AMD",
-        "price": 474.32,
+        "price": 477.54,
         "prevClose": null,
-        "changePct": -0.28,
-        "time": "2026-12-23T17:24:33.898Z",
-        "asOf": "2026-12-23T17:24:33.898Z",
+        "changePct": 0.4,
+        "time": "2026-12-23T18:11:57.635Z",
+        "asOf": "2026-12-23T18:11:57.635Z",
         "currency": "USD",
         "name": "Advanced Micro Devices, Inc.",
         "realTime": true,
@@ -4570,9 +4570,9 @@
         "asOf": 1797609600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 474.32,
+        "close": 477.54,
         "prevClose": 507.18,
-        "changePct": -0.28,
+        "changePct": 0.4,
         "ma50": 494.03219999999993,
         "ma200": 452.34717499999994,
         "ma50series": [
@@ -5585,10 +5585,10 @@
         "low": 188.22,
         "stop": 552.007,
         "stopAtr": 585.216864081419,
-        "dist": -16.378605161072684,
-        "distAtr": -23.380178799422115,
-        "pctFromHigh": -26.962520402820978,
-        "trend3m": -22.93995321029373,
+        "dist": -15.593876952715988,
+        "distAtr": -22.548239745658783,
+        "pctFromHigh": -26.466693357149452,
+        "trend3m": -22.416818299973997,
         "volPct": 110.51261204914435,
         "atr14": 36.65156795929049,
         "atrPct": 7.146784174263023,
@@ -5606,7 +5606,7 @@
           "nasdaqSymbol": "AMD",
           "source": "nasdaq",
           "cached": true,
-          "cacheReason": "history unavailable for AMD (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for AMD (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           630.63,
@@ -5678,7 +5678,7 @@
         "nasdaqSymbol": "AMD",
         "source": "nasdaq",
         "cached": true,
-        "cacheReason": "history unavailable for AMD (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for AMD (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -5689,11 +5689,11 @@
       "note": "US ADR listing, USD",
       "quote": {
         "symbol": "ING",
-        "price": 29.17,
+        "price": 29.19,
         "prevClose": null,
-        "changePct": 0.67,
-        "time": "2026-12-23T17:24:35.870Z",
-        "asOf": "2026-12-23T17:24:35.870Z",
+        "changePct": 0.76,
+        "time": "2026-12-23T18:09:38.056Z",
+        "asOf": "2026-12-23T18:09:38.056Z",
         "currency": "USD",
         "name": "ING Groep N.V.",
         "realTime": true,
@@ -5705,9 +5705,9 @@
         "asOf": 1797609600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 29.17,
+        "close": 29.19,
         "prevClose": 27.99,
-        "changePct": 0.67,
+        "changePct": 0.76,
         "ma50": 31.325800000000005,
         "ma200": 31.51395,
         "ma50series": [
@@ -6720,10 +6720,10 @@
         "low": 24.635,
         "stop": 31.6795,
         "stopAtr": 36.26100494189192,
-        "dist": -8.603016798080217,
-        "distAtr": -24.309238744915724,
-        "pctFromHigh": -21.733297558357933,
-        "trend3m": -20.96992684909238,
+        "dist": -8.528605686879066,
+        "distAtr": -24.224066262048364,
+        "pctFromHigh": -21.67963509525087,
+        "trend3m": -20.915740991601183,
         "volPct": 29.19003088867136,
         "atr14": 0.6294975290540437,
         "atrPct": 2.24180031714403,
@@ -6740,7 +6740,7 @@
           "nasdaqSymbol": "ING",
           "source": "nasdaq",
           "cached": true,
-          "cacheReason": "history unavailable for ING (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for ING (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           36.55,
@@ -6812,7 +6812,7 @@
         "nasdaqSymbol": "ING",
         "source": "nasdaq",
         "cached": true,
-        "cacheReason": "history unavailable for ING (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for ING (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -6823,11 +6823,11 @@
       "note": null,
       "quote": {
         "symbol": "TSLA",
-        "price": 391.68,
+        "price": 394.24,
         "prevClose": null,
-        "changePct": -0.12,
-        "time": "2026-12-23T17:24:33.763Z",
-        "asOf": "2026-12-23T17:24:33.763Z",
+        "changePct": 0.53,
+        "time": "2026-12-23T18:11:58.052Z",
+        "asOf": "2026-12-23T18:11:58.052Z",
         "currency": "USD",
         "name": "Tesla Inc",
         "realTime": true,
@@ -6839,9 +6839,9 @@
         "asOf": 1797863400000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 391.68,
+        "close": 394.24,
         "prevClose": 393.3299865722656,
-        "changePct": -0.12,
+        "changePct": 0.53,
         "ma50": 381.78299926757813,
         "ma200": 379.04784912109375,
         "ma50series": [
@@ -7852,10 +7852,10 @@
         "low": 297.3800048828125,
         "stop": 415.4205093383789,
         "stopAtr": 462.3833791841566,
-        "dist": -6.061200300852456,
-        "distAtr": -18.051312087458278,
-        "pctFromHigh": -19.85759188196098,
-        "trend3m": 3.3729232803859865,
+        "dist": -5.372491207989777,
+        "distAtr": -17.2847451258514,
+        "pctFromHigh": -19.333785292954197,
+        "trend3m": 4.048563301826413,
         "volPct": 64.54677373690163,
         "atr14": 18.223303694054525,
         "atrPct": 4.6542634970504535,
@@ -7873,7 +7873,7 @@
           "exchange": "NMS",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           357.45001220703125,
@@ -7944,7 +7944,7 @@
         "exchange": "NMS",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -7955,11 +7955,11 @@
       "note": null,
       "quote": {
         "symbol": "MSFT",
-        "price": 457.59,
+        "price": 458.29,
         "prevClose": null,
-        "changePct": -0.29,
-        "time": "2026-12-23T17:24:34.663Z",
-        "asOf": "2026-12-23T17:24:34.663Z",
+        "changePct": -0.14,
+        "time": "2026-12-23T18:11:57.677Z",
+        "asOf": "2026-12-23T18:11:57.677Z",
         "currency": "USD",
         "name": "Microsoft Corporation",
         "realTime": true,
@@ -7971,9 +7971,9 @@
         "asOf": 1798036200000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 457.59,
+        "close": 458.29,
         "prevClose": 458.760009765625,
-        "changePct": -0.29,
+        "changePct": -0.14,
         "ma50": 498.0564996337891,
         "ma200": 448.45710205078126,
         "ma50series": [
@@ -8986,10 +8986,10 @@
         "low": 347.87186894637716,
         "stop": 471.5191345214844,
         "stopAtr": 528.7887632089502,
-        "dist": -3.044020743784698,
-        "distAtr": -15.559510305939858,
-        "pctFromHigh": -17.510982795062425,
-        "trend3m": -8.413282011460389,
+        "dist": -2.8866295405713314,
+        "distAtr": -15.383002729483547,
+        "pctFromHigh": -17.384794914987555,
+        "trend3m": -8.273176889862487,
         "volPct": 33.87266904150149,
         "atr14": 14.641604012364793,
         "atrPct": 3.209470324547073,
@@ -9006,7 +9006,7 @@
           "exchange": "NMS",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for MSFT (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for MSFT (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           507.97869873046875,
@@ -9077,7 +9077,7 @@
         "exchange": "NMS",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for MSFT (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for MSFT (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -9088,11 +9088,11 @@
       "note": null,
       "quote": {
         "symbol": "JPM",
-        "price": 308.15,
+        "price": 308.94,
         "prevClose": null,
-        "changePct": 0.21,
-        "time": "2026-12-23T17:24:28.350Z",
-        "asOf": "2026-12-23T17:24:28.350Z",
+        "changePct": 0.47,
+        "time": "2026-12-23T18:11:55.518Z",
+        "asOf": "2026-12-23T18:11:55.518Z",
         "currency": "USD",
         "name": "JPMorgan Chase & Co",
         "realTime": true,
@@ -9104,9 +9104,9 @@
         "asOf": 1797609600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 308.15,
+        "close": 308.94,
         "prevClose": 300.9,
-        "changePct": 0.21,
+        "changePct": 0.47,
         "ma50": 326.4728,
         "ma200": 325.7021000000001,
         "ma50series": [
@@ -10119,10 +10119,10 @@
         "low": 279.1,
         "stop": 310.403,
         "stopAtr": 351.6673662716237,
-        "dist": -0.7311374330683248,
-        "distAtr": -14.122137358956255,
-        "pctFromHigh": -15.616956021687944,
-        "trend3m": -12.467333257584379,
+        "dist": -0.47355473554736266,
+        "distAtr": -13.83031212262047,
+        "pctFromHigh": -15.400624349635795,
+        "trend3m": -12.242926940120446,
         "volPct": 24.96566552500812,
         "atr14": 7.4163168641881585,
         "atrPct": 2.4377335779469997,
@@ -10140,7 +10140,7 @@
           "nasdaqSymbol": "JPM",
           "source": "nasdaq",
           "cached": true,
-          "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           343.06,
@@ -10212,7 +10212,7 @@
         "nasdaqSymbol": "JPM",
         "source": "nasdaq",
         "cached": true,
-        "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -10223,11 +10223,11 @@
       "note": "US ADR listing, USD",
       "quote": {
         "symbol": "SHEL",
-        "price": 97.59,
+        "price": 97.48,
         "prevClose": null,
-        "changePct": 0.08,
-        "time": "2026-12-23T17:24:08.115Z",
-        "asOf": "2026-12-23T17:24:08.115Z",
+        "changePct": -0.03,
+        "time": "2026-12-23T18:11:47.074Z",
+        "asOf": "2026-12-23T18:11:47.074Z",
         "currency": "USD",
         "name": "Shell plc",
         "realTime": true,
@@ -10239,9 +10239,9 @@
         "asOf": 1797949800000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 97.59,
+        "close": 97.48,
         "prevClose": 95.27999877929688,
-        "changePct": 0.08,
+        "changePct": -0.03,
         "ma50": 98.84612106323242,
         "ma200": 90.38036018371582,
         "ma50series": [
@@ -11254,10 +11254,10 @@
         "low": 66.26404024036447,
         "stop": 91.65423698425293,
         "stopAtr": 104.47981405169482,
-        "dist": 6.08234759273191,
-        "distAtr": -7.059959065165297,
-        "pctFromHigh": -9.495182405749713,
-        "trend3m": 3.1020735247664133,
+        "dist": 5.976367476145949,
+        "distAtr": -7.18076944162373,
+        "pctFromHigh": -9.597196238471994,
+        "trend3m": 2.985860510239058,
         "volPct": 28.06850557400592,
         "atr14": 2.0116552994839365,
         "atrPct": 2.0630245671346295,
@@ -11277,7 +11277,7 @@
           "exchange": "NYQ",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           94.38591003417969,
@@ -11348,7 +11348,7 @@
         "exchange": "NYQ",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -11359,11 +11359,11 @@
       "note": null,
       "quote": {
         "symbol": "META",
-        "price": 730.21,
+        "price": 730.5,
         "prevClose": null,
-        "changePct": -0.25,
-        "time": "2026-12-23T17:24:34.402Z",
-        "asOf": "2026-12-23T17:24:34.402Z",
+        "changePct": -0.21,
+        "time": "2026-12-23T18:11:52.333Z",
+        "asOf": "2026-12-23T18:11:52.333Z",
         "currency": "USD",
         "name": "Meta Platforms, Inc.",
         "realTime": true,
@@ -11375,9 +11375,9 @@
         "asOf": 1797863400000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 730.21,
+        "close": 730.5,
         "prevClose": 712.4600219726562,
-        "changePct": -0.25,
+        "changePct": -0.21,
         "ma50": 649.343427734375,
         "ma200": 627.4562869262695,
         "ma50series": [
@@ -12388,10 +12388,10 @@
         "low": 518.9717111957821,
         "stop": 660.4466796875,
         "stopAtr": 728.3717585303407,
-        "dist": 9.553870847085086,
-        "distAtr": 0.2517414811710811,
-        "pctFromHigh": -6.021406558712183,
-        "trend3m": -0.7917198071254239,
+        "dist": 9.589776907939763,
+        "distAtr": 0.29134037914569677,
+        "pctFromHigh": -5.984083333752277,
+        "trend3m": -0.7523196328523607,
         "volPct": 47.52085367715508,
         "atr14": 25.42630620054977,
         "atrPct": 3.5192606879302932,
@@ -12411,7 +12411,7 @@
           "exchange": "NMS",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           715.0733642578125,
@@ -12482,7 +12482,7 @@
         "exchange": "NMS",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for META (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -12493,11 +12493,11 @@
       "note": null,
       "quote": {
         "symbol": "KO",
-        "price": 93.78,
+        "price": 93.62,
         "prevClose": null,
-        "changePct": 0.53,
-        "time": "2026-12-23T17:24:31.656Z",
-        "asOf": "2026-12-23T17:24:31.656Z",
+        "changePct": 0.36,
+        "time": "2026-12-23T18:11:53.284Z",
+        "asOf": "2026-12-23T18:11:53.284Z",
         "currency": "USD",
         "name": "The Coca-Cola Company",
         "realTime": true,
@@ -12509,9 +12509,9 @@
         "asOf": 1797609600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 93.78,
+        "close": 93.62,
         "prevClose": 92.79,
-        "changePct": 0.53,
+        "changePct": 0.36,
         "ma50": 94.77420000000002,
         "ma200": 85.3943,
         "ma50series": [
@@ -13524,10 +13524,10 @@
         "low": 67.274,
         "stop": 84.558,
         "stopAtr": 97.28083250598172,
-        "dist": 9.833653230966084,
-        "distAtr": -3.7330267711470673,
-        "pctFromHigh": -5.729794933655008,
-        "trend3m": 7.644628099173545,
+        "dist": 9.679555650502026,
+        "distAtr": -3.9103103033344544,
+        "pctFromHigh": -5.890631282669878,
+        "trend3m": 7.460973370064283,
         "volPct": 15.702336722552646,
         "atr14": 1.639583747009144,
         "atrPct": 1.7558189623143545,
@@ -13547,7 +13547,7 @@
           "nasdaqSymbol": "KO",
           "source": "nasdaq",
           "cached": true,
-          "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           87.81,
@@ -13619,7 +13619,7 @@
         "nasdaqSymbol": "KO",
         "source": "nasdaq",
         "cached": true,
-        "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for KO (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -13630,11 +13630,11 @@
       "note": null,
       "quote": {
         "symbol": "AAPL",
-        "price": 341.82,
+        "price": 342.15,
         "prevClose": null,
-        "changePct": 0.08,
-        "time": "2026-12-23T17:24:34.566Z",
-        "asOf": "2026-12-23T17:24:34.566Z",
+        "changePct": 0.18,
+        "time": "2026-12-23T18:11:57.800Z",
+        "asOf": "2026-12-23T18:11:57.800Z",
         "currency": "USD",
         "name": "Apple Inc.",
         "realTime": true,
@@ -13646,9 +13646,9 @@
         "asOf": 1797863400000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 341.82,
+        "close": 342.15,
         "prevClose": 337.760009765625,
-        "changePct": 0.08,
+        "changePct": 0.18,
         "ma50": 345.4794989013672,
         "ma200": 310.685588760376,
         "ma50series": [
@@ -14659,10 +14659,10 @@
         "low": 242.57490960968966,
         "stop": 304.7590072631836,
         "stopAtr": 346.08433823849646,
-        "dist": 10.84225403335568,
-        "distAtr": -1.2475391254158517,
-        "pctFromHigh": -4.663359219736007,
-        "trend3m": 0.6857200901615457,
+        "dist": 10.928245721705794,
+        "distAtr": -1.1498869614194007,
+        "pctFromHigh": -4.57131928217388,
+        "trend3m": 0.782924137993013,
         "volPct": 21.784191408810795,
         "atr14": 7.372824166884574,
         "atrPct": 2.1557334453272508,
@@ -14682,7 +14682,7 @@
           "exchange": "NMS",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           338.14306640625,
@@ -14753,7 +14753,7 @@
         "exchange": "NMS",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for AAPL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     },
@@ -14764,11 +14764,11 @@
       "note": null,
       "quote": {
         "symbol": "AMZN",
-        "price": 271.35,
+        "price": 271.59,
         "prevClose": null,
-        "changePct": -0.54,
-        "time": "2026-12-23T17:24:34.337Z",
-        "asOf": "2026-12-23T17:24:34.337Z",
+        "changePct": -0.46,
+        "time": "2026-12-23T18:11:57.620Z",
+        "asOf": "2026-12-23T18:11:57.620Z",
         "currency": "USD",
         "name": "Amazon.com Inc",
         "realTime": true,
@@ -14780,9 +14780,9 @@
         "asOf": 1797609600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 271.35,
+        "close": 271.59,
         "prevClose": 259.43,
-        "changePct": -0.54,
+        "changePct": -0.46,
         "ma50": 256.5926,
         "ma200": 249.70725,
         "ma50series": [
@@ -15795,10 +15795,10 @@
         "low": 196,
         "stop": 241.41699999999997,
         "stopAtr": 270.38818625134365,
-        "dist": 11.031140593329665,
-        "distAtr": 0.35445503912156556,
-        "pctFromHigh": -4.460953453982097,
-        "trend3m": 4.99129425420779,
+        "dist": 11.109761036857028,
+        "distAtr": 0.4425103091631947,
+        "pctFromHigh": -4.376452362509687,
+        "trend3m": 5.084155542658153,
         "volPct": 36.328323973431125,
         "atr14": 8.40590687432816,
         "atrPct": 3.179479111252046,
@@ -15819,7 +15819,7 @@
           "nasdaqSymbol": "AMZN",
           "source": "nasdaq",
           "cached": true,
-          "cacheReason": "history unavailable for AMZN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for AMZN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
         },
         "spark": [
           249.67,
@@ -15891,7 +15891,7 @@
         "nasdaqSymbol": "AMZN",
         "source": "nasdaq",
         "cached": true,
-        "cacheReason": "history unavailable for AMZN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for AMZN (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
       },
       "error": null
     }
