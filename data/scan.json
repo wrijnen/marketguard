@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-23T03:36:59.028Z",
+  "generatedAt": "2026-12-23T04:39:13.467Z",
   "scope": "tracked",
   "rows": [
     {
@@ -11277,7 +11277,9 @@
           "name": "Shell plc",
           "currency": "USD",
           "exchange": "NYQ",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           94.38591003417969,
@@ -11346,7 +11348,9 @@
         "name": "Shell plc",
         "currency": "USD",
         "exchange": "NYQ",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for SHEL (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
