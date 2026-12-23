@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-23T08:41:45.547Z",
+  "generatedAt": "2026-12-23T09:38:30.292Z",
   "scope": "all",
   "entries": [
     {
@@ -6405,11 +6405,11 @@
       "note": "CBOE volatility index",
       "quote": {
         "symbol": ".VIX",
-        "price": 17.32,
+        "price": 17.3,
         "prevClose": null,
-        "changePct": -0.17,
-        "time": "2026-12-23T08:45:16.000Z",
-        "asOf": "2026-12-23T08:45:16.000Z",
+        "changePct": -0.29,
+        "time": "2026-12-23T09:42:01.000Z",
+        "asOf": "2026-12-23T09:42:01.000Z",
         "currency": "USD",
         "name": "CBOE Volatility Index",
         "realTime": true,
@@ -6421,9 +6421,9 @@
         "asOf": 1797840000000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 17.32,
+        "close": 17.3,
         "prevClose": 17.389999389648438,
-        "changePct": -0.17,
+        "changePct": -0.29,
         "ma50": 21.378799934387207,
         "ma200": 18.800700011253358,
         "ma50series": [
@@ -7440,10 +7440,10 @@
         "low": 13.380000114440918,
         "stop": 30.50649948120117,
         "stopAtr": 32.24763283444964,
-        "dist": -76.13452356351715,
-        "distAtr": -86.18725654994019,
-        "pctFromHigh": -51.7414313331097,
-        "trend3m": 14.097494412398405,
+        "dist": -76.33814729018017,
+        "distAtr": -86.4025019332349,
+        "pctFromHigh": -51.79715716297909,
+        "trend3m": 13.965742109381774,
         "volPct": 196.75608409311053,
         "atr14": 3.8911829724236173,
         "atrPct": 22.889311602491865,
@@ -10697,7 +10697,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -55812,6 +55812,28 @@
       "error": null
     },
     {
+      "symbol": "ADYEY",
+      "category": "stock",
+      "region": "EU",
+      "note": "US ADR (Adyen), USD",
+      "quote": {
+        "symbol": "ADYEY",
+        "price": 9.08,
+        "prevClose": null,
+        "changePct": null,
+        "time": "2026-12-22T00:00:00.000Z",
+        "asOf": "2026-12-22T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Adyen N.V.",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
       "symbol": "7203.T",
       "category": "stock",
       "region": "Asia",
@@ -55832,28 +55854,6 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
-    },
-    {
-      "symbol": "ADYEY",
-      "category": "stock",
-      "region": "EU",
-      "note": "US ADR (Adyen), USD",
-      "quote": {
-        "symbol": "ADYEY",
-        "price": 9.08,
-        "prevClose": null,
-        "changePct": 1.45,
-        "time": "2026-12-22T00:00:00.000Z",
-        "asOf": "2026-12-22T00:00:00.000Z",
-        "currency": "USD",
-        "name": "Adyen N.V.",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
