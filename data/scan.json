@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-23T23:26:26.002Z",
+  "generatedAt": "2026-12-23T23:58:07.524Z",
   "scope": "tracked",
   "rows": [
     {
@@ -7871,7 +7871,9 @@
           "name": "Tesla, Inc.",
           "currency": "USD",
           "exchange": "NMS",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           352.8399963378906,
@@ -7940,7 +7942,9 @@
         "name": "Tesla, Inc.",
         "currency": "USD",
         "exchange": "NMS",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for TSLA (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -10132,7 +10136,9 @@
           "name": "JPMorgan Chase & Co.",
           "currency": "USD",
           "exchange": "NYQ",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
         },
         "spark": [
           333.3171081542969,
@@ -10201,7 +10207,9 @@
         "name": "JPMorgan Chase & Co.",
         "currency": "USD",
         "exchange": "NYQ",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for JPM (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
       },
       "error": null
     },
