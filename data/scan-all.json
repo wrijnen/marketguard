@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-24T08:43:37.427Z",
+  "generatedAt": "2026-12-24T09:38:22.810Z",
   "scope": "all",
   "entries": [
     {
@@ -2567,8 +2567,8 @@
         "price": 15.6,
         "prevClose": null,
         "changePct": -0.51,
-        "time": "2026-12-24T08:46:46.000Z",
-        "asOf": "2026-12-24T08:46:46.000Z",
+        "time": "2026-12-24T09:41:16.000Z",
+        "asOf": "2026-12-24T09:41:16.000Z",
         "currency": "USD",
         "name": "CBOE Volatility Index",
         "realTime": true,
@@ -55808,7 +55808,7 @@
         "symbol": "ADYEY",
         "price": 9.02,
         "prevClose": null,
-        "changePct": -0.66,
+        "changePct": null,
         "time": "2026-12-23T00:00:00.000Z",
         "asOf": "2026-12-23T00:00:00.000Z",
         "currency": "USD",
