@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-24T04:40:07.317Z",
+  "generatedAt": "2026-12-24T05:38:30.944Z",
   "scope": "all",
   "entries": [
     {
@@ -2567,8 +2567,8 @@
         "price": 15.68,
         "prevClose": null,
         "changePct": -9.63,
-        "time": "2026-12-23T21:15:01.000Z",
-        "asOf": "2026-12-23T21:15:01.000Z",
+        "time": "2026-12-23T00:00:00.000Z",
+        "asOf": "2026-12-23T00:00:00.000Z",
         "currency": "USD",
         "name": "CBOE Volatility Index",
         "realTime": true,
@@ -35347,8 +35347,8 @@
         "price": 25028.962,
         "prevClose": null,
         "changePct": 1.14,
-        "time": "2026-12-23T22:15:59.000Z",
-        "asOf": "2026-12-23T22:15:59.000Z",
+        "time": "2026-12-23T00:00:00.000Z",
+        "asOf": "2026-12-23T00:00:00.000Z",
         "currency": "USD",
         "name": "NASDAQ Composite",
         "realTime": true,
@@ -39891,8 +39891,8 @@
         "price": 50106.46,
         "prevClose": null,
         "changePct": 0.65,
-        "time": "2026-12-23T21:35:03.000Z",
-        "asOf": "2026-12-23T21:35:03.000Z",
+        "time": "2026-12-23T00:00:00.000Z",
+        "asOf": "2026-12-23T00:00:00.000Z",
         "currency": "USD",
         "name": "Dow Jones Industrial Average",
         "realTime": true,
@@ -42164,8 +42164,8 @@
         "price": 7378.44,
         "prevClose": null,
         "changePct": 0.82,
-        "time": "2026-12-23T21:31:24.000Z",
-        "asOf": "2026-12-23T21:31:24.000Z",
+        "time": "2026-12-23T00:00:00.000Z",
+        "asOf": "2026-12-23T00:00:00.000Z",
         "currency": "USD",
         "name": "S&P 500 Index",
         "realTime": true,
@@ -55801,28 +55801,6 @@
       "error": null
     },
     {
-      "symbol": "7203.T",
-      "category": "stock",
-      "region": "Asia",
-      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
-      "quote": {
-        "symbol": "7203.T",
-        "price": 3567,
-        "prevClose": null,
-        "changePct": -0.78,
-        "time": "2026-12-24T04:27:53.000Z",
-        "asOf": "2026-12-24T04:27:53.000Z",
-        "currency": "JPY",
-        "name": "TOYOTA MOTOR CORPORATION",
-        "realTime": false,
-        "source": "cnbc"
-      },
-      "quoteError": null,
-      "snapshot": null,
-      "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
-    },
-    {
       "symbol": "ADYEY",
       "category": "stock",
       "region": "EU",
@@ -55832,8 +55810,8 @@
         "price": 9.02,
         "prevClose": null,
         "changePct": -0.66,
-        "time": "2026-12-23T20:59:59.000Z",
-        "asOf": "2026-12-23T20:59:59.000Z",
+        "time": "2026-12-23T00:00:00.000Z",
+        "asOf": "2026-12-23T00:00:00.000Z",
         "currency": "USD",
         "name": "Adyen N.V.",
         "realTime": false,
@@ -55843,6 +55821,28 @@
       "snapshot": null,
       "meta": null,
       "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
+    },
+    {
+      "symbol": "7203.T",
+      "category": "stock",
+      "region": "Asia",
+      "note": "Tokyo Exchange, JPY (needs Yahoo/Stooq for history)",
+      "quote": {
+        "symbol": "7203.T",
+        "price": 3555,
+        "prevClose": null,
+        "changePct": -1.11,
+        "time": "2026-12-24T05:26:24.000Z",
+        "asOf": "2026-12-24T05:26:24.000Z",
+        "currency": "JPY",
+        "name": "TOYOTA MOTOR CORPORATION",
+        "realTime": false,
+        "source": "cnbc"
+      },
+      "quoteError": null,
+      "snapshot": null,
+      "meta": null,
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
