@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-24T12:35:24.152Z",
+  "generatedAt": "2026-12-24T13:55:33.197Z",
   "scope": "all",
   "entries": [
     {
@@ -2564,11 +2564,11 @@
       "note": "CBOE volatility index",
       "quote": {
         "symbol": ".VIX",
-        "price": 15.58,
+        "price": 15.44,
         "prevClose": null,
-        "changePct": -0.64,
-        "time": "2026-12-24T12:39:01.000Z",
-        "asOf": "2026-12-24T12:39:01.000Z",
+        "changePct": -1.53,
+        "time": "2026-12-24T13:58:01.000Z",
+        "asOf": "2026-12-24T13:58:01.000Z",
         "currency": "USD",
         "name": "CBOE Volatility Index",
         "realTime": true,
@@ -2580,9 +2580,9 @@
         "asOf": 1797840000000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 15.58,
+        "close": 15.44,
         "prevClose": 17.389999389648438,
-        "changePct": -0.64,
+        "changePct": -1.53,
         "ma50": 21.378799934387207,
         "ma200": 18.800700011253358,
         "ma50series": [
@@ -3599,10 +3599,10 @@
         "low": 13.380000114440918,
         "stop": 30.50649948120117,
         "stopAtr": 32.24763283444964,
-        "dist": -95.80551656740161,
-        "distAtr": -106.98095529171785,
-        "pctFromHigh": -56.58957853174649,
-        "trend3m": 2.635044049951918,
+        "dist": -97.58095518912675,
+        "distAtr": -108.8577256117205,
+        "pctFromHigh": -56.9796593408322,
+        "trend3m": 1.7127779288355294,
         "volPct": 196.75608409311053,
         "atr14": 3.8911829724236173,
         "atrPct": 22.889311602491865,
@@ -5963,7 +5963,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1797897600000,
@@ -7540,7 +7540,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1797638400000,
@@ -9119,7 +9119,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "BTC-USD",
         "asOf": 1797897600000,
@@ -10696,7 +10696,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -12273,7 +12273,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ETH-USD",
         "asOf": 1798070400000,
