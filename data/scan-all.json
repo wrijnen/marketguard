@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2026-12-25T10:54:00.713Z",
+  "generatedAt": "2026-12-25T17:27:06.202Z",
   "scope": "all",
   "entries": [
     {
@@ -3626,7 +3626,9 @@
           "name": "CBOE Volatility Index",
           "currency": "USD",
           "exchange": "CXI",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
         },
         "spark": [
           15.3100004196167,
@@ -3695,7 +3697,9 @@
         "name": "CBOE Volatility Index",
         "currency": "USD",
         "exchange": "CXI",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
       },
       "error": null
     },
@@ -3705,7 +3709,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1797897600000,
@@ -7552,7 +7556,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1797638400000,
@@ -9131,7 +9135,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1795737600000,
@@ -10707,18 +10711,29 @@
       "category": "crypto",
       "region": "Global",
       "note": null,
-      "quote": null,
-      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quote": {
+        "symbol": "ETH-USD",
+        "price": 1569.81005859375,
+        "prevClose": 1559.9957275390625,
+        "changePct": 0.6291255085787886,
+        "time": "2026-12-25T00:00:00.000Z",
+        "asOf": "2026-12-25T00:00:00.000Z",
+        "currency": "USD",
+        "name": "Ethereum USD",
+        "source": "yahoo-close",
+        "realTime": false
+      },
+      "quoteError": null,
       "snapshot": {
         "symbol": "ETH-USD",
-        "asOf": 1798070400000,
+        "asOf": 1798156800000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 1528.219970703125,
-        "prevClose": 1545.01025390625,
-        "changePct": -1.0867425093570815,
-        "ma50": 1692.9675048828126,
-        "ma200": 2036.399362182617,
+        "close": 1569.81005859375,
+        "prevClose": 1559.9957275390625,
+        "changePct": 0.6291255085787886,
+        "ma50": 1662.345703125,
+        "ma200": 2035.1451281738282,
         "ma50series": [
           null,
           null,
@@ -10769,7 +10784,6 @@
           null,
           null,
           null,
-          3210.2089208984376,
           3195.105966796875,
           3178.7593115234376,
           3166.6566259765623,
@@ -11449,7 +11463,9 @@
           1737.6827075195313,
           1721.9351416015625,
           1707.8576220703126,
-          1692.9675048828126
+          1692.8853491210937,
+          1675.6390283203125,
+          1662.345703125
         ],
         "ma200series": [
           null,
@@ -11651,7 +11667,6 @@
           null,
           null,
           null,
-          2481.439370727539,
           2478.6936798095703,
           2476.0942974853515,
           2474.5049224853515,
@@ -12181,19 +12196,21 @@
           2038.2008868408202,
           2036.7813537597656,
           2036.6021008300781,
-          2036.399362182617
+          2036.3788232421875,
+          2035.746820678711,
+          2035.1451281738282
         ],
         "high": 2776.46826171875,
         "low": 1245.5218505859375,
         "stop": 2359.9980224609376,
-        "stopAtr": 2616.5873425344985,
-        "dist": -54.42790093726602,
-        "distAtr": -71.21797860884006,
-        "pctFromHigh": -44.95813289948818,
-        "trend3m": -38.14793061599813,
-        "volPct": 62.605899152786215,
-        "atr14": 94.45584045150078,
-        "atrPct": 6.1807751673368205,
+        "stopAtr": 2617.4551459559148,
+        "dist": -50.336533362198296,
+        "distAtr": -66.73706042504625,
+        "pctFromHigh": -43.460183563489686,
+        "trend3m": -34.1544002102982,
+        "volPct": 62.91077540071716,
+        "atr14": 94.02193874079272,
+        "atrPct": 5.989383124797812,
         "status": "check",
         "threshold": 5,
         "badges": [],
@@ -12202,13 +12219,9 @@
           "name": "Ethereum USD",
           "currency": "USD",
           "exchange": "CCC",
-          "source": "yahoo",
-          "cached": true,
-          "cacheReason": "history unavailable for ETH-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+          "source": "yahoo"
         },
         "spark": [
-          2326.920166015625,
-          2320.28125,
           2347.72998046875,
           2357.6240234375,
           2249.498291015625,
@@ -12266,16 +12279,16 @@
           1540.157470703125,
           1485.6739501953125,
           1545.01025390625,
-          1528.219970703125
+          1524.1121826171875,
+          1559.9957275390625,
+          1569.81005859375
         ]
       },
       "meta": {
         "name": "Ethereum USD",
         "currency": "USD",
         "exchange": "CCC",
-        "source": "yahoo",
-        "cached": true,
-        "cacheReason": "history unavailable for ETH-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
+        "source": "yahoo"
       },
       "error": null
     },
@@ -12286,15 +12299,15 @@
       "note": null,
       "quote": {
         "symbol": "BTC-USD",
-        "price": 50472,
-        "prevClose": null,
-        "changePct": null,
-        "time": "2026-12-25T10:56:43.000Z",
-        "asOf": "2026-12-25T10:56:43.000Z",
+        "price": 49427.62109375,
+        "prevClose": 49187.49609375,
+        "changePct": 0.48818301208569026,
+        "time": "2026-12-25T00:00:00.000Z",
+        "asOf": "2026-12-25T00:00:00.000Z",
         "currency": "USD",
-        "name": "BTC-USD (crypto)",
-        "realTime": true,
-        "source": "coingecko"
+        "name": "Bitcoin USD",
+        "source": "yahoo-close",
+        "realTime": false
       },
       "quoteError": null,
       "snapshot": {
@@ -12302,9 +12315,9 @@
         "asOf": 1797897600000,
         "splitsAdjusted": 0,
         "stopPctUsed": 15,
-        "close": 50472,
-        "prevClose": 46406.328125,
-        "changePct": 8.761029021836663,
+        "close": 49427.62109375,
+        "prevClose": 49187.49609375,
+        "changePct": 0.48818301208569026,
         "ma50": 58945.79625,
         "ma200": 68719.45572265625,
         "ma50series": [
@@ -13775,10 +13788,10 @@
         "low": 40863.9296875,
         "stop": 73612.47695312499,
         "stopAtr": 81825.2916191496,
-        "dist": -45.84814739484267,
-        "distAtr": -62.120168844408,
-        "pctFromHigh": -41.72020590025974,
-        "trend3m": -38.3386465899029,
+        "dist": -48.92983988345962,
+        "distAtr": -65.54568034733155,
+        "pctFromHigh": -42.92614558203106,
+        "trend3m": -39.61455831981914,
         "volPct": 68.16888899153625,
         "atr14": 2769.233096675197,
         "atrPct": 6.059694612777592,
@@ -36484,7 +36497,7 @@
           "proxy": "QQQ",
           "proxyFor": ".IXIC",
           "cached": true,
-          "cacheReason": "history unavailable for .IXIC (yahoo: HTTP 429; stooq: This operation was aborted; nasdaq(QQQ): This operation was aborted)"
+          "cacheReason": "history unavailable for .IXIC (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(QQQ): This operation was aborted)"
         },
         "spark": [
           27511.884202920595,
@@ -36558,7 +36571,7 @@
         "proxy": "QQQ",
         "proxyFor": ".IXIC",
         "cached": true,
-        "cacheReason": "history unavailable for .IXIC (yahoo: HTTP 429; stooq: This operation was aborted; nasdaq(QQQ): This operation was aborted)"
+        "cacheReason": "history unavailable for .IXIC (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(QQQ): This operation was aborted)"
       },
       "error": null
     },
@@ -41044,7 +41057,7 @@
           "proxy": "DIA",
           "proxyFor": ".DJI",
           "cached": true,
-          "cacheReason": "history unavailable for .DJI (yahoo: HTTP 429; stooq: This operation was aborted; nasdaq(DIA): This operation was aborted)"
+          "cacheReason": "history unavailable for .DJI (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(DIA): This operation was aborted)"
         },
         "spark": [
           51385.89825959174,
@@ -41118,7 +41131,7 @@
         "proxy": "DIA",
         "proxyFor": ".DJI",
         "cached": true,
-        "cacheReason": "history unavailable for .DJI (yahoo: HTTP 429; stooq: This operation was aborted; nasdaq(DIA): This operation was aborted)"
+        "cacheReason": "history unavailable for .DJI (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(DIA): This operation was aborted)"
       },
       "error": null
     },
