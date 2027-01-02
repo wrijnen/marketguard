@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2027-01-02T04:54:43.468Z",
+  "generatedAt": "2027-01-02T11:57:30.994Z",
   "scope": "all",
   "entries": [
     {
@@ -3705,7 +3705,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1798156800000,
@@ -6418,7 +6418,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1797897600000,
@@ -9051,7 +9051,9 @@
           "name": "CBOE Volatility Index",
           "currency": "USD",
           "exchange": "CXI",
-          "source": "yahoo"
+          "source": "yahoo",
+          "cached": true,
+          "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
         },
         "spark": [
           15.40999984741211,
@@ -9120,7 +9122,9 @@
         "name": "CBOE Volatility Index",
         "currency": "USD",
         "exchange": "CXI",
-        "source": "yahoo"
+        "source": "yahoo",
+        "cached": true,
+        "cacheReason": "history unavailable for .VIX (yahoo: HTTP 429; stooq: HTTP 403; nasdaq(VIXY): This operation was aborted)"
       },
       "error": null
     },
@@ -9130,7 +9134,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1798156800000,
@@ -10709,7 +10713,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "BTC-USD",
         "asOf": 1798588800000,
@@ -13420,7 +13424,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
+      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
       "snapshot": {
         "symbol": "ETH-USD",
         "asOf": 1798156800000,
@@ -32032,7 +32036,7 @@
       "region": "India",
       "note": "NSE listing, INR (needs Yahoo/Stooq for history)",
       "quote": null,
-      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: This operation was aborted)",
+      "quoteError": "history unavailable for RELIANCE.NS (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)",
       "snapshot": {
         "symbol": "RELIANCE.NS",
         "asOf": 1796183100000,
@@ -55934,7 +55938,7 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+      "error": "history unavailable for 7203.T (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     },
     {
       "symbol": "ADYEY",
@@ -55956,7 +55960,7 @@
       "quoteError": null,
       "snapshot": null,
       "meta": null,
-      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: HTTP 403)"
+      "error": "history unavailable for ADYEY (yahoo: HTTP 429; nasdaq: This operation was aborted; stooq: fetch failed)"
     }
   ]
 }
