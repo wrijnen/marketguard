@@ -22,7 +22,7 @@
     ],
     "stops": {}
   },
-  "generatedAt": "2027-01-01T20:44:45.119Z",
+  "generatedAt": "2027-01-02T01:43:41.822Z",
   "scope": "all",
   "entries": [
     {
@@ -3705,7 +3705,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ADA-USD",
         "asOf": 1798156800000,
@@ -5203,7 +5203,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           0.20576700568199158,
@@ -5274,7 +5274,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for ADA-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -7556,7 +7556,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for XRP-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "XRP-USD",
         "asOf": 1797897600000,
@@ -9133,7 +9133,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "SOL-USD",
         "asOf": 1798156800000,
@@ -10631,7 +10631,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           101.25499725341797,
@@ -10702,7 +10702,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for SOL-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -10712,7 +10712,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "BTC-USD",
         "asOf": 1798588800000,
@@ -12208,7 +12208,7 @@
           "exchange": "CCC",
           "source": "yahoo",
           "cached": true,
-          "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+          "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
         },
         "spark": [
           77434.75,
@@ -12279,7 +12279,7 @@
         "exchange": "CCC",
         "source": "yahoo",
         "cached": true,
-        "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)"
+        "cacheReason": "history unavailable for BTC-USD (coingecko: HTTP 401; yahoo: HTTP 429; stooq: HTTP 403)"
       },
       "error": null
     },
@@ -13423,7 +13423,7 @@
       "region": "Global",
       "note": null,
       "quote": null,
-      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: fetch failed)",
+      "quoteError": "history unavailable for ETH-USD (coingecko: HTTP 429; yahoo: HTTP 429; stooq: HTTP 403)",
       "snapshot": {
         "symbol": "ETH-USD",
         "asOf": 1798156800000,
